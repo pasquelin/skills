@@ -1,6 +1,6 @@
 ---
 name: feature-builder
-description: Builds a function from an issue or a clear request to tested code, ready for review. Use it to build, add, implement or continue a function, or to do an issue ("fais l'issue 42", "ajoute", "implémente", "développe"). If the need is not clear, see issue-writer. For a defect, see bug-fixer. For the final review, see full-review.
+description: Builds a feature (function) from an issue or a clear request to tested code, ready for review. Use it to build, add, implement or continue a function, or to do an issue ("fais l'issue 42", "ajoute", "implémente", "développe"). If the need is not clear, see issue-writer. For a defect, see bug-fixer. For the final review, see full-review.
 ---
 
 # feature-builder

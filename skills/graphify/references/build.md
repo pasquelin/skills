@@ -50,8 +50,6 @@ echo "$(cd INPUT_PATH && pwd)" > graphify-out/.graphify_root
 
 If the import succeeds, print nothing and move straight to Step 2.
 
-**In every subsequent bash block, replace `python3` with `$(cat graphify-out/.graphify_python)` to use the correct interpreter.**
-
 ### Step 2 - Detect files
 
 ```bash
@@ -63,11 +61,13 @@ result = detect(Path('INPUT_PATH'))
 # Write the sidecar from Python, not a shell redirect, so the same block renders
 # on PowerShell hosts without console-encoding drift (#2528).
 Path('graphify-out/.graphify_detect.json').write_text(json.dumps(result, ensure_ascii=False), encoding=\"utf-8\")
-print(f'Detected {result[\"total_files\"]} files')
+print(f'Detected {result[\"total_files\"]} files, {result[\"total_words\"]} words')
+print({k: (len(v), sorted({Path(f).suffix for f in v})) for k, v in result['files'].items()})
+print('skipped_sensitive:', result.get('skipped_sensitive'))
 "
 ```
 
-Replace INPUT_PATH with the actual path the user provided. Do NOT cat or print the JSON - read it silently and present a clean summary instead:
+Replace INPUT_PATH with the actual path the user provided. Do NOT open the JSON: it lists every file. Present the printed counts as a clean summary:
 
 ```
 Corpus: X files · ~Y words
@@ -83,7 +83,7 @@ Omit any category with 0 files from the summary.
 Then act on it:
 - If `total_files` is 0: stop with "No supported files found in [path]."
 - If `skipped_sensitive` is non-empty: report the count and list the skipped file names, so a wrongly-flagged source or doc is visible and can be renamed or moved (#2106).
-- If `total_words` > 2,000,000 OR `total_files` > 500: show the warning. Then compute the top 5 first-level subdirectories by file count:
+- If `total_words` > 2,000,000 OR `total_files` > 500: show the warning. Then compute the top 5 first-level subdirectories by file count, with a short script that prints only the result:
   - Read `scan_root` from the detect JSON (always an absolute path to the resolved INPUT_PATH).
   - Concatenate all file lists across all types (`code`, `document`, `paper`, `image`, `video`).
   - Filter out any path that starts with `scan_root + "/graphify-out/"` to exclude converted sidecars.
@@ -267,7 +267,23 @@ Substitute `IS_DIRECTED` and `INPUT_PATH` as in Step 4. If a `GRAPH HEALTH WARNI
 
 ### Step 5 - Label communities
 
-Read `graphify-out/.graphify_analysis.json`. For each community key, look at its node labels and write a 2-5 word plain-language name (e.g. "Attention Mechanism", "Training Pipeline", "Data Loading").
+Do not open `graphify-out/.graphify_analysis.json`: it lists every node id. Print the most connected labels of each community:
+
+```bash
+$(cat graphify-out/.graphify_python) -c "
+import json
+from collections import Counter
+from pathlib import Path
+x = json.loads(Path('graphify-out/.graphify_extract.json').read_text(encoding='utf-8'))
+a = json.loads(Path('graphify-out/.graphify_analysis.json').read_text(encoding='utf-8'))
+label = {n['id']: n.get('label', n['id']) for n in x['nodes']}
+degree = Counter(i for e in x['edges'] for i in (e['source'], e['target']))
+for c, ids in a['communities'].items():
+    print(c, len(ids), '; '.join(str(label.get(i, i))[:60] for i in sorted(ids, key=lambda i: -degree[i])[:8]))
+"
+```
+
+For each community key, write a 2-5 word plain-language name (e.g. "Attention Mechanism", "Training Pipeline", "Data Loading").
 
 Then regenerate the report and save the labels for the visualizer:
 

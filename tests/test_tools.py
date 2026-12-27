@@ -177,6 +177,75 @@ class MapProject(unittest.TestCase):
         self.assertEqual(status.split(), ["??", "docs/", "??", "node_modules/"])
 
 
+class FindData(unittest.TestCase):
+    """compliance-audit: each line is found, or not, by the detector that it names."""
+
+    FOUND = [
+        ("personal data in a log", 'console.log("signup", user.email)'),
+        ("personal data in a log", 'logger.info(f"sent to {user.email}")'),
+        ("personal data in a log", 'log.Printf("user %s", u.Email)'),
+        ("personal data in a log", 'Rails.logger.info "login #{user.email}"'),
+        ("personal data in a log", '_logger.LogInformation("Login {Email}", user.Email);'),
+        ("personal data in a log", 'log.info("user {} logged", user.getEmail());'),
+        ("personal data in a log", "console.log(req.body)"),
+        ("personal data in a log", "logger.info(\n  'payload',\n  { user },\n)"),
+        ("personal data in URL", "fetch(`/confirm?email=${user.email}`)"),
+        ("personal data in a token", "jwt.sign({ id, email, name }, secret)"),
+        ("error tool with personal data", "Sentry.init({ dsn, sendDefaultPii: true })"),
+        ("error tool with personal data", "Sentry.setUser({ email: user.email })"),
+        ("sensitive field, to read", "blood_type VARCHAR(3)"),
+        ("personal field in a schema", 'public string FirstName { get; set; }'),
+        ("personal field in a schema", 't.inet "current_sign_in_ip"'),
+        ("consent on by default", "allow_marketing boolean NOT NULL DEFAULT true"),
+        ("erasure of a person", "export async function deleteAccount(id) {"),
+        ("soft delete", "deleted_at timestamptz"),
+        ("US opt-out signal or link", 'if (req.headers["sec-gpc"] === "1") optOut(user);'),
+        ("US opt-out signal or link", '<a href="/choices">Do Not Sell or Share My Personal Information</a>'),
+        ("tags allowed by default", 'gtag("consent", "default", { ad_storage: "granted" })'),
+        ("health record", "patient_mrn text"),
+        ("AI content mark", 'import { sign } from "c2pa-node"'),
+        ("service: Sentry (errors)", 'import * as Sentry from "@sentry/node"'),
+    ]
+    SILENT = ['console.error("Failed to build email templates:", err);', 'logger.info("user created", { userId: user.id })',
+              'const url = "/search?q=" + q', 'print("doublespacing, emails, long")', "catalog.info(email)",
+              "jwt.sign({ sub: id }, secret)", "file_name text", "health_check_url text", "mobile_breakpoint int",
+              "// console.log(user.email)", "current text"]
+
+    def scan(self, line, name="models/a.ts"):
+        spec = importlib.util.spec_from_file_location("find_data", os.path.join(ROOT, "compliance-audit/scripts/find_data.py"))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, name)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as stream:
+                stream.write(line + "\n")
+            result = module.scan(folder)
+            return result, module.report(result, 3)
+
+    def test_found(self):
+        for signal, line in self.FOUND:
+            with self.subTest(line):
+                self.assertIn(signal, self.scan(line)[0]["signals"])
+
+    def test_silent(self):
+        for line in self.SILENT:
+            with self.subTest(line):
+                name = "src/a.ts" if "(" in line else "models/a.ts"
+                self.assertEqual(dict(self.scan(line, name)[0]["signals"]), {})
+
+    def test_tags_refused_by_default(self):
+        signals = self.scan('gtag("consent", "default", { ad_storage: "denied" })')[0]["signals"]
+        self.assertNotIn("tags allowed by default", signals)
+
+    def test_no_value_is_printed(self):
+        rows = "INSERT INTO users VALUES ('jeanne.martin@mail-perso.fr', '0612345678');"
+        result, text = self.scan(rows, "seeds/people.sql")
+        self.assertEqual(result["data files"][0]["e-mails not of a test domain"], 1)
+        self.assertNotIn("jeanne", text)
+        self.assertNotIn("0612345678", text)
+
+
 class FindSkills(unittest.TestCase):
     """Without the network: GitHub is replaced by a small answer."""
 

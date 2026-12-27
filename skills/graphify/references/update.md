@@ -16,7 +16,7 @@ from pathlib import Path
 
 result = detect_incremental(Path('INPUT_PATH'))
 new_total = result.get('new_total', 0)
-print(json.dumps(result, indent=2, ensure_ascii=False))
+print(json.dumps({k: result.get(k) for k in ('new_files', 'deleted_files')}, ensure_ascii=False))
 Path('graphify-out/.graphify_incremental.json').write_text(json.dumps(result, ensure_ascii=False), encoding=\"utf-8\")
 deleted = list(result.get('deleted_files', []))
 if new_total == 0 and not deleted:
@@ -82,7 +82,7 @@ fi
 ```
 
 
-Then:
+Save the old graph for the diff: `cp graphify-out/graph.json graphify-out/.graphify_old.json`. Then merge:
 
 ```bash
 $(cat graphify-out/.graphify_python) -c "
@@ -196,5 +196,4 @@ if old_data:
 "
 ```
 
-Before the merge step, save the old graph: `cp graphify-out/graph.json graphify-out/.graphify_old.json`
 Clean up after: `rm -f graphify-out/.graphify_old.json`

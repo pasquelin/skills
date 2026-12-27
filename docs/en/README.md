@@ -13,6 +13,7 @@ Each page tells why the skill exists, when to use it, what it will do, and gives
 | Skill | What it gives you | You say |
 |---|---|---|
 | [`project-audit`](project-audit.md) | Understand a project quickly, then know what is really wrong. | "Explain this project to me quickly" |
+| [`compliance-audit`](compliance-audit.md) | Find which laws on data and AI apply, and where the code breaks them. | "Is my application ready for the GDPR?" |
 | [`graphify`](graphify.md) | Turn a project into a map that you can question. | "/graphify ." |
 
 ### Prepare the work of the AI

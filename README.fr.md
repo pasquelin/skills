@@ -27,6 +27,7 @@ Vous demandez avec vos mots. **Ouvrez un skill pour lire pourquoi il existe, qua
 | Skill | Ce qu'il vous apporte | Vous dites |
 |---|---|---|
 | [`project-audit`](docs/fr/project-audit.md) | Comprendre un projet vite, puis savoir ce qui ne va vraiment pas. | « Explique-moi vite ce projet » |
+| [`compliance-audit`](docs/fr/compliance-audit.md) | Trouver quelles lois sur les données et l'IA s'appliquent, et où le code ne les respecte pas. | « Mon application respecte-t-elle le RGPD ? » |
 | [`graphify`](docs/fr/graphify.md) | Transformer un projet en carte que l'on peut interroger. | « /graphify . » |
 
 ### Préparer le travail de l'IA

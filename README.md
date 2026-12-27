@@ -27,6 +27,7 @@ You ask in your own words. **Open a skill to read why it exists, when to use it,
 | Skill | What it gives you | You say |
 |---|---|---|
 | [`project-audit`](docs/en/project-audit.md) | Understand a project quickly, then know what is really wrong. | "Explain this project to me quickly" |
+| [`compliance-audit`](docs/en/compliance-audit.md) | Find which laws on data and AI apply, and where the code breaks them. | "Is my application ready for the GDPR?" |
 | [`graphify`](docs/en/graphify.md) | Turn a project into a map that you can question. | "/graphify ." |
 
 ### Prepare the work of the AI
