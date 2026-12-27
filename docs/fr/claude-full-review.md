@@ -1,0 +1,46 @@
+[Tous les skills](README.md) · [English](../en/claude-full-review.md)
+
+# claude-full-review
+
+**Finir un travail : aucun doublon, aucun vrai défaut, documentation à jour.**
+
+## Pourquoi
+
+Une IA écrit souvent une fonction qui existe déjà, et les tests passent quand même. Une relecture rapide ne le voit pas.
+
+## Quand l'utiliser
+
+- Vous terminez une fonction ou une session de travail.
+- Vous voulez être sûr avant une fusion.
+
+## Ce qu'il va faire
+
+1. Écrit la différence exacte de votre travail.
+2. Cherche les doublons : chaque nouvelle fonction doit prouver qu'elle est nécessaire.
+3. Vérifie que le code suit les habitudes et le design du projet.
+4. Simplifie, puis cherche les bugs et les fuites.
+5. Corrige ce qui est réel, puis relit seulement les corrections.
+6. Met la documentation à jour.
+
+## Exemples
+
+| Vous dites | Ce qui se passe |
+|---|---|
+| « /claude-full-review » | Relit le travail de la session, en boucle. |
+| « Relis tout avant la fusion » | La même chose pour la branche. |
+| « /claude-full-review --rounds 1 » | Un seul tour, pour dépenser moins. |
+
+## Ce que vous recevez
+
+Un rapport : bugs, fuites, doublons retirés, et ce qui n'a pas été vérifié.
+
+## Limites
+
+- Ne pousse jamais et ne touche jamais à une pull request.
+- N'ajoute pas de protection contre un cas impossible.
+
+## Ce qu'il lui faut
+
+Claude Code, git et Python 3.8. Il utilise `memory-leak-review` et `project-docs` s'ils sont installés.
+
+[Installation](install.md) · [Instructions lues par l'agent](../../skills/claude-full-review/SKILL.md)

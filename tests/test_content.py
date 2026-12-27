@@ -84,7 +84,7 @@ class Docs(Seeded):
     def test_defects_and_traps(self):
         self.put("package.json", '{"scripts": {"build": "x"}}')
         self.put("src/app.js", "start()\n")
-        self.put("README.md", "# Lamp\n\nSee [guide](docs/guide.md#first-steps) and [none](docs/none.md).\n\n```sh\nnpm run build\nnpm run gone\n```\n\n`src/app.js` and `src/old.js`\n")
+        self.put("README.md", "# Lamp\n\nSee [guide](docs/guide.md#first-steps) and [none](docs/none.md).\n\n```sh\nnpm run build\nnpm run gone\ncd ../other && npm run theirs\n```\n\n`src/app.js` and `src/old.js`\n")
         self.put("docs/guide.md", "# Guide\n\n## First steps\n\n" + "word " * 120 + "\n\n[bad](#nothing)\n\n```md\n[not a link](nowhere.md)\n```\n\n![](x.png)\n")
         self.put("docs/lost.md", "# Lost\n\nNobody links here.\n")
         self.put("x.png", png(2, 2, lambda x, y: (0, 0, 0)))
@@ -97,6 +97,7 @@ class Docs(Seeded):
         self.assertEqual(code, 1)
         for text in ("dead-link x2", "docs/none.md", "npm run gone", "#nothing", "src/old.js", "wall x1", "image-alt x1", "docs/lost.md", "LAMP_COLOUR"):
             self.assertIn(text, out)
+        self.assertIn("ERROR dead-command x1", out)
         for text in ("run build", "nowhere.md", "#first-steps", "LAMP_SIZE (", "`src/app.js`"):
             self.assertNotIn(text, out)
 

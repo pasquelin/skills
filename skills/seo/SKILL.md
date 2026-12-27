@@ -55,8 +55,9 @@ Read only the reference that the case needs:
 | New domain or new addresses | `references/migration.md` |
 | Traffic, positions, speed, "did it work?" | `references/measure.md` |
 
-**Search rules change each month.** Before a statement that depends on a date (type of rich result, robot name,
-threshold), read the official page with your web tool. The references give the link and the date of the last check.
+**Search rules change each month.**
+Read the official page with your web tool before a statement on a rich result, a robot
+name or a threshold. The references give the link and the date of the last check.
 Prefer the documentation of the search engine to any blog. Without web access, say that the rule was not checked again.
 
 ## 4. Fix at the source

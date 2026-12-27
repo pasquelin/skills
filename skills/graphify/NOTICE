@@ -6,3 +6,7 @@ This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 Portions of this software were contributed under the MIT License prior to the
 relicensing and remain available under those terms. The original MIT license
 text is retained in LICENSE-MIT.
+
+Changes made in https://github.com/pasquelin/skills: the build steps of SKILL.md
+moved, word for word, to references/build.md, so that a question on an existing
+graph loads less text.

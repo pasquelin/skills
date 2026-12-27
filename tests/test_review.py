@@ -46,8 +46,8 @@ class Memory(unittest.TestCase):
 
     def test_growing_and_stable(self):
         script = "memory-leak-review/scripts/growth.py"
-        self.assertEqual(run(script, "--seconds", "20" if os.name == "nt" else "4", "--", sys.executable, "-c", self.GROW)[0], 1)
-        self.assertEqual(run(script, "--seconds", "20" if os.name == "nt" else "4", "--", sys.executable, "-c", "import time; time.sleep(60)")[0], 0)
+        self.assertEqual(run(script, "--seconds", "20" if os.name == "nt" else "8", "--", sys.executable, "-c", self.GROW)[0], 1)
+        self.assertEqual(run(script, "--seconds", "20" if os.name == "nt" else "8", "--", sys.executable, "-c", "import time; time.sleep(60)")[0], 0)
 
 
 def open_text(path):

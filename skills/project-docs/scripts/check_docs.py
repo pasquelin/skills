@@ -183,7 +183,13 @@ class Check:
             for tool, script in re.findall(r"\b(npm run|pnpm run|yarn run|bun run|pnpm|yarn) ([a-z][\w:.-]*)", text):
                 near = [s for d, s in self.scripts.items() if folder == d or folder.startswith(d + "/") or d == "" or d.startswith(folder)]
                 if near and tool.endswith("run") and not any(script in s for s in self.scripts.values()):
-                    self.add("ERROR", "dead-command", "no package.json has this script", f"{name}:{number} {tool} {script}")
+                    # The text can speak of another project: "cd ../mobile && pnpm run x", "in `mobile/`".
+                    line = doc.lines[number - 1]
+                    other = "../" in line or any(t.endswith("/") and t.strip("./") not in self.known for t in re.findall(r"`([^`\s]+)`", line))
+                    if other:
+                        self.add("INFO", "other-command", "a command of another project: not checked", f"{name}:{number} {tool} {script}")
+                    else:
+                        self.add("ERROR", "dead-command", "no package.json has this script", f"{name}:{number} {tool} {script}")
         for number, text in doc.ticks:
             if re.match(r"^[\w.@-]+(/[\w.@\[\]-]+)+\.[a-z]{1,5}$", text) and not re.search(r"^(https?|www|example|path|my|your)|\.(com|org|io|dev|fr|net)$", text):
                 here = os.path.normpath(os.path.join(folder, text)).replace(os.sep, "/")

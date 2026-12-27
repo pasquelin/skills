@@ -36,6 +36,6 @@ Check in this order. Stop at the first cause.
   a false date, and it makes all the dates useless. A time needs a time zone.
 - Google and Bing ignore `priority` and `changefreq`.
   https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
-- Traps seen in real projects: the git date of a template that all pages share, a shallow clone in the CI (all dates
-  become equal), a date in the data that nobody updates.
+- Traps seen in real projects: the git date of a template that all pages share; a date in the data that nobody updates.
+  With a shallow clone in the CI, all the dates become equal.
 - IndexNow (Bing and others): send only the addresses that changed. https://www.indexnow.org/faq

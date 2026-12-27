@@ -14,4 +14,4 @@ Safe Rust can leak: a leak is not undefined behaviour, so the compiler says noth
 
 **Pattern**: an owner type with `Drop` for anything acquired by hand; `scopeguard` between the acquisition and the owner.
 
-**Prove**: LeakSanitizer (nightly, `RUSTFLAGS=-Zsanitizer=leak` with an explicit `--target`, Linux mostly), Miri for unsafe code (`cargo miri test` reports leaks), `dhat` or `heaptrack` for growth, `tokio-console` for tasks. In a test: `Arc::strong_count` back to 1, or a counter in `Drop`. On macOS: `leaks --atExit -- ./binary`.
+**Prove**: LeakSanitizer (nightly, `RUSTFLAGS=-Zsanitizer=leak` with an explicit `--target`, Linux mostly). Unsafe code: Miri (`cargo miri test` reports leaks). Growth: `dhat` or `heaptrack`. Tasks: `tokio-console`. In a test: `Arc::strong_count` back to 1, or a counter in `Drop`. On macOS: `leaks --atExit -- ./binary`.

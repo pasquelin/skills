@@ -3,8 +3,8 @@
 Last check: 2026-12-27.
 
 An agent reads `AGENTS.md` (or `CLAUDE.md`, `GEMINI.md`…) at the start of each session. Each line costs each time. A study of
-2026 measured it: these files raise the cost by about 20 %, a text made automatically helps little or harms, and a general
-view of the repository does not help. Clear instructions are obeyed. https://arxiv.org/abs/2602.11988
+2026 measured it: these files raise the cost by about 20 %. A text made automatically helps little or harms. A general view
+of the repository does not help. Clear instructions are obeyed. https://arxiv.org/abs/2602.11988
 
 ## Put in it
 

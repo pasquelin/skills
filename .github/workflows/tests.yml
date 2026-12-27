@@ -19,3 +19,7 @@ jobs:
         with:
           python-version: '3.x'
       - run: python -m unittest discover tests
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node --test tests/graphics.test.mjs

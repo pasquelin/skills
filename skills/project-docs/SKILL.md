@@ -39,7 +39,7 @@ Who reads, and what do they want to do? One page answers one need. Do not mix th
 | know a detail | reference | tables: settings, options, errors, limits |
 | understand | explanation | why, how the parts work together, a diagram |
 
-An agent of AI has another need: read `references/for-agents.md` before you touch `AGENTS.md`, `CLAUDE.md` or a similar file.
+An AI agent has another need: read `references/for-agents.md` before you touch `AGENTS.md`, `CLAUDE.md` or a similar file.
 For a page for people, read `references/for-people.md`. For a diagram, read `references/diagrams.md`.
 
 - A new function changes the page that already speaks about the subject. Create a page only for a new need.
@@ -65,8 +65,8 @@ For a page for people, read `references/for-people.md`. For a diagram, read `ref
 - Run each command and each example that is safe. Check names, options, default values and limits in the code.
 - Do the "first steps" from an empty folder, exactly as they are written.
 - Look at the diagrams and the images: a diagram that is not drawn is a wall of code.
-- Read the page as a person who does not know the project, or give it to an agent that has no context, with three questions
-  that a user would ask. If the answer is wrong or slow to find, correct the page, not the reader.
+- Read the page as a person who does not know the project, or give it to an agent without context. Ask three questions of a
+  user. If the answer is wrong or slow to find, correct the page, not the reader.
 - Start the script again.
 
 ## Limits

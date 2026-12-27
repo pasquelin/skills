@@ -39,8 +39,8 @@ Answer with the lines that prove it:
 
 1. **Who owns it?** The owner must live as long as the resource, or longer.
 2. **How long must it live?** A resource for the life of the program is not a leak.
-3. **Does every path reach the release?** Check the early return, error, cancellation, timeout, second
-   call before the first ends, and resource that arrives after its owner is gone. Most leaks are there.
+3. **Does every path reach the release?** Check the early return, error, cancellation and timeout. Check
+   also a second call before the first ends, and a resource that arrives after its owner is gone. Most leaks are there.
 4. **Does it accumulate?** Find what repeats it and what limits it.
 
 | Verdict | Sign | Action |

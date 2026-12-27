@@ -1,0 +1,178 @@
+"""Tests of the scripts of mcp-utcp-tools and project-setup, on small seeded cases."""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "skills")
+AUDIT = "mcp-utcp-tools/scripts/audit_tools.py"
+SETUP = "project-setup/scripts/check_setup.py"
+
+
+def run(script, *args):
+    done = subprocess.run([sys.executable, os.path.join(ROOT, script), *args], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    return done.returncode, done.stdout.decode("utf-8", "replace")
+
+
+def tool(name, description, fields=(), required=(), **more):
+    return {"name": name, "description": description, "inputSchema": {
+        "type": "object", "properties": {f: {"type": "string", "description": "a value"} for f in fields}, "required": list(required), "additionalProperties": False}, **more}
+
+
+# A local MCP server. "old" starts with initialize; "new" refuses it, as since 2026-07-28; "noisy" writes a log on the wrong output.
+SERVER = r'''
+import json, sys
+kind, turn = sys.argv[1], 0
+tools = [{"name": n, "description": "Reads one thing of the kind " + n, "inputSchema": {"type": "object"}} for n in ("a", "b", "c")]
+if kind == "noisy": print("server started", flush=True)
+for line in sys.stdin:
+    m = json.loads(line)
+    if "id" not in m: continue
+    if m["method"] == "initialize":
+        r = {"error": {"code": -32601, "message": "unknown"}} if kind == "new" else {"result": {"protocolVersion": "2025-11-25"}}
+    elif kind == "new" and "io.modelcontextprotocol/protocolVersion" not in m["params"].get("_meta", {}):
+        r = {"error": {"code": -32602, "message": "no version"}}
+    else:
+        turn += 1
+        at = int(m["params"].get("cursor", 0))
+        page = {"tools": (tools[::-1] if kind == "old" and turn > 2 else tools)[at:at + 2]}
+        if at == 0: page["nextCursor"] = "2"
+        r = {"result": page}
+    print(json.dumps({"jsonrpc": "2.0", "id": m["id"], **r}), flush=True)
+'''
+
+
+class Tools(unittest.TestCase):
+    def setUp(self):
+        self.box = tempfile.TemporaryDirectory()
+        self.addCleanup(self.box.cleanup)
+
+    def file(self, name, data):
+        path = os.path.join(self.box.name, name)
+        with open(path, "w", encoding="utf-8") as file:
+            file.write(data if isinstance(data, str) else json.dumps(data))
+        return path
+
+    def test_defects(self):
+        fake = "gh" + "p_" + "a" * 24
+        code, out = run(AUDIT, self.file("bad.json", {"result": {"tools": [
+            tool("mesh.create", "Creates a new mesh in the scene from a list of points", ["scene_id"], ["scene_id"]),
+            tool("mesh.create", "Copies something", []),
+            tool("bad name", ""),
+            tool("mesh.delete", "Deletes a mesh of the scene for ever", ["mesh_id"], ["mesh_id", "ghost"]),
+            tool("scene_read", "Gives the complete state of one scene with its objects", ["scene_id"], ["scene_id"]),
+            tool("scene_get", "Gives the complete state of one scene with all its objects", ["scene_id"], ["scene_id"]),
+            tool("key", "Use the key " + fake),
+        ]}}))
+        self.assertEqual(code, 1, out)
+        for wanted in ("same-name x1", "name x1", "no-description x1", "required x1", "similar x1", "effect x1", "secret x1"):
+            self.assertIn(wanted, out)
+        self.assertNotIn(fake, out)
+
+    def test_clean_and_utcp(self):
+        code, out = run(AUDIT, self.file("good.json", [tool("mesh_create", "Creates a new mesh in the scene", ["scene_id"], ["scene_id"], outputSchema={"type": "object"})]))
+        self.assertEqual((code, "CHECK" in out), (0, False), out)
+        code, out = run(AUDIT, self.file("manual.json", {"utcp_version": "1.0.1", "manual_version": "1.0.0", "tools": [
+            {"name": "get_weather", "description": "Gives the weather of one city", "inputs": {"type": "object", "properties": {"city": {"type": "string"}}}, "tool_call_template": {"call_template_type": "http"}}]}))
+        self.assertEqual(code, 0, out)
+        self.assertIn("get_weather.city", out)
+
+    def test_find_and_compare(self):
+        old = [tool("mesh_create", "Creates a new mesh in the scene", ["name"]), tool("light_add", "Adds a lamp to the scene", ["name"])]
+        new = [tool("mesh_create", "Creates a new mesh in the scene", ["name", "unit"], ["unit"])]
+        asked = self.file("asked.json", [{"request": "put a lamp here", "tool": "light_add"}, {"request": "illuminate", "tool": "light_add"}])
+        code, out = run(AUDIT, self.file("old.json", old), "--requests", asked)
+        self.assertIn("1 of 2 in the first 5", out)
+        code, out = run(AUDIT, self.file("new.json", new), "--against", os.path.join(self.box.name, "old.json"))
+        self.assertEqual(code, 1, out)
+        self.assertIn("removed x1", out)
+        self.assertIn("mesh_create.unit", out)
+
+    def test_servers(self):
+        server = self.file("server.py", SERVER)
+        code, out = run(AUDIT, "--stdio", "--", sys.executable, server, "new")
+        self.assertEqual(code, 0, out)
+        self.assertIn("protocol: 2026-07-28\n3 tools", out.replace("\r", ""))
+        code, out = run(AUDIT, "--stdio", "--", sys.executable, server, "old")
+        self.assertIn("ERROR order", out)
+        code, out = run(AUDIT, "--stdio", "--", sys.executable, server, "noisy")
+        self.assertEqual(code, 2, out)
+        self.assertIn("standard output", out)
+
+
+class Setup(unittest.TestCase):
+    def test_project(self):
+        with tempfile.TemporaryDirectory() as top:
+            def put(name, text):
+                path = os.path.join(top, *name.split("/"))
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, "w", encoding="utf-8") as file:
+                    file.write(text)
+            self.assertIn("no-rules", run(SETUP, top)[1])
+            same = "".join(f"- The rule number {i} is the same in the two files.\n" for i in range(4))
+            put("AGENTS.md", same + "Write clean code.\n" + "word " * 3000)
+            put("GEMINI.md", same)
+            put("CLAUDE.md", "@AGENTS.md\n@docs/gone.md\n")
+            put("package.json", '{"scripts": {"build": "tsc"}}')
+            code, out = run(SETUP, top)
+            self.assertEqual(code, 1, out)
+            for wanted in ("dead-import", "vague", "copy: AGENTS.md and GEMINI.md", "no-test", "no-command", "no-automatic-check"):
+                self.assertIn(wanted, out)
+            self.assertEqual(out.count("CHECK heavy"), 1, out)
+            put("AGENTS.md", "A small shop. Test: `npm test` (3 s).\n")
+            put("CLAUDE.md", "@AGENTS.md\n")
+            put("GEMINI.md", "@AGENTS.md\n")
+            put("package.json", '{"scripts": {"test": "node --test"}}')
+            put(".github/workflows/ci.yml", "on: push\n")
+            code, out = run(SETUP, top)
+            self.assertEqual((code, "CHECK" in out), (0, False), out)
+
+
+class MapProject(unittest.TestCase):
+    """The map of project-audit: what it counts, what it leaves out, and that it writes nothing."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.top = Path(folder.name)
+        for name, text in {"src/main.py": "# TODO: later\nx = 1\n", "src/store.py": "y = 2\n" * 40, "tests/test_store.py": "@unittest.skip('later')\ndef test(): pass\n",
+                           "node_modules/a/index.js": "z\n" * 500, "docs/adr/001-store.md": "# Why\n", "package.json": "{}\n"}.items():
+            path = self.top / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+
+    def git(self, *args):
+        subprocess.run(["git", "-C", str(self.top), "-c", "user.name=T", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", *args], check=True, stdout=subprocess.DEVNULL)
+
+    def map(self, *args):
+        script = Path(__file__).resolve().parent.parent / "skills/project-audit/scripts/map_project.py"
+        done = subprocess.run([sys.executable, str(script), str(self.top), *args], stdout=subprocess.PIPE, encoding="utf-8")
+        self.assertEqual(done.returncode, 0)
+        return done.stdout
+
+    def test_without_git(self):
+        found = json.loads(self.map("--json"))
+        self.assertEqual(found["code"], {"Python": 44})
+        self.assertEqual((found["entries"], found["disabled_tests"], found["marks"]), (["src/main.py"], 1, {"TODO": 1}))
+        self.assertEqual((found["decisions"], found["history"]), (["docs/adr/001-store.md"], {}))
+
+    def test_history(self):
+        self.git("init", "-q")
+        self.git("add", "src", "tests", "package.json")
+        self.git("commit", "-qm", "start")
+        (self.top / "src/store.py").write_text("y = 3\n" * 40, encoding="utf-8")
+        self.git("commit", "-qam", "fix: wrong value")
+        first = json.loads(self.map("--json"))["hot"][0]
+        self.assertEqual((first["file"], first["changes"], first["fixes"]), ("src/store.py", 2, 1))
+        text = self.map()
+        self.assertNotIn("example.com", text)
+        status = subprocess.run(["git", "-C", str(self.top), "status", "--short"], stdout=subprocess.PIPE, encoding="utf-8").stdout
+        self.assertNotIn("graphify", status)
+        self.assertEqual(status.split(), ["??", "docs/", "??", "node_modules/"])
+
+
+if __name__ == "__main__":
+    unittest.main()
