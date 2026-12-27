@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""session-diff: write the diff one claude-full-review round reads.
+"""session-diff: write the diff one full-review round reads.
 
   session-diff.py --out FILE [--base REF] [--max-commits N] [PATH...]
       The session's changes: commits since the base, uncommitted edits and
@@ -13,19 +13,21 @@
   out of the diff and listed by name; --all-files keeps them.
 
 Exit status: 0 written, 3 nothing to review, 2 refused (the message says why).
-The working tree, the index and the branches are left as they are; --mark and
---since store unreachable objects that git's own collection removes later.
+Nothing is written in the repository: some agents forbid it. --mark and --since keep
+their git objects in the folder <mark>.git, next to the mark.
 """
 
 import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 
 INTEGRATION = ("develop", "dev", "main", "master", "trunk")
 MAX_COMMITS = 60
+MAX_ASKED = 80
 MAX_UNTRACKED_BYTES = 512 * 1024
 GENERATED_NAMES = {
     "package-lock.json", "npm-shrinkwrap.json", "pnpm-lock.yaml", "yarn.lock", "bun.lock", "bun.lockb",
@@ -196,7 +198,7 @@ def write(path, header, diff):
 
 def header(what, base, left_out, skipped):
     lines = [
-        "claude-full-review: " + what,
+        "full-review: " + what,
         "repository: " + TOP,
         "base: " + base,
         "Review ONLY the changes below. The code lives in the repository above: read its files for context.",
@@ -225,6 +227,14 @@ def tell_skipped(skipped):
         print("left out, generated: " + ", ".join(names[:8]) + more)
 
 
+def asked(base):
+    """What the commits say that they do, so that each reviewer can compare it with the code."""
+    lines = [line for line in text(["log", "--reverse", "--format=%B", base + "..HEAD"]).splitlines()
+             if line.strip() and not re.match(r"[A-Z][A-Za-z-]+-[Bb]y: ", line)]
+    more = ["asked: (%d more lines: read git log)" % (len(lines) - MAX_ASKED)] if len(lines) > MAX_ASKED else []
+    return ["asked: " + line for line in lines[:MAX_ASKED]] + more
+
+
 def session(args):
     paths = scoped(args.paths)
     base, origin, commits, warning = session_base(args.base, args.max_commits)
@@ -236,14 +246,31 @@ def session(args):
         fail("nothing to review since %s (%s)" % (base[:10], origin), 3)
     what = "the session's changes, %s (%s) to the working tree: %d commits, uncommitted edits, %d untracked files" % (
         base[:10], origin, commits, len(shown))
-    write(args.out, header(what, base, left_out, skipped), tracked + b"".join(as_new(path) for path in shown))
+    write(args.out, header(what, base, left_out, skipped) + asked(base), tracked + b"".join(as_new(path) for path in shown))
     tell_skipped(skipped)
     if warning:
         print("warning: " + warning)
 
 
+def beside(mark):
+    """Give git an index and an object store next to the mark. The repository is only read."""
+    store = os.path.abspath(mark) + ".git"
+    os.makedirs(os.path.join(store, "objects"), exist_ok=True)
+    known = [os.path.abspath(os.path.join(TOP, text(["rev-parse", "--git-path", "objects"]))),
+             os.environ.get("GIT_ALTERNATE_OBJECT_DIRECTORIES")]
+    index = os.path.join(TOP, text(["rev-parse", "--git-path", "index"]))
+    if os.path.exists(index):
+        shutil.copyfile(index, os.path.join(store, "index"))
+    os.environ.update({
+        "GIT_INDEX_FILE": os.path.join(store, "index"), "GIT_OBJECT_DIRECTORY": os.path.join(store, "objects"),
+        "GIT_ALTERNATE_OBJECT_DIRECTORIES": os.pathsep.join(path for path in known if path)})
+
+
 def mark(args):
-    snapshot = text(["stash", "create"]) or text(["rev-parse", "HEAD"])
+    beside(args.mark)
+    out(["add", "-u", "--", ":/"])
+    os.environ.update({"GIT_%s_%s" % (who, what): "session-diff" for who in ("AUTHOR", "COMMITTER") for what in ("NAME", "EMAIL")})
+    snapshot = text(["-c", "commit.gpgSign=false", "commit-tree", text(["write-tree"]), "-p", "HEAD", "-m", "mark"])
     blobs = {path: text(["hash-object", "-w", "--", path]) if readable(path) else None for path in untracked([])}
     with open(args.mark, "w", encoding="utf-8") as file:
         json.dump({"snapshot": snapshot, "untracked": blobs}, file)
@@ -259,6 +286,7 @@ def retitled(diff, old, new, path):
 
 
 def since(args):
+    beside(args.since)
     with open(args.since, encoding="utf-8") as file:
         saved = json.load(file)
     paths = scoped(args.paths)
@@ -288,7 +316,8 @@ def since(args):
     if not diff and not notes and not left_out:
         fail("nothing changed since the mark", 3)
     what = "only what changed since the mark %s (the cures of the last round)" % saved["snapshot"][:10]
-    write(args.out, header(what, saved["snapshot"], left_out, skipped) + notes, diff)
+    where = ["objects: " + os.environ["GIT_OBJECT_DIRECTORY"]]
+    write(args.out, header(what, saved["snapshot"], left_out, skipped) + where + notes, diff)
     tell_skipped(skipped)
 
 

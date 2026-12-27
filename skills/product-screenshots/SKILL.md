@@ -33,7 +33,7 @@ Use the test data or the demonstration mode of the project. Never fill a product
 
 ## 3. Take
 
-`<skill>` is the folder of this file.
+`<skill>` is the folder of this file. On Windows, use `py -3`.
 
 **Web, or an application in a browser.** `scripts/shoot.mjs` waits for the fonts and the images, stops time and motion, and
 compares two images in sequence. It refuses a page with an error and keeps the old file. The first lines of the script give
@@ -71,6 +71,7 @@ function that does not exist. For many images, look first at one sheet of small 
 - Take no image of a production account without agreement. Publish nothing without agreement.
 - Close only the simulators, browsers and servers that you started.
 - Write no notes file. The list `shots.json` belongs to the project if the user wants to repeat the capture.
+- Never commit the `storage` file: it holds an open session.
 
 ## Report
 

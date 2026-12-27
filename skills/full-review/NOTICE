@@ -1,0 +1,5 @@
+references/passes.md is an original text. Its ideas come in part from:
+- the skill review-agent of Codex, https://github.com/openai/codex (Apache-2.0);
+- the skill code-simplification, https://github.com/addyosmani/agent-skills (MIT).
+The point "Asked" of SKILL.md comes from an idea of the skill code-review,
+https://github.com/mattpocock/skills (MIT).

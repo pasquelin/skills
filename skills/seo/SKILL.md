@@ -11,7 +11,7 @@ The right page is found, shown at one address, in the right language, and it ans
 
 Fixed: the limits, a proof for each finding, and the words "not measured" for what you did not measure.
 
-The steps are a tested default, not a ceiling. Use your own judgment and all your abilities. Look also for problems
+The steps are a tested default, not a ceiling. Look also for problems
 that no text here names. If a tool or a rule here has a successor, use the successor.
 
 ## 1. Frame

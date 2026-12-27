@@ -20,6 +20,7 @@ Chaque page dit pourquoi le skill existe, quand l'utiliser, ce qu'il va faire, e
 | Skill | Ce qu'il vous apporte | Vous dites |
 |---|---|---|
 | [`project-setup`](project-setup.md) | Donner de bonnes bases à vos agents IA, sans gaspiller de jetons. | « Optimise mon AGENTS.md » |
+| [`skill-updater`](skill-updater.md) | Améliorer vos skills avec les meilleurs skills publics, preuve à l'appui. | « Mets à jour mes skills » |
 
 ### Construire
 
@@ -34,7 +35,7 @@ Chaque page dit pourquoi le skill existe, quand l'utiliser, ce qu'il va faire, e
 
 | Skill | Ce qu'il vous apporte | Vous dites |
 |---|---|---|
-| [`claude-full-review`](claude-full-review.md) | Finir un travail : aucun doublon, aucun vrai défaut, documentation à jour. | « /claude-full-review » |
+| [`full-review`](full-review.md) | Finir un travail : aucun doublon, aucun vrai défaut, documentation à jour. | « /full-review » |
 | [`memory-leak-review`](memory-leak-review.md) | Trouver ce que votre programme prend et ne rend jamais. | « La mémoire de mon serveur grandit chaque jour » |
 | [`cleanup`](cleanup.md) | Supprimer ce qui ne sert plus, sans perdre de travail. | « Fais le ménage » |
 
@@ -57,7 +58,7 @@ Chaque page dit pourquoi le skill existe, quand l'utiliser, ce qu'il va faire, e
 
 ## Un parcours habituel
 
-`project-audit` → `project-setup` → `issue-writer` → `feature-builder` → `claude-full-review` → `cleanup`
+`project-audit` → `project-setup` → `issue-writer` → `feature-builder` → `full-review` → `cleanup`
 
 Comprendre, préparer, définir, construire, vérifier, ranger. Chaque skill fonctionne aussi seul.
 

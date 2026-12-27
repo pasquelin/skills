@@ -21,7 +21,7 @@ of the repository does not help. Clear instructions are obeyed. https://arxiv.or
 - General advice ("write clean code"), history, praise.
 - A method imposed on the smallest detail. Fix the result, the limits and the proof. Models improve: leave them room.
 
-For each line, ask: "without it, would the agent make an error?" If not, remove it. Try to stay under 100 lines.
+For each line, ask: "without it, would the agent make an error?" If not, remove it. Try to stay under 1,000 tokens.
 
 ## One source
 

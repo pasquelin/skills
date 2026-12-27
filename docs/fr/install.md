@@ -7,12 +7,14 @@ Les commandes pour macOS, Linux et Windows sont dans le [README](../../README.fr
 - **Tous ou quelques-uns ?** Chaque description est chargée à toutes les sessions, environ 150 jetons par skill. Liez seulement ceux que vous utilisez.
 - **Un dossier du même nom existe déjà ?** Regardez-le et déplacez-le d'abord. Le lien prend ensuite sa place.
 - **Ne déplacez pas et ne supprimez pas le projet copié.** Les liens pointent vers lui.
+- **Codex ?** Remplacez `~/.claude/skills` par `~/.agents/skills` dans les commandes. Appelez un skill avec `$full-review` :
+  depuis sa version 0.176, Codex choisit un skill par son nom seulement.
 - **Un autre agent ?** Mettez les liens dans le dossier de skills qu'il lit.
 
 ## Ce qu'il faut aux skills
 
 - Python 3.8 ou plus pour les scripts, sur macOS, Linux ou Windows. Ils n'installent rien.
-- git pour `claude-full-review`, `cleanup` et `memory-leak-review`. `issue-writer` publie avec [`gh`](https://cli.github.com) ou l'outil du projet.
+- git pour `full-review`, `cleanup` et `memory-leak-review`. `issue-writer` publie avec [`gh`](https://cli.github.com) ou l'outil du projet.
 - Node 18 ou plus pour les outils de `graphics-testing`. Installez les trois skills `graphics-` ensemble : ils partagent les mêmes outils.
-- Un nom qui commence par `claude-` marque un skill qui a besoin de Claude Code. Il ne marche pas avec d'autres agents.
-- En option, jamais téléchargés sans votre accord : [`jscpd`](https://github.com/kucherenko/jscpd) pour `claude-full-review`, et [Playwright](https://playwright.dev) pour `product-screenshots`.
+- Tous les skills marchent avec tout agent. `full-review` utilise les skills natifs de Claude Code s'ils existent, sinon ses propres passes.
+- En option, jamais téléchargés sans votre accord : [`jscpd`](https://github.com/kucherenko/jscpd) pour `full-review`, et [Playwright](https://playwright.dev) pour `product-screenshots`.

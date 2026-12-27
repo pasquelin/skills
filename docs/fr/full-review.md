@@ -1,6 +1,6 @@
-[Tous les skills](README.md) · [English](../en/claude-full-review.md)
+[Tous les skills](README.md) · [English](../en/full-review.md)
 
-# claude-full-review
+# full-review
 
 **Finir un travail : aucun doublon, aucun vrai défaut, documentation à jour.**
 
@@ -17,7 +17,7 @@ Une IA écrit souvent une fonction qui existe déjà, et les tests passent quand
 
 1. Écrit la différence exacte de votre travail.
 2. Cherche les doublons : chaque nouvelle fonction doit prouver qu'elle est nécessaire.
-3. Vérifie que le code suit les habitudes et le design du projet.
+3. Vérifie que le code suit les habitudes et le design du projet, et fait ce que vous avez demandé.
 4. Simplifie, puis cherche les bugs et les fuites.
 5. Corrige ce qui est réel, puis relit seulement les corrections.
 6. Met la documentation à jour.
@@ -26,9 +26,9 @@ Une IA écrit souvent une fonction qui existe déjà, et les tests passent quand
 
 | Vous dites | Ce qui se passe |
 |---|---|
-| « /claude-full-review » | Relit le travail de la session, en boucle. |
+| « /full-review » | Relit le travail de la session, en boucle. |
 | « Relis tout avant la fusion » | La même chose pour la branche. |
-| « /claude-full-review --rounds 1 » | Un seul tour, pour dépenser moins. |
+| « /full-review --rounds 1 » | Un seul tour, pour dépenser moins. |
 
 ## Ce que vous recevez
 
@@ -41,6 +41,7 @@ Un rapport : bugs, fuites, doublons retirés, et ce qui n'a pas été vérifié.
 
 ## Ce qu'il lui faut
 
-Claude Code, git et Python 3.8. Il utilise `memory-leak-review` et `project-docs` s'ils sont installés.
+git et Python 3.8. Il marche avec tout agent. Claude Code utilise ses skills natifs `simplify` et `code-review`. Codex et les
+autres agents utilisent deux passes courtes, fournies avec le skill. Il utilise `memory-leak-review` et `project-docs` s'ils sont installés.
 
-[Installation](install.md) · [Instructions lues par l'agent](../../skills/claude-full-review/SKILL.md)
+[Installation](install.md) · [Instructions lues par l'agent](../../skills/full-review/SKILL.md)

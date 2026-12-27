@@ -30,9 +30,10 @@ node <tools>/frames.mjs --before a1.txt a2.txt a3.txt --after b1.txt b2.txt b3.t
 ```
 
 - `--measure` waits to be alone on the card. DISTURBED: another program uses the card. Tell the user, and do not conclude.
+  Start it in the background: the turn can take 30 minutes. Code 75: no turn, try again later.
 - Three runs or more of each version, **alternately** (A B A B A B): heat and frequency then disturb both. Put all the runs in one
   job of the queue.
-- Leave out the start: shaders and caches. Measure the start separately, because the user feels it.
+- Give 60 frames or more for each run: `frames.mjs` leaves out the first 30 (`--skip`). Measure the start separately, because the user feels it.
 - No limit of the screen (vsync) for the capacity. With it for the regularity.
 - FPS hide the hitches. Read the median, p95, p99 and hitches.
 
@@ -52,7 +53,8 @@ longest path. Do the largest cost first.
 
 One change, one measure. Do the measure again after the change, and `compare.mjs sequence` of `graphics-testing` for the image.
 Faster with a worse image is a different quality level, not an optimization: tell it, and let the user decide. If the gain is
-smaller than the noise, take the change out: complexity without gain is a loss.
+smaller than the noise, take the change out: complexity without gain is a loss. `PASS` of `frames.mjs` means only "no loss". The word
+`faster` proves a gain above 5 % (`--max` changes this limit).
 
 Frequent causes: pipeline or shader created during the play; buffer or texture created at each frame; reading back that waits for
 the card; too many passes at full size; format larger than necessary; no culling; same work done two times; state sorted badly.

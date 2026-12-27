@@ -25,6 +25,8 @@ adb exec-out screencap -p > home.png             # in PowerShell, use: adb shell
 adb shell am broadcast -a com.android.systemui.demo -e command exit
 ```
 
+Then put back the theme that you found.
+
 ## Move in the application
 
 Use the test tool of the project (Maestro, Detox, XCUITest, Espresso, Playwright for Electron). A deep link is more stable

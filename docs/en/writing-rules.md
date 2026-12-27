@@ -20,7 +20,8 @@ writing standard of the aerospace industry. Short and exact text costs fewer tok
 - **For all projects.** No setting, path or example from one project.
 - **For all machines.** macOS, Linux and Windows.
 - **No memory.** A skill keeps no notes between two runs.
-- **English names.** A name starts with `claude-` if the skill needs Claude Code.
+- **For all agents.** Use a native function when the agent has it, and supply a short replacement when it does not. Never use `claude` in a
+  name: the format refuses it. Names are in English.
 - **No ceiling for the model.** Models improve. A skill fixes the result, the limits and the proof. Its method is a default that a better model can replace.
 - **Low cost.** A script does what does not need a model.
 - **Useful.** Test the skill with and without, on a project with planted defects. If it brings nothing, do not keep it.

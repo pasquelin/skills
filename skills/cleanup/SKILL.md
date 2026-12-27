@@ -44,7 +44,7 @@ python3 <skill>/scripts/clean.py apply <plan> --safe [--skip 4,7-9]
 ```
 
 The script checks each entry again. It refuses an entry that changed since the scan.
-If the user asked only for a list or an audit, stop before this step.
+Did the user really ask for a cleanup? If not, or if they want only a list or an audit, show the summary and stop here.
 
 ## 3. Ask for the rest
 

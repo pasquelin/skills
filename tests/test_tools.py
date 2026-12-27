@@ -1,4 +1,7 @@
-"""Tests of the scripts of mcp-utcp-tools and project-setup, on small seeded cases."""
+"""Tests of the scripts of mcp-utcp-tools, project-setup and skill-updater, on small seeded cases."""
+import contextlib
+import importlib.util
+import io
 import json
 import os
 import subprocess
@@ -172,6 +175,53 @@ class MapProject(unittest.TestCase):
         status = subprocess.run(["git", "-C", str(self.top), "status", "--short"], stdout=subprocess.PIPE, encoding="utf-8").stdout
         self.assertNotIn("graphify", status)
         self.assertEqual(status.split(), ["??", "docs/", "??", "node_modules/"])
+
+
+class FindSkills(unittest.TestCase):
+    """Without the network: GitHub is replaced by a small answer."""
+
+    def setUp(self):
+        spec = importlib.util.spec_from_file_location("find_skills", os.path.join(ROOT, "skill-updater/scripts/find_skills.py"))
+        self.module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.module)
+
+    def call(self, api, *args):
+        self.module.api, self.module.run = api, lambda *command, **more: ""
+        out, errors, sys.argv = io.StringIO(), io.StringIO(), ["find_skills.py", *args]
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(errors):
+            code = self.module.main()
+        return code, out.getvalue(), errors.getvalue()
+
+    def test_search(self):
+        repo = lambda name, stars: {"full_name": name, "stargazers_count": stars, "default_branch": "main", "pushed_at": "2026-01-02T00:00:00Z", "license": None}
+        tree = ["a/review/SKILL.md", "docs/fr/review/SKILL.md", "a/cooking/SKILL.md", "review/README.md"]
+
+        def api(path, raw=False):
+            if path.startswith("/search"):
+                return {"items": [repo("small/one", 60), repo("big/one", 900), repo("me/mine", 5000), repo("broken/one", 70)]}
+            if "broken" in path:
+                raise OSError("refused")
+            return {"sha": "0123456789abcdef"} if "/commits/" in path else {"tree": [{"path": p, "size": 400} for p in tree]}
+
+        code, text, errors = self.call(api, "search", "review", "--match", "review", "--exclude", "Me/Mine")
+        rows = [line for line in text.splitlines() if "SKILL.md" in line]
+        self.assertEqual(code or 0, 0)
+        self.assertEqual([r.split(" | ")[4] for r in rows], ["big/one", "small/one"], "most stars first, one copy for each repository")
+        self.assertTrue(all("NONE" in r and r.endswith("a/review/SKILL.md") for r in rows))
+        self.assertIn("broken/one", errors)
+
+    def test_get_is_not_a_skill(self):
+        with tempfile.TemporaryDirectory() as top:
+            _, text, _ = self.call(lambda path, raw=False: b"---\nname: x\n---\n", "get", "a/b", "main", "../../x/SKILL.md", "--out", top)
+            self.assertEqual(Path(text.strip()).parent, Path(top), "stays in the folder")
+            self.assertTrue(text.strip().endswith(".txt"), "an agent must not load it")
+
+    def test_mine(self):
+        with tempfile.TemporaryDirectory() as top:
+            Path(top, "one").mkdir()
+            Path(top, "one", "SKILL.md").write_text("---\nname: one\ndescription: >\n  Twelve chars\n  and more\n---\nBody\n", encoding="utf-8")
+            _, text, _ = self.call(None, "mine", top)
+            self.assertRegex(text, r"one \| 5 \| \d+ \| 0 \| unknown")
 
 
 if __name__ == "__main__":

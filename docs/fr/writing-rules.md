@@ -20,7 +20,8 @@ d'écriture de l'industrie aéronautique. Un texte court et exact coûte moins d
 - **Pour tous les projets.** Aucun réglage, chemin ou exemple tiré d'un seul projet.
 - **Pour toutes les machines.** macOS, Linux et Windows.
 - **Sans mémoire.** Un skill ne garde aucune note entre deux utilisations.
-- **Des noms anglais.** Un nom commence par `claude-` si le skill a besoin de Claude Code.
+- **Pour tous les agents.** Utilisez la fonction native si l'agent l'a, et fournissez un remplacement court s'il ne l'a pas. Jamais `claude`
+  dans un nom : le format le refuse. Les noms sont en anglais.
 - **Aucun plafond pour le modèle.** Les modèles progressent. Un skill fixe le résultat, les limites et la preuve. Sa méthode est un choix par défaut qu'un meilleur modèle peut remplacer.
 - **Peu coûteux.** Un script fait ce qui n'a pas besoin d'un modèle.
 - **Utile.** Testez avec et sans le skill, sur un projet qui contient des défauts connus. S'il n'apporte rien, ne le gardez pas.

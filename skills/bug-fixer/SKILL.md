@@ -26,7 +26,7 @@ judge for all that follows: it must be quick, and red for the right reason.
 
 Choose the cut that removes the most, at the lowest cost:
 
-- **Time**: it worked before. `git bisect run <command>`, or compare with the last good version.
+- **Time**: it worked before. `git bisect run <command>` in a separate worktree, or compare with the last good version.
 - **Path**: look at the value in the middle, between the place where it is right and the place where it is wrong. Continue in the wrong half.
 - **Data**: remove half of the input until the smallest one that fails.
 - **Context**: same code in another machine, browser, account or empty setting.
@@ -59,7 +59,8 @@ to help the users now, call it temporary and give the real correction to do.
 - Look before you repair: keep the logs, the data and the state that show the defect. Do not restart, empty or reinstall first.
 - On a real service: read only. Restart, rollback, repair of data or a setting only with agreement. If the users suffer now, propose to return
   to the last good version first, then look for the cause.
-- Do not mix the correction with a rewrite. A defect with another cause is reported, not corrected.
+- Do not mix the correction with a rewrite. Two causes of the same symptom: correct both. Another
+  symptom: report it, do not correct it.
 - Remove your traces and debug output. No personal data in a test or a report. Commit and push only if asked. Write no notes file.
 
 ## Report

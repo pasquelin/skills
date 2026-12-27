@@ -30,7 +30,8 @@ Read `references/symptoms.md` for the probable causes and the quickest test of e
   wrong buffer names the pass. Its inputs are right, its output is wrong.
 - **In time**: turn off the history. The defect disappears: it is in the reuse, the rejection or the motion vectors.
   The defect stays: it is in the frame itself.
-- **In the code**: `git bisect run` with `compare.mjs image` or `sequence` as judge (code 0 good, 1 bad). Return 125 if the build
+- **In the code**: `git bisect run` in a separate worktree. The judge is `compare.mjs image` or `sequence`, with `--max` or `--noise`
+  (code 0 good, 1 bad). Return 125 if the build
   fails or if the comparison gives another code.
 - **In the data**: a constant in place of a texture, of a matrix, of a light.
 - **In the machine**: other backend or software render. Correct only there: precision, undefined behaviour, limits, driver.

@@ -10,10 +10,10 @@ A leak is a resource that is never given back, or a collection that grows withou
 sockets, threads, tasks and graphics buffers can all leak.
 
 The script finds every known acquisition. You find the release, which no pattern can do. Use both: a
-lead is not a leak, and code that looks clean can leak. `<skill>` is the folder of this file.
+lead is not a leak, and code that looks clean can leak. `<skill>` is the folder of this file. On Windows, use `py -3`.
 
 Fixed: the proof for each leak and an honest report. The steps and the language files are a tested default,
-not a ceiling. Use your own judgment and all your abilities. If you know a better way to get the same
+not a ceiling. If you know a better way to get the same
 proof, use it. Look also for leaks that no file here names. Languages change: if a language file and the
 version that the project uses disagree, the version is right.
 
@@ -56,10 +56,11 @@ work. Run one measure at a time.
 
 Repeat the scenario 10 times, then 50. Let the runtime collect, then compare. **A leak grows with the number
 of repeats.** A warm cache or an allocator that keeps memory becomes stable. The language file names the
-tool that shows what is kept. For a quick answer on macOS or Linux:
+tool that shows what is kept. For a quick answer, start this in the background and
+repeat the scenario while it runs:
 
 ```bash
-python3 <skill>/scripts/growth.py --seconds 60 --pid <pid>       # repeat the scenario during this time
+python3 <skill>/scripts/growth.py --seconds 60 --pid <pid>
 python3 <skill>/scripts/growth.py --seconds 60 -- <command>
 ```
 

@@ -11,7 +11,7 @@ Each function that a person can see or use has its documentation.
 ## What is fixed, and what is not
 
 Fixed: true text checked against the product, no information lost, understandable by the reader, and the limits below.
-The steps are a tested default, not a ceiling. Use your own judgment and all your abilities. The project's own rules and
+The steps are a tested default, not a ceiling. The project's own rules and
 documentation tool have priority. If a better form exists for the reader, use it.
 
 ## 1. Measure

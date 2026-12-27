@@ -72,7 +72,7 @@ Defaults by size. The real limit is the context used and the measured selection:
 3. **Task**: a real agent does complete tasks. Count: success, wrong tools, repeated calls, tokens, time. Look at the real state
    after, not only at the answer.
 4. **Permission**: a refused right, the data of another user, a hostile text in a result, a write sent two times.
-5. **Compatibility**: compare with the catalog that others use. Old names still answer, with the same meaning.
+5. **Compatibility**: keep the old catalog (`--save old.json`), then check the new one with `--against old.json`. Old names still answer, with the same meaning.
 
 Keep a change only if the tasks succeed as often or more. Fewer tokens with more errors is a loss.
 

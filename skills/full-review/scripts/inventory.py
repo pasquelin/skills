@@ -66,6 +66,8 @@ def read(path):
             top = line[len("# repository: "):]
         elif line.startswith("# base: "):
             base = line[len("# base: "):]
+        elif line.startswith("# objects: "):
+            os.environ["GIT_ALTERNATE_OBJECT_DIRECTORIES"] = line[len("# objects: "):]
         elif line.startswith("+++ "):
             name = line[4:].rstrip("\t")
             name = name[2:] if name.startswith("b/") else name
@@ -125,15 +127,19 @@ def clones(top, base, added, npx):
     if not command:
         return None, "jscpd is not installed"
     with tempfile.TemporaryDirectory() as folder:
-        try:
-            done = subprocess.run(
-                [*command, "--baseline-from-ref", base, "--new-only", "--ignore-identifiers", "--similarity",
-                 "--min-tokens", "40", "--min-lines", "5", "--workers", "2", "--reporters", "json",
-                 "--output", folder, "."],
-                cwd=top, capture_output=True, timeout=JSCPD_SECONDS)
-        except subprocess.TimeoutExpired:
-            return None, "jscpd took over %d s" % JSCPD_SECONDS
         report = os.path.join(folder, "jscpd-report.json")
+        # The baseline makes a worktree. Some agents forbid it: then all the copies are read, and filtered below.
+        for baseline in (["--baseline-from-ref", base, "--new-only"], []):
+            try:
+                done = subprocess.run(
+                    [*command, *baseline, "--ignore-identifiers", "--similarity",
+                     "--min-tokens", "40", "--min-lines", "5", "--workers", "2", "--reporters", "json",
+                     "--output", folder, "."],
+                    cwd=top, capture_output=True, timeout=JSCPD_SECONDS)
+            except subprocess.TimeoutExpired:
+                return None, "jscpd took over %d s" % JSCPD_SECONDS
+            if os.path.exists(report):
+                break
         if not os.path.exists(report):
             why = (done.stderr or done.stdout).decode(errors="replace").strip().split("\n")[0]
             return None, "jscpd failed: " + why[:200]

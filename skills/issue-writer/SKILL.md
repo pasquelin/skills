@@ -11,7 +11,7 @@ without a guess. Anyone can check that it is finished.
 ## What is fixed, and what is not
 
 Fixed: no open decision in a published issue, checks that can fail, agreement before publication, and the limits below.
-The steps are a tested default, not a ceiling. Use your own judgment and all your abilities. Match the effort to the
+The steps are a tested default, not a ceiling. Match the effort to the
 subject: a wrong word on a button needs one short issue, no study and no question.
 
 ## 1. Look before you ask

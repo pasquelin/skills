@@ -1,6 +1,6 @@
 ---
 name: feature-builder
-description: Builds a function from an issue or a clear request to tested code, ready for review. Use it to build, add, implement or continue a function, or to do an issue ("fais l'issue 42", "ajoute", "implémente", "développe"). If the need is not clear, see issue-writer. For a defect, see bug-fixer. For the final review, see claude-full-review.
+description: Builds a function from an issue or a clear request to tested code, ready for review. Use it to build, add, implement or continue a function, or to do an issue ("fais l'issue 42", "ajoute", "implémente", "développe"). If the need is not clear, see issue-writer. For a defect, see bug-fixer. For the final review, see full-review.
 ---
 
 # feature-builder
@@ -10,7 +10,7 @@ The function does what was asked, a person can see it work, and it looks like th
 ## What is fixed, and what is not
 
 Fixed: the request is satisfied and proved, the rules of the project are obeyed, and the limits below. The steps are a tested
-default, not a ceiling. Use your own judgment and all your abilities. A change of three lines needs no plan: do it, test it, tell it.
+default, not a ceiling. A change of three lines needs no plan: do it, test it, tell it.
 
 ## 1. Understand
 

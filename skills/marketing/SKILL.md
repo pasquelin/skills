@@ -12,8 +12,7 @@ Each statement is true today.
 
 Fixed: the limits, a proof for each statement, and an honest report.
 
-The steps are a tested default, not a ceiling. Use your own judgment, your knowledge of the craft and all your
-abilities. Propose an angle that the user did not think of. The text must sound like the brand, not like this skill.
+The steps are a tested default, not a ceiling. Use your knowledge of the craft. Propose an angle that the user did not think of. The text must sound like the brand, not like this skill.
 
 ## 1. Frame
 

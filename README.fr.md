@@ -34,6 +34,7 @@ Vous demandez avec vos mots. **Ouvrez un skill pour lire pourquoi il existe, qua
 | Skill | Ce qu'il vous apporte | Vous dites |
 |---|---|---|
 | [`project-setup`](docs/fr/project-setup.md) | Donner de bonnes bases à vos agents IA, sans gaspiller de jetons. | « Optimise mon AGENTS.md » |
+| [`skill-updater`](docs/fr/skill-updater.md) | Améliorer vos skills avec les meilleurs skills publics, preuve à l'appui. | « Mets à jour mes skills » |
 
 ### Construire
 
@@ -48,7 +49,7 @@ Vous demandez avec vos mots. **Ouvrez un skill pour lire pourquoi il existe, qua
 
 | Skill | Ce qu'il vous apporte | Vous dites |
 |---|---|---|
-| [`claude-full-review`](docs/fr/claude-full-review.md) | Finir un travail : aucun doublon, aucun vrai défaut, documentation à jour. | « /claude-full-review » |
+| [`full-review`](docs/fr/full-review.md) | Finir un travail : aucun doublon, aucun vrai défaut, documentation à jour. | « /full-review » |
 | [`memory-leak-review`](docs/fr/memory-leak-review.md) | Trouver ce que votre programme prend et ne rend jamais. | « La mémoire de mon serveur grandit chaque jour » |
 | [`cleanup`](docs/fr/cleanup.md) | Supprimer ce qui ne sert plus, sans perdre de travail. | « Fais le ménage » |
 
@@ -94,6 +95,7 @@ Les skills écrits ici suivent trois règles :
 ## Installer
 
 Un skill ne s'installe pas seul. Copiez le projet dans un dossier que vous gardez, puis liez les skills à Claude Code.
+Pour Codex, remplacez `.claude` par `.agents` dans les commandes.
 
 **macOS et Linux**, tous les skills :
 
@@ -134,6 +136,7 @@ Ouvrez ensuite une nouvelle session, tapez `/` et cherchez les noms. Demandez av
 [MIT](LICENSE), sauf `graphify`. Il vient de [Graphify-Labs](https://github.com/Graphify-Labs/graphify) et garde sa propre licence dans son
 dossier : Apache 2.0, et MIT pour ses parties plus anciennes.
 
-Merci à [mattpocock/skills](https://github.com/mattpocock/skills) (idées de `issue-writer`) et à
+Merci à [mattpocock/skills](https://github.com/mattpocock/skills) (idées de `issue-writer` et `full-review`), à
+[Codex](https://github.com/openai/codex) et [agent-skills](https://github.com/addyosmani/agent-skills) (idées de `full-review`), et à
 [marketingskills](https://github.com/coreyhaines31/marketingskills) (idées de `marketing`). La comparaison d'images de `graphics-testing` est une
 réalisation propre de [FLIP](https://research.nvidia.com/publication/2020-07_FLIP) (Andersson et al., 2020). Ses outils viennent de Trillion3D.

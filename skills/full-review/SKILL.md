@@ -1,19 +1,22 @@
 ---
-name: claude-full-review
-description: Full review, in a loop, of the code that a session or branch changed - duplicates of existing code, project patterns, `simplify`, then bugs and leaks with `code-review`. Fixes what it finds. Use it for /claude-full-review, a full or complete review ("revue complète"), "clean up and review before merging", "check I did not duplicate anything", or when repository rules ask for simplify then code-review. For one quick review pass, use code-review. Never pushes, never touches a pull request.
-argument-hint: "[--base <commit>] [--rounds N] [paths…]"
+name: full-review
+description: Full review, in a loop, of the code that a session or branch changed - duplicates of existing code, project patterns, simplification, then bugs and leaks. Fixes what it finds. Use it for /full-review, a full or complete review ("revue complète"), "clean up and review before merging", "check I did not duplicate anything", or when repository rules ask for simplify then code-review. For one quick review pass, use the review command of your tool. Never pushes, never touches a pull request.
 allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/session-diff.py" *) Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/inventory.py" *)
 ---
 
-# claude-full-review
+# full-review
 
 Result: code with no real defect, no duplicate and no dead code, that looks like the rest of the project.
 
 Duplicates come first. An AI often writes a helper that already exists, and the tests still pass.
-Reviewers always find one more unlikely case. Thus only a real defect opens a new round, and nobody
-reads the same code twice for the same purpose.
+Reviewers always find one more unlikely case: only a real defect opens a new round.
 
-Needs Claude Code, git and Python 3. Optional: `jscpd`, the skills `memory-leak-review` and `project-docs`, a `graphify` graph.
+Needs git and Python 3 (`py -3` on Windows). Optional: `jscpd`, the skills `memory-leak-review` and `project-docs`, a `graphify` graph.
+
+`${CLAUDE_SKILL_DIR}` is the folder of this file. Write the real path if your tool does not replace it.
+
+**Native or not?** If you can call the skills `simplify` and `code-review` (Claude Code), use them and do not read
+`references/passes.md`. If not (Codex, other agents), read it: it replaces them.
 
 Arguments: `--base <commit>` is the start of the work. `--rounds N` is the maximum number of rounds
 (default 3). `paths…` limits the review.
@@ -22,20 +25,19 @@ Arguments: `--base <commit>` is the start of the work. `--rounds N` is the maxim
 
 Fixed: the result, the limits below and the proof for each finding.
 
-The steps are a tested default, not a ceiling. Use your own judgment and all your abilities. If you know a
+The steps are a tested default, not a ceiling. If you know a
 better or cheaper way to get the same proof, use it. Look also for problems that this text does not name.
-Numbers of lines, agents and levels are starting points. If a tool named here has a successor, use the
-successor. Do not skip a step only because the code looks clean. In the report, tell what you did differently.
+Numbers of lines, agents and levels are starting points. If a tool has a successor, use it. Do not skip a step because the code looks clean. Report what you changed.
 
 ## Limits
 
 - Do not push. Do not open, comment on or merge a pull request. Commit only if the repository rules
   or the user ask for it.
-- Read `CLAUDE.md` and `AGENTS.md`. They have priority over this text.
+- Read the rules of the project: `AGENTS.md`, `CLAUDE.md` or their equivalent. They have priority over this text.
 - Keep the cost and the machine load low. Default: 4 agents at the same time, with those of the skills.
 - Reviewers only read. You run the tests, once per round.
-- Keep no notes between runs. Put everything in the report.
-- If a skill call is refused, tell the user and stop. A review by hand finds less.
+- Keep no notes between runs.
+- If the call of `simplify` or `code-review` is refused, tell the user and stop.
 
 ## 1. Write the diff
 
@@ -43,8 +45,8 @@ successor. Do not skip a step only because the code looks clean. In the report, 
 python3 "${CLAUDE_SKILL_DIR}/scripts/session-diff.py" --out <tmp>/round-1.diff [--base <commit>] [paths…]
 ```
 
-Give this file to the reviewers, not "the current diff", which can contain the work of others. It
-contains commits, uncommitted edits and new files, without generated files.
+Give this file to the reviewers: "the current diff" can contain the work of others. It holds commits, uncommitted
+edits and new files, not generated files.
 
 - On `main` or `develop`, the script reads only uncommitted work. Use `--base` if the session made commits.
 - If it refuses more than 60 commits, find the real start.
@@ -65,7 +67,7 @@ and tell it in the report.
 
 ### 2b. Reuse and fit
 
-Start one agent that did not write the code. Give it this brief, and add what you know of the project:
+Start one agent that did not write the code. Give it this brief and the request (user, issue).
 
 > Check that new code repeats nothing and fits its project. Repository: `<repository>`. Read `<diff>` and
 > `<inventory>`. Do not edit. Do not run tests or builds.
@@ -79,33 +81,37 @@ Start one agent that did not write the code. Give it this brief, and add what yo
 > - `MERGE`: the diff contains it twice.
 > - `NEW`: give your searches, the closest match and why it does not fit.
 >
-> Similar code that changes for different reasons is not a duplicate. Tests can repeat, but must not
-> rebuild a helper of the test kit.
+> Similar code that changes for different reasons is not a duplicate. Tests can repeat, but not rebuild a helper.
 >
 > **Fit.** Read the project rules and the 2 or 3 closest existing files. Report differences in placement,
 > layers, names, errors, state, data access, types and tests. For an interface, check shared
 > components, design tokens, states (loading, empty, error, disabled), accessibility and translations.
 > Compare with the project, not with your preference.
 >
+> **Asked.** Compare the code with the request and the `# asked:` lines of the diff: what is missing, partial or different?
+>
 > Return a table: symbol, verdict, evidence. Put obvious `NEW` symbols on one line. Then list the fit
 > gaps: `file:line` and the example to follow. Add any other serious problem that you see.
 
 Open each match. **Always fix a confirmed duplicate**: use the existing code, move all callers, delete the
-copy. Fix the fit gaps. If a fix goes far beyond the diff, ask the user first. Write the diff again.
+copy. Fix the fit gaps and the missing points. If a fix goes far beyond the diff, ask the user first.
+**Do not delete new code without a caller if a comment or a test tells its purpose**: report it. Write the diff again.
 
-### 2c. `simplify`
+### 2c. Simplify
 
-Call the Skill tool with `simplify` from this session, not from an agent. Give it the diff path, the
-inventory path and "reuse is already checked". Up to 150 changed lines, add "do the passes without agents".
+- **Native:** call `simplify` from this session, not from an agent, with the diff path, the inventory path and "reuse is
+  already checked". Up to 150 changed lines, add "do the passes without agents".
+- **Not native:** the brief "Simplify".
 
 Apply useful changes, only in files of the diff, with the same behaviour. Run the narrowest tests.
 Write the diff again.
 
 ## 3. Bugs and leaks
 
-Call the Skill tool with `code-review` from this session, with `<level> <absolute diff path>`. The level is
-`medium` up to 150 changed lines, `high` above. Always give the level. Do not use `--max-findings`, which
-stays set for the user, or `--comment`, which posts on the pull request.
+- **Native:** call `code-review` from this session, with `<level> <absolute diff path>`. The level is `medium` up to
+  150 changed lines, `high` above. Always give the level. Do not use `--max-findings`, which stays set for the user, or
+  `--comment`, which posts on the pull request.
+- **Not native:** the brief "Bugs".
 
 If the diff takes a resource or can make something grow, start one more agent in parallel. Examples:
 listener, subscription, timer, cache, global collection, task, thread, connection, file, native or
@@ -128,8 +134,8 @@ Check each finding in the code. Ask: **which real call, user action or data trig
 | Missing test | The code is correct. | Add the test. No new round. |
 | Style | The behaviour is correct. | Fix if trivial. No new round. |
 
-A missing file, a lost connection or a cancelled request is rare, not theoretical. In doubt, a serious
-effect is real and a harmless effect is theoretical.
+A lost connection or a cancelled request is rare, not theoretical. In doubt, a serious effect is real, a harmless
+one is theoretical.
 Report a real defect in code that the session did not touch. Do not fix it.
 
 ## 5. Fix, then review only the fixes
@@ -141,7 +147,7 @@ Without a real defect, go to step 6. If there is one:
 3. Run the narrowest tests for the changed files.
 4. Run `session-diff.py --since <tmp>/round-1.mark --out <tmp>/round-2.diff`.
 5. Run the inventory on this diff. Check its new symbols yourself.
-6. Do step 3 with `medium`, then step 4. Do not run `simplify`. Ignore findings that you sorted before.
+6. Do step 3 (`medium`, or one agent), then step 4. Do not simplify again. Ignore findings that you sorted before.
 
 Stop at the first round without a real defect. At the maximum, stop, give the last findings and ask the
 user whether to continue. If defects continue to appear, find their common cause and propose to rework it.
@@ -154,7 +160,7 @@ have its documentation: function, screen, setting, option, address, error, limit
 If the `project-docs` skill is available, call it for this diff only, with the start commit of the work. If not: find the page
 that speaks about the subject, correct what became false, and add what is missing, in all its languages. Keep it short.
 If the project has no documentation, add the minimum to the README. An internal change needs none: say it in the report.
-Do not open a new round for a text. Run the examples that you write.
+No new round for a text. Run the examples that you write.
 
 ## 7. Report
 
@@ -162,7 +168,7 @@ Delete the temporary files. Write in the user's language, in simple words. Remov
 "Not verified".
 
 ```
-claude-full-review: <N> round(s), <clean | stopped at the limit, last fixes not reviewed>
+full-review: <N> round(s), <clean | stopped at the limit, last fixes not reviewed>
 Fixed
 - Bugs: <what the user would have seen>
 - Leaks: <…>
@@ -174,5 +180,5 @@ New on purpose: <new shared code, closest match that did not fit>
 Rare cases left: <file:line, what it takes>
 Outside this work: <real defects in code not touched>
 Not verified: <tests not run, unproven leaks, copies not checked, files left out, or "nothing">
-Agents used: <count>
+Reviewers: <native or passes.md>, <count> agents
 ```

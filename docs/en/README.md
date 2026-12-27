@@ -20,6 +20,7 @@ Each page tells why the skill exists, when to use it, what it will do, and gives
 | Skill | What it gives you | You say |
 |---|---|---|
 | [`project-setup`](project-setup.md) | Give your AI agents good bases, without a waste of tokens. | "Optimize my AGENTS.md" |
+| [`skill-updater`](skill-updater.md) | Improve your skills with the best public ones, with proof. | "Update my skills" |
 
 ### Build
 
@@ -34,7 +35,7 @@ Each page tells why the skill exists, when to use it, what it will do, and gives
 
 | Skill | What it gives you | You say |
 |---|---|---|
-| [`claude-full-review`](claude-full-review.md) | Finish a work: no duplicate, no real defect, documentation up to date. | "/claude-full-review" |
+| [`full-review`](full-review.md) | Finish a work: no duplicate, no real defect, documentation up to date. | "/full-review" |
 | [`memory-leak-review`](memory-leak-review.md) | Find what your program takes and never gives back. | "The memory of my server grows each day" |
 | [`cleanup`](cleanup.md) | Delete what no longer has a use, without a loss of work. | "Clean up" |
 
@@ -57,7 +58,7 @@ Each page tells why the skill exists, when to use it, what it will do, and gives
 
 ## A usual path
 
-`project-audit` → `project-setup` → `issue-writer` → `feature-builder` → `claude-full-review` → `cleanup`
+`project-audit` → `project-setup` → `issue-writer` → `feature-builder` → `full-review` → `cleanup`
 
 Understand, prepare, define, build, check, clean. Each skill also works alone.
 
