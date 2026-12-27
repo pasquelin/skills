@@ -1,6 +1,6 @@
 ---
 name: issue-writer
-description: Turns an idea, a request or a bug into issues that are ready to build - asks the necessary questions, challenges the idea, studies the final user and the competitors, cuts the work into small useful parts, and writes each issue with a summary that everybody understands, exact words for the technician, and checks of success. Use it when the user wants an issue, a ticket, a specification, a backlog, a feature request or a bug report, or wants to split a large task ("fais une issue", "découpe en tickets", "rédige le besoin"). Publishes only after agreement. Does not write the code.
+description: Turns an idea, a request or a bug into issues that are ready to build - asks questions, challenges the idea, studies users and competitors, cuts the work into small parts. Use it for an issue, a ticket, a specification, a backlog, a feature request, a bug report, or to split a large task ("fais une issue", "découpe en tickets", "rédige le besoin"). Publishes only after agreement. Does not write the code.
 ---
 
 # issue-writer

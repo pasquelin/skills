@@ -1,6 +1,6 @@
 ---
 name: claude-full-review
-description: Full review of the code that a session or branch changed, in a loop. Removes duplicates of existing code, checks project patterns and design system, runs Claude Code's `simplify`, then finds bugs and leaks with `code-review`, fixes them and reviews the fixes. Any language, any git repository. Use it for /claude-full-review, a full or complete review, "clean up and review before merging", "check I did not duplicate anything", or when repository rules ask for simplify then code-review. For one quick review pass, use code-review. Never pushes, never touches a pull request.
+description: Full review, in a loop, of the code that a session or branch changed - duplicates of existing code, project patterns, `simplify`, then bugs and leaks with `code-review`. Fixes what it finds. Use it for /claude-full-review, a full or complete review ("revue complète"), "clean up and review before merging", "check I did not duplicate anything", or when repository rules ask for simplify then code-review. For one quick review pass, use code-review. Never pushes, never touches a pull request.
 argument-hint: "[--base <commit>] [--rounds N] [paths…]"
 allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/session-diff.py" *) Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/inventory.py" *)
 ---

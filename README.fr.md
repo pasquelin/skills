@@ -77,11 +77,13 @@ Un skill se charge par niveaux, pour que le contexte de l'agent reste petit :
 | Niveau | Chargé | Taille |
 |---|---|---|
 | Description | toujours, pour chaque skill installé | environ 150 jetons chacune |
-| `SKILL.md` | quand une demande correspond | 900 à 2 500 jetons |
-| `references/` | un fichier, quand le cas le demande | 300 à 1 000 jetons chacun |
+| `SKILL.md` | quand une demande correspond | 1 200 à 3 300 jetons |
+| `references/` | un fichier, quand le cas le demande | 400 à 1 300 jetons chacun |
 | `scripts/` | jamais lus : l'agent les lance | seulement le résultat court |
 
-`graphify` est l'exception : construire une carte charge environ 8 400 jetons de plus. Une question sur une carte existante, non.
+`graphify` est l'exception : construire une carte charge environ 9 500 jetons de plus.
+Des documents ou des images dans le projet en ajoutent 7 600.
+Une question sur une carte existante, non. Tailles mesurées avec Claude Haiku : un autre modèle compte un peu autrement.
 
 Les skills écrits ici suivent trois règles :
 

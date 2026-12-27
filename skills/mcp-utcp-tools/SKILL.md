@@ -1,6 +1,6 @@
 ---
 name: mcp-utcp-tools
-description: Designs, audits and optimizes the tools that a project gives to AI agents through MCP or UTCP, from 5 tools to thousands - catalog, names, descriptions, schemas, on-demand discovery, batch or code mode, permissions, errors, versions, tests, tokens used. Measures the cost of the catalog and whether an agent finds the right tool. Use it when a project has or wants an MCP server, a UTCP manual, WebMCP, tool calling or function calling, when an agent selects the wrong tool, when the tools fill the context, or before adding many actions ("serveur MCP", "outils pour agents", "trop d'outils").
+description: Designs, audits and optimizes the tools that a project gives to AI agents through MCP or UTCP - catalog, names, descriptions, schemas, discovery, code mode, permissions, tests, token cost. Use it when a project has or wants an MCP server, a UTCP manual, WebMCP, tool calling or function calling, when an agent selects the wrong tool, when the tools fill the context, or before adding many actions ("serveur MCP", "outils pour agents", "trop d'outils").
 ---
 
 # mcp-utcp-tools

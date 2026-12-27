@@ -1,6 +1,6 @@
 ---
 name: bug-fixer
-description: Finds the true cause of a defect and corrects it with proof, in any language - error, crash, wrong result, failed or unstable test, regression, slowness after a change, "it works on my machine". Reproduces first, cuts the problem in two, tests one idea at a time, corrects at the cause, and leaves a test that failed before. Use it when something does not work and the cause is not proved, or when a first correction did not hold ("ça plante", "corrige ce bug", "pourquoi ça ne marche pas", "test instable"). For memory that grows, see memory-leak-review. For a wrong 3D image, see graphics-debugging.
+description: Finds and proves the cause of a defect, then corrects it, in any language - error, crash, wrong result, failed or unstable test, regression, slowness after a change, "it works on my machine". Use it when something does not work, or when a first correction did not hold ("ça plante", "corrige ce bug", "pourquoi ça ne marche pas", "test instable"). For memory that grows, see memory-leak-review. For a wrong 3D image, see graphics-debugging.
 ---
 
 # bug-fixer

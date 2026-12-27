@@ -1,6 +1,6 @@
 ---
 name: project-audit
-description: Explains an existing project quickly and audits it with evidence - purpose, architecture, strengths, defects, security, tests, performance, dependencies, debt, delivery - then gives a clear report with priorities. Two sizes, a quick view on one page or a complete audit where each finding is reproduced or refuted. Changes nothing. Use it to discover a project, take over a code base, evaluate it before a decision or a release, or know what is wrong and where to start ("audit du projet", "explique-moi ce projet", "état des lieux", "quels sont les soucis"). For the changes of one branch, see claude-full-review. To prepare a project for agents, see project-setup.
+description: Explains an existing project quickly, or audits it with evidence - purpose, architecture, strengths, defects, security, tests, performance, dependencies, debt - in a report with priorities. Changes nothing. Use it to discover or take over a code base, evaluate it before a decision or a release, or know what is wrong and where to start ("audit du projet", "explique-moi ce projet", "état des lieux", "quels sont les soucis"). For the changes of one branch, see claude-full-review. To prepare a project for agents, see project-setup.
 ---
 
 # project-audit

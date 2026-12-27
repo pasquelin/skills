@@ -77,11 +77,13 @@ A skill loads in levels, so that the context of the agent stays small:
 | Level | Loaded | Size |
 |---|---|---|
 | Description | always, for each installed skill | about 150 tokens each |
-| `SKILL.md` | when a request matches | 900 to 2,500 tokens |
-| `references/` | one file, when the case needs it | 300 to 1,000 tokens each |
+| `SKILL.md` | when a request matches | 1,200 to 3,300 tokens |
+| `references/` | one file, when the case needs it | 400 to 1,300 tokens each |
 | `scripts/` | never read: the agent runs them | the short result only |
 
-`graphify` is the exception: building a graph loads about 8,400 tokens more. A question on an existing graph does not.
+`graphify` is the exception: building a graph loads about 9,500 tokens more.
+Documents or images in the project add 7,600.
+A question on an existing graph does not. Sizes measured with Claude Haiku: another model counts a little differently.
 
 The skills written here obey three rules:
 

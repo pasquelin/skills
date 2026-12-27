@@ -1,6 +1,6 @@
 ---
 name: project-docs
-description: Writes, checks and updates the documentation of a project for its users and for AI agents - README, guides, reference, diagrams, AGENTS.md or CLAUDE.md. Short, visual, easy to understand from 10 to 70 years old, without loss of information. Finds dead links, commands that do not exist, walls of text, copies, old pages, and new functions that nobody documented. Use it after each new or changed function, or when the user asks for documentation, a README, a guide, a diagram, or says that the docs are old, long or hard to understand ("la doc", "documente", "mets à jour le README").
+description: Writes, checks and updates the documentation of a project for its users and for AI agents - README, guides, reference, diagrams, AGENTS.md or CLAUDE.md. Use it after each new or changed function, to write documentation, or when the docs are old, wrong, long or hard to understand ("la doc", "documente", "mets à jour le README"). To make agents work better or use fewer tokens, see project-setup.
 ---
 
 # project-docs

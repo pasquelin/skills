@@ -1,6 +1,6 @@
 ---
 name: memory-leak-review
-description: Finds, proves and fixes memory and resource leaks in any language (TypeScript, JavaScript, Rust, Go, Python, Java, Kotlin, C, C++, C#, Swift, Dart) and in graphics memory. A script lists everything the code takes, then each release path is checked and measured. Use it when memory keeps growing, for out-of-memory errors, a process that slows down over days, too many open files, connections, goroutines or threads, a leak audit, or a review of code that creates listeners, timers, tasks, caches, handles or buffers, even if the user does not say "leak".
+description: Finds, proves and fixes memory and resource leaks in any language, and in graphics memory. Use it when memory keeps growing ("fuite mémoire"), for out-of-memory errors, a process that slows down over days, too many open files, connections, goroutines or threads, or a review of code that creates listeners, timers, tasks, caches, handles or buffers, even if the user does not say "leak".
 license: MIT
 ---
 

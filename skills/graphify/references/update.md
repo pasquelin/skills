@@ -1,6 +1,8 @@
-# graphify reference: incremental update and cluster-only
+# graphify reference: incremental update
 
-Load this only when the user passed `--update` or `--cluster-only`. A first-time full build never reads this file.
+Load this only when the user passed `--update`. A first-time full build never reads this file. Steps 3 to 9 are in `references/build.md`, and Steps 3B0 to 3B3 in `references/semantic.md`.
+
+Contents: detect changes, extract, merge, manifest, graph diff.
 
 ## For --update (incremental re-extraction)
 
@@ -196,15 +198,3 @@ if old_data:
 
 Before the merge step, save the old graph: `cp graphify-out/graph.json graphify-out/.graphify_old.json`
 Clean up after: `rm -f graphify-out/.graphify_old.json`
-
----
-
-## For --cluster-only
-
-Skip Steps 1–3. Re-run clustering on the existing graph:
-
-```bash
-graphify cluster-only .
-```
-
-`graphify cluster-only .` is **self-contained**: it re-clusters, names communities, and regenerates `GRAPH_REPORT.md`, `graph.json`, and `graph.html` from the existing graph. **Do not re-run Steps 5–9** — they read intermediate files (`.graphify_extract.json`, `.graphify_detect.json`, `.graphify_analysis.json`) that a prior build's cleanup (Step 9) already deleted, so they raise `FileNotFoundError` (#1392). When it finishes, present the refreshed `GRAPH_REPORT.md` summary as usual.

@@ -1,6 +1,6 @@
 ---
 name: marketing
-description: Writes and corrects what makes people understand, trust and choose a product - positioning, message, offer, landing page, pricing page, proof, app store text, launch, email, ads and social posts, conversion and its measure. Starts from facts proved in the product, never from invented claims. Use it when the user asks for a sales page, a slogan, a product text, a launch, a store page, a campaign, more sign-ups, or says that a text is weak, vague or "sounds like AI" ("marketing", "page de vente", "accroche", "convertir"). Not for indexing or rankings - see seo. Not for taking product images - see product-screenshots.
+description: Writes and corrects what makes people understand, trust and choose a product - positioning, offer, landing page, pricing page, app store text, launch, email, ads, social posts, conversion. Use it for a sales page, a slogan, a product text, a campaign, more sign-ups, or a text that is weak, vague or "sounds like AI" ("page de vente", "accroche", "convertir"). Not for indexing or rankings - see seo. Not for taking product images - see product-screenshots.
 ---
 
 # marketing

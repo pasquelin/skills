@@ -1,6 +1,6 @@
 ---
 name: graphics-debugging
-description: Finds the cause of a visible defect in a 3D engine, a shader or a scene, corrects it and proves the correction, on the web or on the desktop - black screen, ghosting, trails, flicker, unstable or missing shadows, late reflections, LOD jumps, wrong colours, holes, z-fighting, NaN, difference between two cards. Use it when a render is wrong and nobody knows why, or after a FAIL of graphics-testing ("écran noir", "ça scintille", "traînées", "les ombres sautent").
+description: Finds and corrects the cause of a visible defect in a 3D engine, a shader or a scene, on the web or on the desktop - black screen, ghosting, trails, flicker, unstable or missing shadows, late reflections, LOD jumps, wrong colours, holes, z-fighting, NaN, difference between two cards. Use it when a render is wrong, or after a FAIL of graphics-testing ("écran noir", "ça scintille", "traînées", "les ombres sautent").
 ---
 
 # graphics-debugging

@@ -1,6 +1,6 @@
 ---
 name: graphics-testing
-description: Proves that a 3D engine, a renderer, a shader or a scene draws correctly, still and in motion, on the web or on the desktop (WebGPU, WebGL, wgpu, Metal, Vulkan, Direct3D, Unity, Unreal, Three.js, Babylon…). Selects the tests from the change, captures repeatable sequences, compares them as an eye does, and finds ghosting, flicker, unstable shadows, late reflections, LOD jumps and black frames. Shares the graphics card between agents with a queue. Use it after each change of rendering code, before a merge, or when the user asks to test, validate or compare a render ("teste le rendu", "vérifie les ombres"). To find a cause, see graphics-debugging. For speed, see graphics-performance.
+description: Proves that a 3D engine, a renderer, a shader or a scene draws correctly, still and in motion, on the web or on the desktop (WebGPU, WebGL, wgpu, Metal, Vulkan, Direct3D, Unity, Unreal, Three.js, Babylon…). Use it after each change of rendering code, before a merge, or to test, validate or compare a render ("teste le rendu", "vérifie les ombres"). To find a cause, see graphics-debugging. For speed, see graphics-performance.
 ---
 
 # graphics-testing

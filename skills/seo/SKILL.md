@@ -1,6 +1,6 @@
 ---
 name: seo
-description: Audits and fixes the search visibility of any website - indexing, canonicals, sitemap, robots.txt, hreflang, structured data, internal links, page speed, content for search intent, visibility in AI answers, Search Console, site migrations. Use it when the user asks for SEO, says that a page is not indexed or that traffic dropped, changes addresses or a domain, adds a language, or prepares a public site for release ("référencement", "SEO", "Google ne trouve pas ma page"). Not for sales copy, ads, email or social media - see marketing.
+description: Audits and fixes the search visibility of any website - indexing, canonicals, sitemap, robots.txt, hreflang, structured data, internal links, page speed, search intent, AI answers, Search Console, site migrations. Use it for SEO ("référencement"), a page that is not indexed ("Google ne trouve pas ma page"), a traffic drop, a change of addresses or domain, a new language, or before the release of a public site. Not for sales copy, ads, email or social media - see marketing.
 ---
 
 # seo

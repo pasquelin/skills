@@ -1,6 +1,6 @@
 ---
 name: feature-builder
-description: Builds a function from an issue or a clear request to proved code - reads the existing code first, reuses it, makes a short plan of checkable steps, writes the smallest complete path, tests it for real, and gives a result ready for review. Matches the effort and the number of agents to the size of the work. Use it when the user asks to build, add, implement or continue a function, or to do an issue ("fais l'issue 42", "ajoute", "implémente", "développe"). If the need is not clear, see issue-writer. For a defect, see bug-fixer. For the final review, see claude-full-review.
+description: Builds a function from an issue or a clear request to tested code, ready for review. Use it to build, add, implement or continue a function, or to do an issue ("fais l'issue 42", "ajoute", "implémente", "développe"). If the need is not clear, see issue-writer. For a defect, see bug-fixer. For the final review, see claude-full-review.
 ---
 
 # feature-builder

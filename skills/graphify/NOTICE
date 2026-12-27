@@ -7,6 +7,11 @@ Portions of this software were contributed under the MIT License prior to the
 relicensing and remain available under those terms. The original MIT license
 text is retained in LICENSE-MIT.
 
-Changes made in https://github.com/pasquelin/skills: the build steps of SKILL.md
-moved, word for word, to references/build.md, so that a question on an existing
-graph loads less text.
+Changes made in https://github.com/pasquelin/skills, so that each request loads
+less text. These parts moved, word for word, to files in references/:
+- the build steps of SKILL.md, to build.md, and their Part B to semantic.md;
+- the list of commands and the purpose of SKILL.md, to usage.md;
+- the Python code used without the CLI, from query.md to query-fallback.md;
+- the --cluster-only section of update.md, to cluster-only.md.
+Short sentences that say when to read each file, and a line of contents in the
+long files, were added or adapted.

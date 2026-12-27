@@ -1,6 +1,6 @@
 ---
 name: product-screenshots
-description: Takes, checks and prepares images of a real product for a website, App Store, Google Play, documentation or a launch - web, desktop and mobile applications, light and dark themes, several languages, device frames and captions. Finds images that are blank, cut, blurred, out of date, or with the wrong theme, language or size. Use it when the user asks for screenshots, store images, product visuals, or says that an image is old or wrong ("captures d'écran", "images du store", "visuels produit"). Not for texts - see marketing.
+description: Takes, checks and prepares images of a real product for a website, App Store, Google Play, documentation or a launch - web, desktop and mobile applications, themes, languages, device frames, captions. Use it for screenshots, store images, product visuals, or an image that is old, blank, cut or wrong ("captures d'écran", "images du store", "visuels produit"). Not for texts - see marketing.
 ---
 
 # product-screenshots
