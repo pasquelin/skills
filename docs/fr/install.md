@@ -2,28 +2,12 @@
 
 # Installation
 
-Installez seulement les skills que vous utilisez : chaque description est chargée à toutes les sessions.
+Les commandes pour macOS, Linux et Windows sont dans le [README](../../README.fr.md#installer). Cette page donne les détails.
 
-Sur macOS ou Linux :
-
-```sh
-git clone https://github.com/pasquelin/skills.git
-cd skills
-mkdir -p ~/.claude/skills
-ln -s "$PWD/skills/project-audit" ~/.claude/skills/project-audit
-```
-
-Sur Windows, dans PowerShell en administrateur :
-
-```powershell
-New-Item -ItemType SymbolicLink -Path "$HOME\.claude\skills\project-audit" -Target "$PWD\skills\project-audit"
-```
-
-1. Si `~/.claude/skills` contient déjà un dossier du même nom, déplacez-le d'abord.
-2. Faites la même chose pour chaque skill voulu.
-3. Ouvrez une nouvelle session, puis demandez avec vos mots. Vous pouvez aussi taper `/project-audit`.
-
-`git pull` met à jour tous les skills liés. Pour un autre agent, mettez le lien dans le dossier de skills qu'il lit.
+- **Tous ou quelques-uns ?** Chaque description est chargée à toutes les sessions, environ 150 jetons par skill. Liez seulement ceux que vous utilisez.
+- **Un dossier du même nom existe déjà ?** Regardez-le et déplacez-le d'abord. Le lien prend ensuite sa place.
+- **Ne déplacez pas et ne supprimez pas le projet copié.** Les liens pointent vers lui.
+- **Un autre agent ?** Mettez les liens dans le dossier de skills qu'il lit.
 
 ## Ce qu'il faut aux skills
 

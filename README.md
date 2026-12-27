@@ -11,7 +11,7 @@
 
 **English** · **[Français](README.fr.md)**
 
-**[Documentation](docs/en/README.md)** · **[Install](docs/en/install.md)** · **[Writing rules](docs/en/writing-rules.md)** · **[Issues](https://github.com/pasquelin/skills/issues)**
+**[Documentation](docs/en/README.md)** · **[Install](#install)** · **[Writing rules](docs/en/writing-rules.md)** · **[Issues](https://github.com/pasquelin/skills/issues)**
 
 </div>
 
@@ -89,16 +89,43 @@ The skills written here obey three rules:
 - They prove what they say, and name what they did not check.
 - They keep no notes between two runs.
 
-## Start
+## Install
+
+A skill does not install itself. Copy the project to a folder that you keep, then link the skills to Claude Code.
+
+**macOS and Linux**, all the skills:
 
 ```sh
 git clone https://github.com/pasquelin/skills.git
 cd skills
 mkdir -p ~/.claude/skills
-ln -s "$PWD/skills/project-audit" ~/.claude/skills/project-audit
+for skill in "$PWD"/skills/*/; do ln -s "${skill%/}" ~/.claude/skills/; done
 ```
 
-Open a new session and ask: "Explain this project to me quickly". For Windows and the other skills, see [Install](docs/en/install.md).
+**Windows**, in PowerShell as administrator:
+
+```powershell
+git clone https://github.com/pasquelin/skills.git
+cd skills
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Get-ChildItem skills -Directory | ForEach-Object {
+  New-Item -ItemType SymbolicLink -Path "$HOME\.claude\skills\$($_.Name)" -Target $_.FullName
+}
+```
+
+**Only one skill**, for example `bug-fixer`:
+
+```sh
+ln -s "$PWD/skills/bug-fixer" ~/.claude/skills/
+```
+
+Then open a new session, type `/`, and look for the names. Ask in your own words, or type `/project-audit`.
+
+| You want to | Do |
+|---|---|
+| Update | `git pull` in the folder `skills` |
+| Remove a skill | `rm ~/.claude/skills/<name>`: only the link disappears |
+| Use another agent, or see what the skills need | [Install page](docs/en/install.md) |
 
 ## Licence
 

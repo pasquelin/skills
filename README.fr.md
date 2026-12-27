@@ -11,7 +11,7 @@
 
 **[English](README.md)** · **Français**
 
-**[Documentation](docs/fr/README.md)** · **[Installation](docs/fr/install.md)** · **[Règles d'écriture](docs/fr/writing-rules.md)** · **[Issues](https://github.com/pasquelin/skills/issues)**
+**[Documentation](docs/fr/README.md)** · **[Installer](#installer)** · **[Règles d'écriture](docs/fr/writing-rules.md)** · **[Issues](https://github.com/pasquelin/skills/issues)**
 
 </div>
 
@@ -89,16 +89,43 @@ Les skills écrits ici suivent trois règles :
 - Ils prouvent ce qu'ils disent, et nomment ce qu'ils n'ont pas vérifié.
 - Ils ne gardent aucune note entre deux utilisations.
 
-## Commencer
+## Installer
+
+Un skill ne s'installe pas seul. Copiez le projet dans un dossier que vous gardez, puis liez les skills à Claude Code.
+
+**macOS et Linux**, tous les skills :
 
 ```sh
 git clone https://github.com/pasquelin/skills.git
 cd skills
 mkdir -p ~/.claude/skills
-ln -s "$PWD/skills/project-audit" ~/.claude/skills/project-audit
+for skill in "$PWD"/skills/*/; do ln -s "${skill%/}" ~/.claude/skills/; done
 ```
 
-Ouvrez une nouvelle session et demandez : « Explique-moi vite ce projet ». Pour Windows et les autres skills, voir [Installation](docs/fr/install.md).
+**Windows**, dans PowerShell en administrateur :
+
+```powershell
+git clone https://github.com/pasquelin/skills.git
+cd skills
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Get-ChildItem skills -Directory | ForEach-Object {
+  New-Item -ItemType SymbolicLink -Path "$HOME\.claude\skills\$($_.Name)" -Target $_.FullName
+}
+```
+
+**Un seul skill**, par exemple `bug-fixer` :
+
+```sh
+ln -s "$PWD/skills/bug-fixer" ~/.claude/skills/
+```
+
+Ouvrez ensuite une nouvelle session, tapez `/` et cherchez les noms. Demandez avec vos mots, ou tapez `/project-audit`.
+
+| Vous voulez | Faites |
+|---|---|
+| Mettre à jour | `git pull` dans le dossier `skills` |
+| Retirer un skill | `rm ~/.claude/skills/<name>` : seul le lien disparaît |
+| Utiliser un autre agent, ou voir ce qu'il faut aux skills | [Page d'installation](docs/fr/install.md) |
 
 ## Licence
 
