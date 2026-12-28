@@ -1,6 +1,6 @@
 ---
 name: project-docs
-description: Writes, checks and updates the documentation of a project for its users and for AI agents - README, guides, reference, diagrams, AGENTS.md or CLAUDE.md. Use it after each new or changed function, to write documentation, or when the docs are old, wrong, long or hard to understand ("la doc", "documente", "mets à jour le README"). To make agents work better or use fewer tokens, see project-setup.
+description: Writes, checks and updates the documentation of a project, for people and for AI agents - README, guides, reference, diagrams, AGENTS.md or CLAUDE.md. Use it after each new or changed function, to verify that the docs agree with the code, or when they are missing, old, wrong, long or hard to understand ("la doc", "documente", "mets à jour le README"). To make agents work better or use fewer tokens, see project-setup.
 ---
 
 # project-docs
@@ -8,18 +8,15 @@ description: Writes, checks and updates the documentation of a project for its u
 The reader finds the answer quickly, understands it at the first reading, and it is true today.
 Each function that a person can see or use has its documentation.
 
-## What is fixed, and what is not
-
 Fixed: true text checked against the product, no information lost, understandable by the reader, and the limits below.
-The steps are a tested default, not a ceiling. The project's own rules and
-documentation tool have priority. If a better form exists for the reader, use it.
+The rest is a tested default, not a ceiling. The project's own rules and documentation tool have priority.
 
 ## 1. Measure
 
 `<skill>` is the folder of this file. On Windows, use `py -3`.
 
 ```
-python3 <skill>/scripts/check_docs.py [project] [--diff <commit>]    # links, commands, walls, copies, age
+python3 <skill>/scripts/check_docs.py [project] [--diff <commit>]    # links, commands, walls, copies, age, names that the code lost
 python3 <skill>/scripts/check_docs.py [project] --only wall          # all the cases of one code
 ```
 

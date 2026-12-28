@@ -1,4 +1,4 @@
-"""Tests of seo/scripts/audit.py on a small site with planted defects and traps."""
+"""Tests of publish-seo/scripts/audit.py on a small site with planted defects and traps."""
 import json
 import subprocess
 import sys
@@ -8,7 +8,7 @@ import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-SCRIPT = str(Path(__file__).resolve().parent.parent / "skills" / "seo" / "scripts" / "audit.py")
+SCRIPT = str(Path(__file__).resolve().parent.parent / "skills" / "publish-seo" / "scripts" / "audit.py")
 HOST = "https://example.com"
 EN = "This is the text of the page and it is for the people that want to read it with care. " * 3
 FR = "Ceci est le texte de la page et il est pour les gens qui veulent le lire avec soin dans le calme. " * 3

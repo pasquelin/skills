@@ -23,6 +23,7 @@ writing standard of the aerospace industry. Short and exact text costs fewer tok
 - **For all agents.** Use a native function when the agent has it, and supply a short replacement when it does not. Never use `claude` in a
   name: the format refuses it. Names are in English.
 - **No ceiling for the model.** Models improve. A skill fixes the result, the limits and the proof. Its method is a default that a better model can replace.
+- **A clear name.** `<trade>-<subject>`: `project-`, `dev-`, `quality-`, `publish-`, `graphics-`, `agent-` or `machine-`. In `dev-`, a verb says the action.
 - **Low cost.** A script does what does not need a model.
 - **Useful.** Test the skill with and without, on a project with planted defects. If it brings nothing, do not keep it.
 

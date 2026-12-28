@@ -8,48 +8,45 @@ Chaque page dit pourquoi le skill existe, quand l'utiliser, ce qu'il va faire, e
 
 ## Les skills
 
-### Comprendre un projet
+### `project-` Comprendre et préparer un projet
 
 | Skill | Ce qu'il vous apporte | Vous dites |
 |---|---|---|
 | [`project-audit`](project-audit.md) | Comprendre un projet vite, puis savoir ce qui ne va vraiment pas. | « Explique-moi vite ce projet » |
-| [`compliance-audit`](compliance-audit.md) | Trouver quelles lois sur les données et l'IA s'appliquent, et où le code ne les respecte pas. | « Mon application respecte-t-elle le RGPD ? » |
+| [`project-legal`](project-legal.md) | Trouver quelles lois sur les données et l'IA s'appliquent, et où le code ne les respecte pas. | « Mon application respecte-t-elle le RGPD ? » |
+| [`project-setup`](project-setup.md) | Donner de bonnes bases à vos agents IA, sans gaspiller de jetons. | « Optimise mon AGENTS.md » |
+| [`project-docs`](project-docs.md) | Une documentation courte, vraie et facile à lire. | « Mets la documentation à jour » |
 | [`graphify`](graphify.md) | Transformer un projet en carte que l'on peut interroger. | « /graphify . » |
 
-### Préparer le travail de l'IA
+### `dev-` Écrire le besoin, construire, corriger
 
 | Skill | Ce qu'il vous apporte | Vous dites |
 |---|---|---|
-| [`project-setup`](project-setup.md) | Donner de bonnes bases à vos agents IA, sans gaspiller de jetons. | « Optimise mon AGENTS.md » |
-| [`skill-updater`](skill-updater.md) | Améliorer vos skills avec les meilleurs skills publics, preuve à l'appui. | « Mets à jour mes skills » |
+| [`dev-write-issue`](dev-write-issue.md) | Transformer une idée en tâches prêtes à construire. | « Je veux que les gens reçoivent leurs rappels au bon moment » |
+| [`dev-create-feature`](dev-create-feature.md) | D'une demande à une fonction qui marche, et rien de plus. | « Fais l'issue 42 » |
+| [`dev-fix-bug`](dev-fix-bug.md) | Trouver la vraie cause d'un défaut, la corriger, et l'empêcher de revenir. | « L'application plante quand j'ouvre ce fichier » |
 
-### Construire
-
-| Skill | Ce qu'il vous apporte | Vous dites |
-|---|---|---|
-| [`issue-writer`](issue-writer.md) | Transformer une idée en tâches prêtes à construire. | « Je veux que les gens reçoivent leurs rappels au bon moment » |
-| [`feature-builder`](feature-builder.md) | D'une demande à une fonction qui marche, et rien de plus. | « Fais l'issue 42 » |
-| [`bug-fixer`](bug-fixer.md) | Trouver la vraie cause d'un défaut, la corriger, et l'empêcher de revenir. | « L'application plante quand j'ouvre ce fichier » |
-| [`mcp-utcp-tools`](mcp-utcp-tools.md) | Donner les bons outils à une IA, même si votre produit a mille actions. | « Nos agents se trompent d'outil » |
-
-### Vérifier et ranger
+### `quality-` Relire un changement, entretenir un projet
 
 | Skill | Ce qu'il vous apporte | Vous dites |
 |---|---|---|
-| [`full-review`](full-review.md) | Finir un travail : aucun doublon, aucun vrai défaut, documentation à jour. | « /full-review » |
-| [`memory-leak-review`](memory-leak-review.md) | Trouver ce que votre programme prend et ne rend jamais. | « La mémoire de mon serveur grandit chaque jour » |
-| [`cleanup`](cleanup.md) | Supprimer ce qui ne sert plus, sans perdre de travail. | « Fais le ménage » |
+| [`quality-review`](quality-review.md) | Lot : finir un travail, aucun doublon, aucun vrai défaut, documentation à jour. | « /quality-review » |
+| [`quality-maintenance`](quality-maintenance.md) | Lot : contrôler tout le projet, et ouvrir seulement les skills qui ont du travail. | « Fais la maintenance du projet » |
+| [`quality-dead-code`](quality-dead-code.md) | Retirer le code mort et les doublons, avec une preuve pour chacun. | « Supprime le code mort » |
+| [`quality-design-system`](quality-design-system.md) | Utiliser les composants partagés dans chaque page, et refuser le sur mesure. | « Les pages ne se ressemblent pas » |
+| [`quality-flaky-tests`](quality-flaky-tests.md) | Trouver pourquoi un test passe puis échoue, et corriger la cause. | « Ce test échoue parfois » |
+| [`quality-ci-speed`](quality-ci-speed.md) | Accélérer la CI, avec une mesure et sans perdre un contrôle. | « Notre CI prend 12 minutes » |
+| [`quality-memory-leaks`](quality-memory-leaks.md) | Trouver ce que votre programme prend et ne rend jamais. | « La mémoire de mon serveur grandit chaque jour » |
 
-### Publier
+### `publish-` Faire connaître le produit
 
 | Skill | Ce qu'il vous apporte | Vous dites |
 |---|---|---|
-| [`project-docs`](project-docs.md) | Une documentation courte, vraie et facile à lire. | « Mets la documentation à jour » |
-| [`seo`](seo.md) | Faire trouver la bonne page par les moteurs de recherche et les IA. | « Google ne trouve pas ma page » |
-| [`marketing`](marketing.md) | Des textes que les gens comprennent, croient et suivent. | « Cette page ne vend pas » |
-| [`product-screenshots`](product-screenshots.md) | Des images propres du vrai produit, à la bonne taille. | « Fais les images pour l'App Store » |
+| [`publish-marketing`](publish-marketing.md) | Des textes que les gens comprennent, croient et suivent. | « Cette page ne vend pas » |
+| [`publish-seo`](publish-seo.md) | Faire trouver la bonne page par les moteurs de recherche et les IA. | « Google ne trouve pas ma page » |
+| [`publish-screenshots`](publish-screenshots.md) | Des images propres du vrai produit, à la bonne taille. | « Fais les images pour l'App Store » |
 
-### 3D et graphismes
+### `graphics-` 3D et graphisme
 
 | Skill | Ce qu'il vous apporte | Vous dites |
 |---|---|---|
@@ -57,10 +54,26 @@ Chaque page dit pourquoi le skill existe, quand l'utiliser, ce qu'il va faire, e
 | [`graphics-performance`](graphics-performance.md) | Rendre un moteur 3D plus rapide, avec une mesure qui le prouve. | « Ma scène rame » |
 | [`graphics-debugging`](graphics-debugging.md) | Aller d'une image 3D fausse à sa vraie cause. | « Les ombres sautent quand la caméra bouge » |
 
+### `agent-` Outiller l'IA
+
+| Skill | Ce qu'il vous apporte | Vous dites |
+|---|---|---|
+| [`agent-mcp-tools`](agent-mcp-tools.md) | Donner les bons outils à une IA, même si votre produit a mille actions. | « Nos agents se trompent d'outil » |
+| [`agent-skills-update`](agent-skills-update.md) | Améliorer vos skills avec les meilleurs skills publics, preuve à l'appui. | « Mets à jour mes skills » |
+
+### `machine-` Ranger votre ordinateur
+
+| Skill | Ce qu'il vous apporte | Vous dites |
+|---|---|---|
+| [`machine-cleanup`](machine-cleanup.md) | Supprimer ce qui ne sert plus, sans perdre de travail. | « Fais le ménage » |
+
 ## Un parcours habituel
 
-`project-audit` → `project-setup` → `issue-writer` → `feature-builder` → `full-review` → `cleanup`
+`project-audit` → `project-setup` → `dev-write-issue` → `dev-create-feature` → `quality-review` → `quality-maintenance` → `machine-cleanup`
 
-Comprendre, préparer, définir, construire, vérifier, ranger. Chaque skill fonctionne aussi seul.
+Comprendre, préparer, définir, construire, relire, entretenir, ranger. Chaque skill fonctionne aussi seul.
+
+**Un cas ou un lot.** Chaque skill fait un seul métier. Deux skills regroupent les autres : `quality-review` pour un changement,
+`quality-maintenance` pour tout un projet. Des scripts contrôlent tout, puis l'agent ouvre seulement les skills utiles. Un lot coûte donc peu de tokens.
 
 [Comment ça marche](../../README.fr.md#comment-ça-marche) : ce que l'agent charge, et les trois règles de chaque skill.

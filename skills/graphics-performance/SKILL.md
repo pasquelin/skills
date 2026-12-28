@@ -1,16 +1,14 @@
 ---
 name: graphics-performance
-description: Measures and improves the speed of a 3D engine, a game, a renderer or a shader, on the web or on the desktop - FPS, CPU and GPU time, stutter, hitches, shader compilation, loading, memory. Use it for slow rendering, its optimization, a performance regression, or to compare the speed of two versions ("ça rame", "optimise le rendu", "mesure le GPU").
+description: Measures and improves the speed of a 3D engine, a game, a renderer or a shader - FPS, CPU and GPU time, stutter, shader compilation, loading, memory. Use it for slow rendering, a performance regression, or to compare the speed of two versions ("ça rame", "optimise le rendu", "mesure le GPU").
 ---
 
 # graphics-performance
 
 A gain is a number measured on a real card, larger than the noise, with the same image.
 
-## What is fixed, and what is not
-
-Fixed: the measure before and after, the same image, an honest name for each number. The method is a tested default, not a
-ceiling: use your own ideas for the cause and for the correction. The benches of the project have priority.
+Fixed: the measure before and after, the same image, an honest name for each number. The rest is a tested default, not a
+ceiling. The benches of the project have priority.
 
 `<tools>` is the `scripts` folder of the skill `graphics-testing`, installed next to this one. Node 18+, all systems.
 
@@ -64,7 +62,7 @@ the card; too many passes at full size; format larger than necessary; no culling
 - Never call "GPU time" the time around a submission, or the wait for its end: it contains the processor and the queue.
 - No number from a software render. No comparison between two machines.
 - Do not stop the programs of the user to have a quiet card. Ask.
-- Do not reduce the quality without agreement. Write no notes file. Memory that grows: skill `memory-leak-review`.
+- Do not reduce the quality without agreement. Write no notes file. Memory that grows: skill `quality-memory-leaks`.
 
 ## Report
 

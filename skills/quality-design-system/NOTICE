@@ -1,0 +1,3 @@
+SKILL.md and scripts/ui.py are original. Ideas come in part from:
+- shadcn/ui lint, https://github.com/shadcn-ui/lint (MIT): a message that names the variant to use;
+- the skill consistent-ui, https://github.com/thevrus/consistent-ui (MIT): compare each screen with the others.

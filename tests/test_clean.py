@@ -1,4 +1,4 @@
-"""Tests of cleanup on throwaway projects. Run: python3 -m unittest discover tests
+"""Tests of machine-cleanup on throwaway projects. Run: python3 -m unittest discover tests
 
 Each test works in its own temporary folder. apply() checks this before each deletion.
 """
@@ -12,7 +12,7 @@ import time
 import unittest
 from pathlib import Path
 
-SCRIPT = str(Path(__file__).resolve().parent.parent / "skills" / "cleanup" / "scripts" / "clean.py")
+SCRIPT = str(Path(__file__).resolve().parent.parent / "skills" / "machine-cleanup" / "scripts" / "clean.py")
 OLD = time.time() - 40 * 86400
 
 

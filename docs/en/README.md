@@ -8,48 +8,45 @@ Each page tells why the skill exists, when to use it, what it will do, and gives
 
 ## The skills
 
-### Understand a project
+### `project-` Understand and set up a project
 
 | Skill | What it gives you | You say |
 |---|---|---|
 | [`project-audit`](project-audit.md) | Understand a project quickly, then know what is really wrong. | "Explain this project to me quickly" |
-| [`compliance-audit`](compliance-audit.md) | Find which laws on data and AI apply, and where the code breaks them. | "Is my application ready for the GDPR?" |
+| [`project-legal`](project-legal.md) | Find which laws on data and AI apply, and where the code breaks them. | "Is my application ready for the GDPR?" |
+| [`project-setup`](project-setup.md) | Give your AI agents good bases, without a waste of tokens. | "Optimize my AGENTS.md" |
+| [`project-docs`](project-docs.md) | Documentation that is short, true and easy to read. | "Update the documentation" |
 | [`graphify`](graphify.md) | Turn a project into a map that you can question. | "/graphify ." |
 
-### Prepare the work of the AI
+### `dev-` Write the need, build, correct
 
 | Skill | What it gives you | You say |
 |---|---|---|
-| [`project-setup`](project-setup.md) | Give your AI agents good bases, without a waste of tokens. | "Optimize my AGENTS.md" |
-| [`skill-updater`](skill-updater.md) | Improve your skills with the best public ones, with proof. | "Update my skills" |
+| [`dev-write-issue`](dev-write-issue.md) | Turn an idea into tasks that are ready to build. | "I want users to receive reminders at the right time" |
+| [`dev-create-feature`](dev-create-feature.md) | From a request to a function that works, and nothing more. | "Do issue 42" |
+| [`dev-fix-bug`](dev-fix-bug.md) | Find the true cause of a defect, correct it, and keep it away. | "The app crashes when I open this file" |
 
-### Build
-
-| Skill | What it gives you | You say |
-|---|---|---|
-| [`issue-writer`](issue-writer.md) | Turn an idea into tasks that are ready to build. | "I want users to receive reminders at the right time" |
-| [`feature-builder`](feature-builder.md) | From a request to a function that works, and nothing more. | "Do issue 42" |
-| [`bug-fixer`](bug-fixer.md) | Find the true cause of a defect, correct it, and keep it away. | "The app crashes when I open this file" |
-| [`mcp-utcp-tools`](mcp-utcp-tools.md) | Give an AI the right tools, even when your product has a thousand actions. | "Our agents choose the wrong tool" |
-
-### Check and clean
+### `quality-` Review a change, maintain a project
 
 | Skill | What it gives you | You say |
 |---|---|---|
-| [`full-review`](full-review.md) | Finish a work: no duplicate, no real defect, documentation up to date. | "/full-review" |
-| [`memory-leak-review`](memory-leak-review.md) | Find what your program takes and never gives back. | "The memory of my server grows each day" |
-| [`cleanup`](cleanup.md) | Delete what no longer has a use, without a loss of work. | "Clean up" |
+| [`quality-review`](quality-review.md) | Group: finish a work, no duplicate, no real defect, documentation up to date. | "/quality-review" |
+| [`quality-maintenance`](quality-maintenance.md) | Group: check the whole project, and open only the skills that have work. | "Do the maintenance of the project" |
+| [`quality-dead-code`](quality-dead-code.md) | Remove dead code and duplicates, with a proof for each one. | "Remove the dead code" |
+| [`quality-design-system`](quality-design-system.md) | Use shared components in each page, and refuse custom code. | "The pages do not look like each other" |
+| [`quality-flaky-tests`](quality-flaky-tests.md) | Find why a test passes then fails, and correct the cause. | "This test fails sometimes" |
+| [`quality-ci-speed`](quality-ci-speed.md) | Make the CI faster, with a measure and without losing a check. | "Our CI takes 12 minutes" |
+| [`quality-memory-leaks`](quality-memory-leaks.md) | Find what your program takes and never gives back. | "The memory of my server grows each day" |
 
-### Publish
+### `publish-` Make the product known
 
 | Skill | What it gives you | You say |
 |---|---|---|
-| [`project-docs`](project-docs.md) | Documentation that is short, true and easy to read. | "Update the documentation" |
-| [`seo`](seo.md) | Make search engines and AI answers find the right page. | "Google does not find my page" |
-| [`marketing`](marketing.md) | Texts that people understand, believe and act on. | "This page does not sell" |
-| [`product-screenshots`](product-screenshots.md) | Clean images of the real product, at the right size. | "Make the images for the App Store" |
+| [`publish-marketing`](publish-marketing.md) | Texts that people understand, believe and act on. | "This page does not sell" |
+| [`publish-seo`](publish-seo.md) | Make search engines and AI answers find the right page. | "Google does not find my page" |
+| [`publish-screenshots`](publish-screenshots.md) | Clean images of the real product, at the right size. | "Make the images for the App Store" |
 
-### 3D and graphics
+### `graphics-` 3D and graphics
 
 | Skill | What it gives you | You say |
 |---|---|---|
@@ -57,10 +54,26 @@ Each page tells why the skill exists, when to use it, what it will do, and gives
 | [`graphics-performance`](graphics-performance.md) | Make a 3D engine faster, with a measure that proves it. | "My scene is slow" |
 | [`graphics-debugging`](graphics-debugging.md) | Go from a wrong 3D image to its true cause. | "The shadows jump when the camera moves" |
 
+### `agent-` Equip the AI
+
+| Skill | What it gives you | You say |
+|---|---|---|
+| [`agent-mcp-tools`](agent-mcp-tools.md) | Give an AI the right tools, even when your product has a thousand actions. | "Our agents choose the wrong tool" |
+| [`agent-skills-update`](agent-skills-update.md) | Improve your skills with the best public ones, with proof. | "Update my skills" |
+
+### `machine-` Clean your computer
+
+| Skill | What it gives you | You say |
+|---|---|---|
+| [`machine-cleanup`](machine-cleanup.md) | Delete what no longer has a use, without a loss of work. | "Clean up" |
+
 ## A usual path
 
-`project-audit` → `project-setup` → `issue-writer` → `feature-builder` → `full-review` → `cleanup`
+`project-audit` → `project-setup` → `dev-write-issue` → `dev-create-feature` → `quality-review` → `quality-maintenance` → `machine-cleanup`
 
-Understand, prepare, define, build, check, clean. Each skill also works alone.
+Understand, prepare, define, build, review, maintain, clean. Each skill also works alone.
+
+**One case or a group.** Each skill does one job. Two skills group the others: `quality-review` for a change, `quality-maintenance` for a whole
+project. Scripts check all first, then the agent opens only the skills that have work. So a group costs few tokens.
 
 [How it works](../../README.md#how-it-works): what the agent loads, and the three rules of each skill.

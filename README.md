@@ -22,54 +22,64 @@ You ask in your own words. **Open a skill to read why it exists, when to use it,
 
 ## The skills
 
-### Understand a project
+### `project-` Understand and set up a project
 
 | Skill | What it gives you | You say |
 |---|---|---|
 | [`project-audit`](docs/en/project-audit.md) | Understand a project quickly, then know what is really wrong. | "Explain this project to me quickly" |
-| [`compliance-audit`](docs/en/compliance-audit.md) | Find which laws on data and AI apply, and where the code breaks them. | "Is my application ready for the GDPR?" |
+| [`project-legal`](docs/en/project-legal.md) | Find which laws on data and AI apply, and where the code breaks them. | "Is my application ready for the GDPR?" |
+| [`project-setup`](docs/en/project-setup.md) | Give your AI agents good bases, without a waste of tokens. | "Optimize my AGENTS.md" |
+| [`project-docs`](docs/en/project-docs.md) | Documentation that is short, true and easy to read. | "Update the documentation" |
 | [`graphify`](docs/en/graphify.md) | Turn a project into a map that you can question. | "/graphify ." |
 
-### Prepare the work of the AI
+### `dev-` Write the need, build, correct
 
 | Skill | What it gives you | You say |
 |---|---|---|
-| [`project-setup`](docs/en/project-setup.md) | Give your AI agents good bases, without a waste of tokens. | "Optimize my AGENTS.md" |
-| [`skill-updater`](docs/en/skill-updater.md) | Improve your skills with the best public ones, with proof. | "Update my skills" |
+| [`dev-write-issue`](docs/en/dev-write-issue.md) | Turn an idea into tasks that are ready to build. | "I want users to receive reminders at the right time" |
+| [`dev-create-feature`](docs/en/dev-create-feature.md) | From a request to a function that works, and nothing more. | "Do issue 42" |
+| [`dev-fix-bug`](docs/en/dev-fix-bug.md) | Find the true cause of a defect, correct it, and keep it away. | "The app crashes when I open this file" |
 
-### Build
-
-| Skill | What it gives you | You say |
-|---|---|---|
-| [`issue-writer`](docs/en/issue-writer.md) | Turn an idea into tasks that are ready to build. | "I want users to receive reminders at the right time" |
-| [`feature-builder`](docs/en/feature-builder.md) | From a request to a function that works, and nothing more. | "Do issue 42" |
-| [`bug-fixer`](docs/en/bug-fixer.md) | Find the true cause of a defect, correct it, and keep it away. | "The app crashes when I open this file" |
-| [`mcp-utcp-tools`](docs/en/mcp-utcp-tools.md) | Give an AI the right tools, even when your product has a thousand actions. | "Our agents choose the wrong tool" |
-
-### Check and clean
+### `quality-` Review a change, maintain a project
 
 | Skill | What it gives you | You say |
 |---|---|---|
-| [`full-review`](docs/en/full-review.md) | Finish a work: no duplicate, no real defect, documentation up to date. | "/full-review" |
-| [`memory-leak-review`](docs/en/memory-leak-review.md) | Find what your program takes and never gives back. | "The memory of my server grows each day" |
-| [`cleanup`](docs/en/cleanup.md) | Delete what no longer has a use, without a loss of work. | "Clean up" |
+| [`quality-review`](docs/en/quality-review.md) | Group: finish a work, no duplicate, no real defect, documentation up to date. | "/quality-review" |
+| [`quality-maintenance`](docs/en/quality-maintenance.md) | Group: check the whole project, and open only the skills that have work. | "Do the maintenance of the project" |
+| [`quality-dead-code`](docs/en/quality-dead-code.md) | Remove dead code and duplicates, with a proof for each one. | "Remove the dead code" |
+| [`quality-design-system`](docs/en/quality-design-system.md) | Use shared components in each page, and refuse custom code. | "The pages do not look like each other" |
+| [`quality-flaky-tests`](docs/en/quality-flaky-tests.md) | Find why a test passes then fails, and correct the cause. | "This test fails sometimes" |
+| [`quality-ci-speed`](docs/en/quality-ci-speed.md) | Make the CI faster, with a measure and without losing a check. | "Our CI takes 12 minutes" |
+| [`quality-memory-leaks`](docs/en/quality-memory-leaks.md) | Find what your program takes and never gives back. | "The memory of my server grows each day" |
 
-### Publish
+### `publish-` Make the product known
 
 | Skill | What it gives you | You say |
 |---|---|---|
-| [`project-docs`](docs/en/project-docs.md) | Documentation that is short, true and easy to read. | "Update the documentation" |
-| [`seo`](docs/en/seo.md) | Make search engines and AI answers find the right page. | "Google does not find my page" |
-| [`marketing`](docs/en/marketing.md) | Texts that people understand, believe and act on. | "This page does not sell" |
-| [`product-screenshots`](docs/en/product-screenshots.md) | Clean images of the real product, at the right size. | "Make the images for the App Store" |
+| [`publish-marketing`](docs/en/publish-marketing.md) | Texts that people understand, believe and act on. | "This page does not sell" |
+| [`publish-seo`](docs/en/publish-seo.md) | Make search engines and AI answers find the right page. | "Google does not find my page" |
+| [`publish-screenshots`](docs/en/publish-screenshots.md) | Clean images of the real product, at the right size. | "Make the images for the App Store" |
 
-### 3D and graphics
+### `graphics-` 3D and graphics
 
 | Skill | What it gives you | You say |
 |---|---|---|
 | [`graphics-testing`](docs/en/graphics-testing.md) | Prove that a 3D image is right, also when it moves. | "Is the render still correct?" |
 | [`graphics-performance`](docs/en/graphics-performance.md) | Make a 3D engine faster, with a measure that proves it. | "My scene is slow" |
 | [`graphics-debugging`](docs/en/graphics-debugging.md) | Go from a wrong 3D image to its true cause. | "The shadows jump when the camera moves" |
+
+### `agent-` Equip the AI
+
+| Skill | What it gives you | You say |
+|---|---|---|
+| [`agent-mcp-tools`](docs/en/agent-mcp-tools.md) | Give an AI the right tools, even when your product has a thousand actions. | "Our agents choose the wrong tool" |
+| [`agent-skills-update`](docs/en/agent-skills-update.md) | Improve your skills with the best public ones, with proof. | "Update my skills" |
+
+### `machine-` Clean your computer
+
+| Skill | What it gives you | You say |
+|---|---|---|
+| [`machine-cleanup`](docs/en/machine-cleanup.md) | Delete what no longer has a use, without a loss of work. | "Clean up" |
 
 ## How it works
 
@@ -89,7 +99,7 @@ A question on an existing graph does not. Sizes measured with Claude Haiku: anot
 
 The skills written here obey three rules:
 
-- They do not publish, push or spend without your agreement. One exception: `cleanup` deletes alone a server branch whose merge is proved.
+- They do not publish, push or spend without your agreement. One exception: `machine-cleanup` deletes alone a server branch whose merge is proved.
 - They prove what they say, and name what they did not check.
 - They keep no notes between two runs.
 
@@ -118,10 +128,10 @@ Get-ChildItem skills -Directory | ForEach-Object {
 }
 ```
 
-**Only one skill**, for example `bug-fixer`:
+**Only one skill**, for example `dev-fix-bug`:
 
 ```sh
-ln -s "$PWD/skills/bug-fixer" ~/.claude/skills/
+ln -s "$PWD/skills/dev-fix-bug" ~/.claude/skills/
 ```
 
 Then open a new session, type `/`, and look for the names. Ask in your own words, or type `/project-audit`.
@@ -137,7 +147,7 @@ Then open a new session, type `/`, and look for the names. Ask in your own words
 [MIT](LICENSE), except `graphify`. It comes from [Graphify-Labs](https://github.com/Graphify-Labs/graphify) and keeps its own licence in its
 folder: Apache 2.0, and MIT for its older parts.
 
-Thanks to [mattpocock/skills](https://github.com/mattpocock/skills) (ideas of `issue-writer` and `full-review`),
-[Codex](https://github.com/openai/codex) and [agent-skills](https://github.com/addyosmani/agent-skills) (ideas of `full-review`), and
-[marketingskills](https://github.com/coreyhaines31/marketingskills) (ideas of `marketing`). The image comparison of `graphics-testing` is an
+Thanks to [mattpocock/skills](https://github.com/mattpocock/skills) (ideas of `dev-write-issue` and `quality-review`),
+[Codex](https://github.com/openai/codex) and [agent-skills](https://github.com/addyosmani/agent-skills) (ideas of `quality-review`), and
+[marketingskills](https://github.com/coreyhaines31/marketingskills) (ideas of `publish-marketing`). The image comparison of `graphics-testing` is an
 own implementation of [FLIP](https://research.nvidia.com/publication/2020-07_FLIP) (Andersson et al., 2020). Its tools come from Trillion3D.
