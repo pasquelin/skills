@@ -23,7 +23,7 @@ d'écriture de l'industrie aéronautique. Un texte court et exact coûte moins d
 - **Pour tous les agents.** Utilisez la fonction native si l'agent l'a, et fournissez un remplacement court s'il ne l'a pas. Jamais `claude`
   dans un nom : le format le refuse. Les noms sont en anglais.
 - **Aucun plafond pour le modèle.** Les modèles progressent. Un skill fixe le résultat, les limites et la preuve. Sa méthode est un choix par défaut qu'un meilleur modèle peut remplacer.
-- **Un nom clair.** `<métier>-<sujet>` : `project-`, `dev-`, `quality-`, `publish-`, `graphics-`, `agent-` ou `machine-`. Dans `dev-`, un verbe dit l'action.
+- **Un nom clair.** `<métier>-<sujet>` : `project-`, `dev-`, `quality-`, `publish-`, `graphics-` ou `agent-`. Seuls `cleanup` et `graphify` n'ont pas de préfixe. Dans `dev-`, un verbe dit l'action.
 - **Peu coûteux.** Un script fait ce qui n'a pas besoin d'un modèle.
 - **Utile.** Testez avec et sans le skill, sur un projet qui contient des défauts connus. S'il n'apporte rien, ne le gardez pas.
 

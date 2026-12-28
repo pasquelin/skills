@@ -61,15 +61,15 @@ Each page tells why the skill exists, when to use it, what it will do, and gives
 | [`agent-mcp-tools`](agent-mcp-tools.md) | Give an AI the right tools, even when your product has a thousand actions. | "Our agents choose the wrong tool" |
 | [`agent-skills-update`](agent-skills-update.md) | Improve your skills with the best public ones, with proof. | "Update my skills" |
 
-### `machine-` Clean your computer
+### Clean your computer
 
 | Skill | What it gives you | You say |
 |---|---|---|
-| [`machine-cleanup`](machine-cleanup.md) | Delete what no longer has a use, without a loss of work. | "Clean up" |
+| [`cleanup`](cleanup.md) | Delete what no longer has a use, without a loss of work. | "Clean up" |
 
 ## A usual path
 
-`project-audit` → `project-setup` → `dev-write-issue` → `dev-create-feature` → `quality-review` → `quality-maintenance` → `machine-cleanup`
+`project-audit` → `project-setup` → `dev-write-issue` → `dev-create-feature` → `quality-review` → `quality-maintenance` → `cleanup`
 
 Understand, prepare, define, build, review, maintain, clean. Each skill also works alone.
 

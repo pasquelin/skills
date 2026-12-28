@@ -1,6 +1,6 @@
-[Tous les skills](README.md) · [English](../en/machine-cleanup.md)
+[Tous les skills](README.md) · [English](../en/cleanup.md)
 
-# machine-cleanup
+# cleanup
 
 **Supprimer ce qui ne sert plus, sans perdre de travail.**
 
@@ -25,7 +25,7 @@ Les branches fusionnées, les copies oubliées et les fichiers de compilation re
 | Vous dites | Ce qui se passe |
 |---|---|
 | « Fais le ménage » | Nettoie le projet courant. |
-| « /machine-cleanup --all » | Tous vos projets et la machine. |
+| « /cleanup --all » | Tous vos projets et la machine. |
 | « Montre-moi ce qu'on peut supprimer » | Une liste seulement. Rien n'est supprimé. |
 
 ## Ce que vous recevez
@@ -41,4 +41,4 @@ La place récupérée, et ce qui attend votre réponse.
 
 Python 3.8 et git. Il supprime aussi sur le serveur les branches dont la fusion est prouvée.
 
-[Installation](install.md) · [Instructions lues par l'agent](../../skills/machine-cleanup/SKILL.md)
+[Installation](install.md) · [Instructions lues par l'agent](../../skills/cleanup/SKILL.md)

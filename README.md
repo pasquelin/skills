@@ -75,11 +75,11 @@ You ask in your own words. **Open a skill to read why it exists, when to use it,
 | [`agent-mcp-tools`](docs/en/agent-mcp-tools.md) | Give an AI the right tools, even when your product has a thousand actions. | "Our agents choose the wrong tool" |
 | [`agent-skills-update`](docs/en/agent-skills-update.md) | Improve your skills with the best public ones, with proof. | "Update my skills" |
 
-### `machine-` Clean your computer
+### Clean your computer
 
 | Skill | What it gives you | You say |
 |---|---|---|
-| [`machine-cleanup`](docs/en/machine-cleanup.md) | Delete what no longer has a use, without a loss of work. | "Clean up" |
+| [`cleanup`](docs/en/cleanup.md) | Delete what no longer has a use, without a loss of work. | "Clean up" |
 
 ## How it works
 
@@ -99,7 +99,7 @@ A question on an existing graph does not. Sizes measured with Claude Haiku: anot
 
 The skills written here obey three rules:
 
-- They do not publish, push or spend without your agreement. One exception: `machine-cleanup` deletes alone a server branch whose merge is proved.
+- They do not publish, push or spend without your agreement. One exception: `cleanup` deletes alone a server branch whose merge is proved.
 - They prove what they say, and name what they did not check.
 - They keep no notes between two runs.
 

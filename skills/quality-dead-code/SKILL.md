@@ -1,6 +1,6 @@
 ---
 name: quality-dead-code
-description: Finds, proves and removes dead code and duplicates in a project or in one change, in any language - functions, files, exports and dependencies that nobody uses, copies, a function written again under another name, `_v2` twins. Use it for "code mort", "doublons", "dead code", "unused", "duplicate code", "is this still used?", or a project where an AI wrote the same thing several times. For branches and disk space, see machine-cleanup. For the components of an interface, see quality-design-system.
+description: Finds, proves and removes dead code and duplicates in a project or in one change, in any language - functions, files, exports and dependencies that nobody uses, copies, a function written again under another name, `_v2` twins. Use it for "code mort", "doublons", "dead code", "unused", "duplicate code", "is this still used?", or a project where an AI wrote the same thing several times. For branches and disk space, see cleanup. For the components of an interface, see quality-design-system.
 allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/scan.py" *)
 ---
 

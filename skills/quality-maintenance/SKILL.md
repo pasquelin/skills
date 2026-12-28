@@ -1,6 +1,6 @@
 ---
 name: quality-maintenance
-description: Regular maintenance of a whole project in one pass - checks dead code, duplicates, design system, unstable tests, CI speed, leaks and documentation, gives one list of priorities, then corrects what you accept. Use it for "maintenance du projet", "entretien", "grand ménage du code", "check-up", "remets le projet en état", a monthly check, or several of these subjects. For one subject, use its own skill. For the changes of a branch, see quality-review. For a judgment, see project-audit. For disk space, see machine-cleanup.
+description: Regular maintenance of a whole project in one pass - checks dead code, duplicates, design system, unstable tests, CI speed, leaks and documentation, gives one list of priorities, then corrects what you accept. Use it for "maintenance du projet", "entretien", "grand ménage du code", "check-up", "remets le projet en état", a monthly check, or several of these subjects. For one subject, use its own skill. For the changes of a branch, see quality-review. For a judgment, see project-audit. For disk space, see cleanup.
 allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/checks.py" *)
 ---
 

@@ -61,15 +61,15 @@ Chaque page dit pourquoi le skill existe, quand l'utiliser, ce qu'il va faire, e
 | [`agent-mcp-tools`](agent-mcp-tools.md) | Donner les bons outils à une IA, même si votre produit a mille actions. | « Nos agents se trompent d'outil » |
 | [`agent-skills-update`](agent-skills-update.md) | Améliorer vos skills avec les meilleurs skills publics, preuve à l'appui. | « Mets à jour mes skills » |
 
-### `machine-` Ranger votre ordinateur
+### Ranger votre ordinateur
 
 | Skill | Ce qu'il vous apporte | Vous dites |
 |---|---|---|
-| [`machine-cleanup`](machine-cleanup.md) | Supprimer ce qui ne sert plus, sans perdre de travail. | « Fais le ménage » |
+| [`cleanup`](cleanup.md) | Supprimer ce qui ne sert plus, sans perdre de travail. | « Fais le ménage » |
 
 ## Un parcours habituel
 
-`project-audit` → `project-setup` → `dev-write-issue` → `dev-create-feature` → `quality-review` → `quality-maintenance` → `machine-cleanup`
+`project-audit` → `project-setup` → `dev-write-issue` → `dev-create-feature` → `quality-review` → `quality-maintenance` → `cleanup`
 
 Comprendre, préparer, définir, construire, relire, entretenir, ranger. Chaque skill fonctionne aussi seul.
 

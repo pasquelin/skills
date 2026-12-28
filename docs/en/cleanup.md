@@ -1,6 +1,6 @@
-[All the skills](README.md) · [Français](../fr/machine-cleanup.md)
+[All the skills](README.md) · [Français](../fr/cleanup.md)
 
-# machine-cleanup
+# cleanup
 
 **Delete what no longer has a use, without a loss of work.**
 
@@ -25,7 +25,7 @@ Merged branches, forgotten copies and build files fill the disk and hide what is
 | You say | What happens |
 |---|---|
 | "Clean up" | Cleans the current project. |
-| "/machine-cleanup --all" | All your projects and the machine. |
+| "/cleanup --all" | All your projects and the machine. |
 | "Show me what can be deleted" | A list only. Nothing is deleted. |
 
 ## What you get
@@ -41,4 +41,4 @@ The space recovered, and what waits for your answer.
 
 Python 3.8 and git. It deletes merged branches on the server also, when the merge is proved.
 
-[Installation](install.md) · [Instructions read by the agent](../../skills/machine-cleanup/SKILL.md)
+[Installation](install.md) · [Instructions read by the agent](../../skills/cleanup/SKILL.md)

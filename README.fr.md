@@ -75,11 +75,11 @@ Vous demandez avec vos mots. **Ouvrez un skill pour lire pourquoi il existe, qua
 | [`agent-mcp-tools`](docs/fr/agent-mcp-tools.md) | Donner les bons outils à une IA, même si votre produit a mille actions. | « Nos agents se trompent d'outil » |
 | [`agent-skills-update`](docs/fr/agent-skills-update.md) | Améliorer vos skills avec les meilleurs skills publics, preuve à l'appui. | « Mets à jour mes skills » |
 
-### `machine-` Ranger votre ordinateur
+### Ranger votre ordinateur
 
 | Skill | Ce qu'il vous apporte | Vous dites |
 |---|---|---|
-| [`machine-cleanup`](docs/fr/machine-cleanup.md) | Supprimer ce qui ne sert plus, sans perdre de travail. | « Fais le ménage » |
+| [`cleanup`](docs/fr/cleanup.md) | Supprimer ce qui ne sert plus, sans perdre de travail. | « Fais le ménage » |
 
 ## Comment ça marche
 
@@ -99,7 +99,7 @@ Une question sur une carte existante, non. Tailles mesurées avec Claude Haiku :
 
 Les skills écrits ici suivent trois règles :
 
-- Ils ne publient, ne poussent et ne dépensent rien sans votre accord. Une exception : `machine-cleanup` supprime seul une branche du serveur dont la fusion est prouvée.
+- Ils ne publient, ne poussent et ne dépensent rien sans votre accord. Une exception : `cleanup` supprime seul une branche du serveur dont la fusion est prouvée.
 - Ils prouvent ce qu'ils disent, et nomment ce qu'ils n'ont pas vérifié.
 - Ils ne gardent aucune note entre deux utilisations.
 
