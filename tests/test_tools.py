@@ -1,4 +1,4 @@
-"""Tests of the scripts of mcp-utcp-tools, project-setup and skill-updater, on small seeded cases."""
+"""Tests of the scripts of agent-mcp-tools, project-setup and agent-skills-update, on small seeded cases."""
 import contextlib
 import importlib.util
 import io
@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "skills")
-AUDIT = "mcp-utcp-tools/scripts/audit_tools.py"
+AUDIT = "agent-mcp-tools/scripts/audit_tools.py"
 SETUP = "project-setup/scripts/check_setup.py"
 
 
@@ -178,7 +178,7 @@ class MapProject(unittest.TestCase):
 
 
 class FindData(unittest.TestCase):
-    """compliance-audit: each line is found, or not, by the detector that it names."""
+    """project-legal: each line is found, or not, by the detector that it names."""
 
     FOUND = [
         ("personal data in a log", 'console.log("signup", user.email)'),
@@ -212,7 +212,7 @@ class FindData(unittest.TestCase):
               "// console.log(user.email)", "current text"]
 
     def scan(self, line, name="models/a.ts"):
-        spec = importlib.util.spec_from_file_location("find_data", os.path.join(ROOT, "compliance-audit/scripts/find_data.py"))
+        spec = importlib.util.spec_from_file_location("find_data", os.path.join(ROOT, "project-legal/scripts/find_data.py"))
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         with tempfile.TemporaryDirectory() as folder:
@@ -250,7 +250,7 @@ class FindSkills(unittest.TestCase):
     """Without the network: GitHub is replaced by a small answer."""
 
     def setUp(self):
-        spec = importlib.util.spec_from_file_location("find_skills", os.path.join(ROOT, "skill-updater/scripts/find_skills.py"))
+        spec = importlib.util.spec_from_file_location("find_skills", os.path.join(ROOT, "agent-skills-update/scripts/find_skills.py"))
         self.module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.module)
 

@@ -22,54 +22,64 @@ Vous demandez avec vos mots. **Ouvrez un skill pour lire pourquoi il existe, qua
 
 ## Les skills
 
-### Comprendre un projet
+### `project-` Comprendre et préparer un projet
 
 | Skill | Ce qu'il vous apporte | Vous dites |
 |---|---|---|
 | [`project-audit`](docs/fr/project-audit.md) | Comprendre un projet vite, puis savoir ce qui ne va vraiment pas. | « Explique-moi vite ce projet » |
-| [`compliance-audit`](docs/fr/compliance-audit.md) | Trouver quelles lois sur les données et l'IA s'appliquent, et où le code ne les respecte pas. | « Mon application respecte-t-elle le RGPD ? » |
+| [`project-legal`](docs/fr/project-legal.md) | Trouver quelles lois sur les données et l'IA s'appliquent, et où le code ne les respecte pas. | « Mon application respecte-t-elle le RGPD ? » |
+| [`project-setup`](docs/fr/project-setup.md) | Donner de bonnes bases à vos agents IA, sans gaspiller de jetons. | « Optimise mon AGENTS.md » |
+| [`project-docs`](docs/fr/project-docs.md) | Une documentation courte, vraie et facile à lire. | « Mets la documentation à jour » |
 | [`graphify`](docs/fr/graphify.md) | Transformer un projet en carte que l'on peut interroger. | « /graphify . » |
 
-### Préparer le travail de l'IA
+### `dev-` Écrire le besoin, construire, corriger
 
 | Skill | Ce qu'il vous apporte | Vous dites |
 |---|---|---|
-| [`project-setup`](docs/fr/project-setup.md) | Donner de bonnes bases à vos agents IA, sans gaspiller de jetons. | « Optimise mon AGENTS.md » |
-| [`skill-updater`](docs/fr/skill-updater.md) | Améliorer vos skills avec les meilleurs skills publics, preuve à l'appui. | « Mets à jour mes skills » |
+| [`dev-write-issue`](docs/fr/dev-write-issue.md) | Transformer une idée en tâches prêtes à construire. | « Je veux que les gens reçoivent leurs rappels au bon moment » |
+| [`dev-create-feature`](docs/fr/dev-create-feature.md) | D'une demande à une fonction qui marche, et rien de plus. | « Fais l'issue 42 » |
+| [`dev-fix-bug`](docs/fr/dev-fix-bug.md) | Trouver la vraie cause d'un défaut, la corriger, et l'empêcher de revenir. | « L'application plante quand j'ouvre ce fichier » |
 
-### Construire
-
-| Skill | Ce qu'il vous apporte | Vous dites |
-|---|---|---|
-| [`issue-writer`](docs/fr/issue-writer.md) | Transformer une idée en tâches prêtes à construire. | « Je veux que les gens reçoivent leurs rappels au bon moment » |
-| [`feature-builder`](docs/fr/feature-builder.md) | D'une demande à une fonction qui marche, et rien de plus. | « Fais l'issue 42 » |
-| [`bug-fixer`](docs/fr/bug-fixer.md) | Trouver la vraie cause d'un défaut, la corriger, et l'empêcher de revenir. | « L'application plante quand j'ouvre ce fichier » |
-| [`mcp-utcp-tools`](docs/fr/mcp-utcp-tools.md) | Donner les bons outils à une IA, même si votre produit a mille actions. | « Nos agents se trompent d'outil » |
-
-### Vérifier et ranger
+### `quality-` Relire un changement, entretenir un projet
 
 | Skill | Ce qu'il vous apporte | Vous dites |
 |---|---|---|
-| [`full-review`](docs/fr/full-review.md) | Finir un travail : aucun doublon, aucun vrai défaut, documentation à jour. | « /full-review » |
-| [`memory-leak-review`](docs/fr/memory-leak-review.md) | Trouver ce que votre programme prend et ne rend jamais. | « La mémoire de mon serveur grandit chaque jour » |
-| [`cleanup`](docs/fr/cleanup.md) | Supprimer ce qui ne sert plus, sans perdre de travail. | « Fais le ménage » |
+| [`quality-review`](docs/fr/quality-review.md) | Lot : finir un travail, aucun doublon, aucun vrai défaut, documentation à jour. | « /quality-review » |
+| [`quality-maintenance`](docs/fr/quality-maintenance.md) | Lot : contrôler tout le projet, et ouvrir seulement les skills qui ont du travail. | « Fais la maintenance du projet » |
+| [`quality-dead-code`](docs/fr/quality-dead-code.md) | Retirer le code mort et les doublons, avec une preuve pour chacun. | « Supprime le code mort » |
+| [`quality-design-system`](docs/fr/quality-design-system.md) | Utiliser les composants partagés dans chaque page, et refuser le sur mesure. | « Les pages ne se ressemblent pas » |
+| [`quality-flaky-tests`](docs/fr/quality-flaky-tests.md) | Trouver pourquoi un test passe puis échoue, et corriger la cause. | « Ce test échoue parfois » |
+| [`quality-ci-speed`](docs/fr/quality-ci-speed.md) | Accélérer la CI, avec une mesure et sans perdre un contrôle. | « Notre CI prend 12 minutes » |
+| [`quality-memory-leaks`](docs/fr/quality-memory-leaks.md) | Trouver ce que votre programme prend et ne rend jamais. | « La mémoire de mon serveur grandit chaque jour » |
 
-### Publier
+### `publish-` Faire connaître le produit
 
 | Skill | Ce qu'il vous apporte | Vous dites |
 |---|---|---|
-| [`project-docs`](docs/fr/project-docs.md) | Une documentation courte, vraie et facile à lire. | « Mets la documentation à jour » |
-| [`seo`](docs/fr/seo.md) | Faire trouver la bonne page par les moteurs de recherche et les IA. | « Google ne trouve pas ma page » |
-| [`marketing`](docs/fr/marketing.md) | Des textes que les gens comprennent, croient et suivent. | « Cette page ne vend pas » |
-| [`product-screenshots`](docs/fr/product-screenshots.md) | Des images propres du vrai produit, à la bonne taille. | « Fais les images pour l'App Store » |
+| [`publish-marketing`](docs/fr/publish-marketing.md) | Des textes que les gens comprennent, croient et suivent. | « Cette page ne vend pas » |
+| [`publish-seo`](docs/fr/publish-seo.md) | Faire trouver la bonne page par les moteurs de recherche et les IA. | « Google ne trouve pas ma page » |
+| [`publish-screenshots`](docs/fr/publish-screenshots.md) | Des images propres du vrai produit, à la bonne taille. | « Fais les images pour l'App Store » |
 
-### 3D et graphismes
+### `graphics-` 3D et graphisme
 
 | Skill | Ce qu'il vous apporte | Vous dites |
 |---|---|---|
 | [`graphics-testing`](docs/fr/graphics-testing.md) | Prouver qu'une image 3D est juste, aussi quand elle bouge. | « Le rendu est-il toujours correct ? » |
 | [`graphics-performance`](docs/fr/graphics-performance.md) | Rendre un moteur 3D plus rapide, avec une mesure qui le prouve. | « Ma scène rame » |
 | [`graphics-debugging`](docs/fr/graphics-debugging.md) | Aller d'une image 3D fausse à sa vraie cause. | « Les ombres sautent quand la caméra bouge » |
+
+### `agent-` Outiller l'IA
+
+| Skill | Ce qu'il vous apporte | Vous dites |
+|---|---|---|
+| [`agent-mcp-tools`](docs/fr/agent-mcp-tools.md) | Donner les bons outils à une IA, même si votre produit a mille actions. | « Nos agents se trompent d'outil » |
+| [`agent-skills-update`](docs/fr/agent-skills-update.md) | Améliorer vos skills avec les meilleurs skills publics, preuve à l'appui. | « Mets à jour mes skills » |
+
+### Ranger votre ordinateur
+
+| Skill | Ce qu'il vous apporte | Vous dites |
+|---|---|---|
+| [`cleanup`](docs/fr/cleanup.md) | Supprimer ce qui ne sert plus, sans perdre de travail. | « Fais le ménage » |
 
 ## Comment ça marche
 
@@ -118,10 +128,10 @@ Get-ChildItem skills -Directory | ForEach-Object {
 }
 ```
 
-**Un seul skill**, par exemple `bug-fixer` :
+**Un seul skill**, par exemple `dev-fix-bug` :
 
 ```sh
-ln -s "$PWD/skills/bug-fixer" ~/.claude/skills/
+ln -s "$PWD/skills/dev-fix-bug" ~/.claude/skills/
 ```
 
 Ouvrez ensuite une nouvelle session, tapez `/` et cherchez les noms. Demandez avec vos mots, ou tapez `/project-audit`.
@@ -137,7 +147,7 @@ Ouvrez ensuite une nouvelle session, tapez `/` et cherchez les noms. Demandez av
 [MIT](LICENSE), sauf `graphify`. Il vient de [Graphify-Labs](https://github.com/Graphify-Labs/graphify) et garde sa propre licence dans son
 dossier : Apache 2.0, et MIT pour ses parties plus anciennes.
 
-Merci à [mattpocock/skills](https://github.com/mattpocock/skills) (idées de `issue-writer` et `full-review`), à
-[Codex](https://github.com/openai/codex) et [agent-skills](https://github.com/addyosmani/agent-skills) (idées de `full-review`), et à
-[marketingskills](https://github.com/coreyhaines31/marketingskills) (idées de `marketing`). La comparaison d'images de `graphics-testing` est une
+Merci à [mattpocock/skills](https://github.com/mattpocock/skills) (idées de `dev-write-issue` et `quality-review`), à
+[Codex](https://github.com/openai/codex) et [agent-skills](https://github.com/addyosmani/agent-skills) (idées de `quality-review`), et à
+[marketingskills](https://github.com/coreyhaines31/marketingskills) (idées de `publish-marketing`). La comparaison d'images de `graphics-testing` est une
 réalisation propre de [FLIP](https://research.nvidia.com/publication/2020-07_FLIP) (Andersson et al., 2020). Ses outils viennent de Trillion3D.

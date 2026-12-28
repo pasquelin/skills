@@ -1,18 +1,14 @@
 ---
 name: cleanup
-description: Finds and deletes what no longer has a use on a developer machine - merged or abandoned git branches (local and remote), worktrees, build output, logs, temporary files, leftovers of AI coding tools. Works on one project, or on all projects and the machine with --all. Use it for /cleanup, "clean up", "free disk space", "my disk is full", "delete old branches", "nettoie", "fais le ménage", or after a merge.
+description: Finds and deletes what no longer has a use on a developer machine - merged or abandoned git branches, worktrees, build output, logs, temporary files, leftovers of AI coding tools - in one project, or everywhere with --all. Use it for /cleanup, "clean up", "free disk space", "my disk is full", "delete old branches", "nettoie", "fais le ménage", or after a merge. For dead code, see quality-dead-code.
 ---
 
 # cleanup
 
 Nothing without a use stays: not on the disk, not on the git server. No work is lost.
 
-## What is fixed, and what is not
-
-Fixed: the limits below, the user's agreement for each entry of class `ask`, and an honest report.
-
-The steps are a tested default, not a ceiling. Use your own judgment. Look also for waste that the script does not
-know. If you find a better way that gives the same safety, use it and tell it.
+Fixed: the limits below, the user's agreement for each entry of class `ask`, and an honest report. The rest is a tested
+default, not a ceiling. Look also for waste that the script does not know.
 
 ## 1. Scan
 

@@ -15,6 +15,7 @@ import re
 import subprocess
 import sys
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import unquote
 
 SKIP = {"node_modules", ".git", "dist", "build", "out", "vendor", "target", "coverage", "__pycache__", ".next", ".worktrees", "Pods", ".venv", "venv"}
@@ -173,6 +174,7 @@ class Check:
         self.orphans(linked)
         self.copies()
         self.age()
+        self.gone()
         if ref:
             self.new_things(ref)
 
@@ -275,6 +277,33 @@ class Check:
                 changes = [d for d in dates.get(path, []) if d > dates[name][0]]
                 if CODE.search(path) and len(changes) >= 3:
                     self.add("CHECK", "behind", "the file changed 3 times or more since the document that explains it", f"{name}: {path} ({len(changes)} changes)")
+
+    def gone(self):
+        """Settings, options and functions that a text names, that the code had and does not have now."""
+        named = defaultdict(list)
+        for name, doc in self.docs.items():
+            if not PLAIN.search(name):
+                for number, text in doc.ticks:
+                    for found in re.findall(r"(?<![\w-])(--[a-z][\w-]{2,}|[A-Z][A-Z0-9]*_[A-Z0-9_]+)(?![\w-])|^([A-Za-z_]\w{3,})\([^)]*\)$", text):
+                        named[found[0] or found[1]].append(f"{name}:{number}")
+        words = set()
+        for path in self.files if named else []:
+            full = os.path.join(self.top, path)
+            if path not in self.docs and not re.search(r"\.(md|mdx|lock)$", path) and os.path.getsize(full) < 1000000:
+                words.update(re.findall(r"--[a-z][\w-]+|[A-Za-z_]\w+", read(full)))
+        # `parser.option("quiet")` declares --quiet: the bare word is enough.
+        lost = [n for n in sorted(named) if n not in words and n.lstrip("-") not in words and n.lstrip("-").replace("-", "_") not in words][:60]
+        def had(name):
+            try:
+                done = subprocess.run(["git", "log", "-n", "1", "--format=%h %cs", "-S" + name, "--", ".", ":(exclude,glob)**/*.md", ":(exclude,glob)**/*.mdx"],
+                                      cwd=self.top, capture_output=True, timeout=10)
+            except (OSError, subprocess.TimeoutExpired):
+                return ""
+            return done.stdout.decode("utf-8", "replace").strip() if done.returncode == 0 else ""
+        with ThreadPoolExecutor(6) as pool:
+            for name, commit in zip(lost, pool.map(had, lost)):
+                if commit:
+                    self.add("CHECK", "gone-name", "the code had this name and does not have it now", f"{', '.join(named[name][:3])} {name} (last change: {commit})")
 
     def new_things(self, ref):
         diff = git(self.top, "diff", "--unified=0", "--no-color", "--no-ext-diff", ref, "--")

@@ -1,4 +1,4 @@
-"""Tests of the scripts of marketing, product-screenshots and project-docs, on small seeded projects."""
+"""Tests of the scripts of publish-marketing, publish-screenshots and project-docs, on small seeded projects."""
 import os
 import struct
 import subprocess
@@ -39,7 +39,7 @@ class Marketing(Seeded):
     def test_signals_and_quiet_text(self):
         self.put("bad.md", "The best tool in the world.\n\nOnly 3 places left!\n\nLorem ipsum dolor.\n")
         self.put("good.md", "Lamp keeps your notes in one file. Open it with any editor.\n")
-        _, out = run("marketing/scripts/claims.py", self.top)
+        _, out = run("publish-marketing/scripts/claims.py", self.top)
         for code in ("superlative", "pressure", "placeholder"):
             self.assertIn(code, out)
         self.assertNotIn("good.md", out)
@@ -47,14 +47,14 @@ class Marketing(Seeded):
     def test_find_every_form_of_a_fact(self):
         self.put("en.md", "9 years of experience\n")
         self.put("fr/page.md", "9 ans d'expérience\n")
-        _, out = run("marketing/scripts/claims.py", self.top, "--find", "9 years", "9 ans")
+        _, out = run("publish-marketing/scripts/claims.py", self.top, "--find", "9 years", "9 ans")
         self.assertIn("en.md", out)
         self.assertIn("page.md", out)
 
     def test_languages_with_different_numbers(self):
         self.put("en.json", '{"price": "From 9 euros", "same": "24 hours"}')
         self.put("fr.json", '{"price": "Dès 12 euros", "same": "24 heures"}')
-        _, out = run("marketing/scripts/claims.py", "--compare", os.path.join(self.top, "en.json"), os.path.join(self.top, "fr.json"))
+        _, out = run("publish-marketing/scripts/claims.py", "--compare", os.path.join(self.top, "en.json"), os.path.join(self.top, "fr.json"))
         self.assertIn("price", out)
         self.assertNotIn("same", out)
 
@@ -67,7 +67,7 @@ class Images(Seeded):
         self.put("list-light.png", png(60, 80, lambda x, y: (255, 255, 255)))
         self.put("cut-light.png", png(60, 80, lambda x, y: full(x, y) if y < 30 else (255, 255, 255)))
         self.put("cut-dark.png", png(60, 80, lambda x, y: full(x, y) if y < 30 else (255, 255, 255)))
-        code, out = run("product-screenshots/scripts/check_images.py", self.top, "--store", "play")
+        code, out = run("publish-screenshots/scripts/check_images.py", self.top, "--store", "play")
         self.assertEqual(code, 1)
         self.assertRegex(out, r"list-light\.png: almost one colour")
         self.assertRegex(out, r"cut-light\.png: the last \d+ %")

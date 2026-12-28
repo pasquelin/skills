@@ -1,0 +1,3 @@
+SKILL.md and scripts/scan.py are original. Ideas come in part from:
+- the skill codebase-refactoring of jscpd, https://github.com/kucherenko/jscpd (MIT): start again after each batch;
+- the skill code-humanizer, https://github.com/LeonardNJU/code-humanizer (MIT): `_v2` twins.

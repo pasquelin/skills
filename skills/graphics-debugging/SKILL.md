@@ -1,15 +1,13 @@
 ---
 name: graphics-debugging
-description: Finds and corrects the cause of a visible defect in a 3D engine, a shader or a scene, on the web or on the desktop - black screen, ghosting, trails, flicker, unstable or missing shadows, late reflections, LOD jumps, wrong colours, holes, z-fighting, NaN, difference between two cards. Use it when a render is wrong, or after a FAIL of graphics-testing ("écran noir", "ça scintille", "traînées", "les ombres sautent").
+description: Finds and corrects the cause of a visible defect in a 3D engine, a shader or a scene - black screen, ghosting, trails, flicker, unstable or missing shadows, late reflections, LOD jumps, wrong colours, holes, z-fighting, NaN, difference between two cards. Use it when a render is wrong, or after a FAIL of graphics-testing ("écran noir", "ça scintille", "traînées", "les ombres sautent").
 ---
 
 # graphics-debugging
 
 The first pass that gives a wrong result is found, the cause is corrected there, and a test protects it.
 
-## What is fixed, and what is not
-
-Fixed: proof of the cause before the correction, correction at the cause, proof after. The order below is a tested default, not a
+Fixed: proof of the cause before the correction, correction at the cause, proof after. The rest is a tested default, not a
 ceiling: if you see the cause at once, prove it at once. The debugging views of the project have priority.
 
 `<tools>` is the `scripts` folder of the skill `graphics-testing`, installed next to this one.

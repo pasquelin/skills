@@ -1,16 +1,14 @@
 ---
 name: graphics-testing
-description: Proves that a 3D engine, a renderer, a shader or a scene draws correctly, still and in motion, on the web or on the desktop (WebGPU, WebGL, wgpu, Metal, Vulkan, Direct3D, Unity, Unreal, Three.js, Babylon…). Use it after each change of rendering code, before a merge, or to test, validate or compare a render ("teste le rendu", "vérifie les ombres"). To find a cause, see graphics-debugging. For speed, see graphics-performance.
+description: Proves that a 3D engine, a renderer, a shader or a scene draws correctly, still and in motion (WebGPU, WebGL, wgpu, Metal, Vulkan, Direct3D, Unity, Unreal, Three.js, Babylon…). Use it after each change of rendering code, before a merge, or to test, validate or compare a render ("teste le rendu", "vérifie les ombres"). To find a cause, see graphics-debugging. For speed, see graphics-performance.
 ---
 
 # graphics-testing
 
 The image is proved correct, still and in motion. A compilation, a unit test or one beautiful image does not prove it.
 
-## What is fixed, and what is not
-
-Fixed: evidence for each result, the four states, the limits below. The steps, tools and numbers are a tested default, not
-a ceiling. Use your own judgment. If the project has test scenes, captures or a comparison tool, use them first: they know the
+Fixed: evidence for each result, the four states, the limits below. The rest is a tested default, not
+a ceiling. If the project has test scenes, captures or a comparison tool, use them first: they know the
 engine. Use the tools of this skill for what is missing.
 
 `<tools>` is the `scripts` folder of this skill. Node 18+, no dependency, all systems. They read PNG files and commands: the
@@ -23,7 +21,7 @@ tests of each mechanism. Start with the least expensive level, and stop at the f
 
 1. **Without the card**: mathematics, culling, structures, shader compilation (`naga`, `tint`, `glslang`, `dxc`…).
 2. **Still image**, then **motion**. Each mechanism that keeps a history, a cache or a level of detail needs motion.
-3. **Time and memory**: skills `graphics-performance` and `memory-leak-review`.
+3. **Time and memory**: skills `graphics-performance` and `quality-memory-leaks`.
 
 No scene shows the mechanism? Make the smallest one that shows it, with a purpose that a number can judge.
 

@@ -1,16 +1,14 @@
 ---
 name: project-setup
-description: Prepares a project so that AI agents work well in it with few tokens - short rules (AGENTS.md, CLAUDE.md), exact commands, fast tests, automatic checks, permissions. Use it for a new project, for agents that make the same errors, forget the rules or use too many tokens, or to configure or optimize a project for AI ("prépare le projet pour l'IA", "optimise mon AGENTS.md", "cadre mes agents"). For the documentation of people, see project-docs.
+description: Prepares a project so that AI agents work well in it with few tokens - short rules (AGENTS.md, CLAUDE.md), exact commands, fast tests, automatic checks, permissions. Use it for a new project, or when agents make the same errors, forget the rules or use too many tokens ("prépare le projet pour l'IA", "optimise mon AGENTS.md", "cadre mes agents"). For the documentation of people, see project-docs.
 ---
 
 # project-setup
 
 An agent that knows nothing starts, finds the command, changes the code, and learns in less than one minute if it is wrong.
 
-## What is fixed, and what is not
-
 Fixed: only facts proved in the project, no useful rule lost, agreement before a change that affects the whole team, and the
-limits below. The steps are a tested default, not a ceiling. Models improve: a rule that corrects a habit of an old model is now
+limits below. The rest is a tested default, not a ceiling. Models improve: a rule that corrects a habit of an old model is now
 a cost. Prefer the functions that the tool of the agent already has.
 
 ## 1. Measure

@@ -7,14 +7,15 @@ The commands for macOS, Linux and Windows are in the [README](../../README.md#in
 - **All or some?** Each description is loaded in every session, about 150 tokens for each skill. Link only the ones that you use.
 - **A folder of the same name exists already?** Look at it and move it away first. The link then takes its place.
 - **Do not move or delete the copied project.** The links point to it.
-- **Codex?** Replace `~/.claude/skills` with `~/.agents/skills` in the commands. Call a skill with `$full-review`:
+- **Codex?** Replace `~/.claude/skills` with `~/.agents/skills` in the commands. Call a skill with `$quality-review`:
   since its version 0.176, Codex selects a skill by its name only.
 - **Another agent?** Put the links in the skills folder that it reads.
 
 ## What the skills need
 
 - Python 3.8 or later for the scripts, on macOS, Linux or Windows. They install nothing.
-- git for `full-review`, `cleanup` and `memory-leak-review`. `issue-writer` publishes with [`gh`](https://cli.github.com) or the tool of the project.
+- git for the skills that review, maintain or clean. Install these skills together: `quality-review` and `quality-maintenance` call the others.
+- `dev-write-issue` publishes with [`gh`](https://cli.github.com) or the tool of the project.
 - Node 18 or later for the tools of `graphics-testing`. Install the three `graphics-` skills together: they use the same tools.
-- All the skills work with any agent. `full-review` uses the native skills of Claude Code when they exist, and its own passes if not.
-- Optional, never downloaded without your agreement: [`jscpd`](https://github.com/kucherenko/jscpd) for `full-review`, and [Playwright](https://playwright.dev) for `product-screenshots`.
+- All the skills work with any agent. `quality-review` uses the native skills of Claude Code when they exist, and its own passes if not.
+- Optional, never downloaded without your agreement: [`jscpd`](https://github.com/kucherenko/jscpd) for `quality-review` and `quality-dead-code`, and [Playwright](https://playwright.dev) for `publish-screenshots`.

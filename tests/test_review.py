@@ -1,4 +1,4 @@
-"""Tests of the scripts of full-review and memory-leak-review, on small seeded projects."""
+"""Tests of the scripts of quality-review and quality-memory-leaks, on small seeded projects."""
 import os
 import subprocess
 import sys
@@ -28,12 +28,12 @@ class Review(unittest.TestCase):
             put("new.py", "def total(items):\n    return sum(items)\n")
             first, second, mark, notes = (os.path.join(out, n) for n in ("1.diff", "2.diff", "mark", "notes.md"))
             git("commit", "-q", "--allow-empty", "-m", "two\n\n- the total is never negative\n\nSigned-off-by: t <t@example.com>")
-            code, text = run("full-review/scripts/session-diff.py", "--out", first, "--base", "HEAD~1", cwd=top)
+            code, text = run("quality-review/scripts/session-diff.py", "--out", first, "--base", "HEAD~1", cwd=top)
             self.assertEqual(code, 0, text)
             self.assertIn("new.py", open_text(first))
             self.assertIn("# asked: - the total is never negative\n", open_text(first))
             self.assertNotIn("Signed-off", open_text(first))
-            code, text = run("full-review/scripts/inventory.py", "--diff", first, "--out", notes, cwd=top)
+            code, text = run("quality-review/scripts/inventory.py", "--diff", first, "--out", notes, cwd=top)
             self.assertEqual(code, 0, text)
             self.assertIn("total", open_text(notes))
             put("été.py", "def total(rows):\n    return sum(rows) + 1  # before the mark\n")
@@ -41,16 +41,16 @@ class Review(unittest.TestCase):
             before = stored()
             if os.name != "nt":  # Codex forbids each write in .git
                 subprocess.run(["chmod", "-R", "a-w", os.path.join(top, ".git")], check=True)
-            code, text = run("full-review/scripts/session-diff.py", "--mark", mark, cwd=top)
+            code, text = run("quality-review/scripts/session-diff.py", "--mark", mark, cwd=top)
             self.assertEqual(code, 0, text)
             put("fix.py", "FIXED = 'é'\n")
             put("été.py", "def total(rows):\n    return sum(rows) + 2  # after\n\n\ndef brand_new():\n    return 1\n")
-            code, text = run("full-review/scripts/session-diff.py", "--since", mark, "--out", second, cwd=top)
+            code, text = run("quality-review/scripts/session-diff.py", "--since", mark, "--out", second, cwd=top)
             self.assertEqual(code, 0, text)
             self.assertIn("FIXED", open_text(second))
             self.assertNotIn("items", open_text(second))
             self.assertIn("-    return sum(rows) + 1  # before the mark", open_text(second))
-            code, text = run("full-review/scripts/inventory.py", "--diff", second, "--out", notes, cwd=top)
+            code, text = run("quality-review/scripts/inventory.py", "--diff", second, "--out", notes, cwd=top)
             self.assertEqual(code, 0, text)
             self.assertIn("brand_new", open_text(notes))
             self.assertNotIn("ALREADY", [line for line in open_text(notes).splitlines() if "brand_new" in line][0])
@@ -63,7 +63,7 @@ class Memory(unittest.TestCase):
     GROW = "import time\nkept = []\nwhile True:\n    kept.append(bytearray(900000))\n    time.sleep(.05)"
 
     def test_growing_and_stable(self):
-        script = "memory-leak-review/scripts/growth.py"
+        script = "quality-memory-leaks/scripts/growth.py"
         self.assertEqual(run(script, "--seconds", "20" if os.name == "nt" else "8", "--", sys.executable, "-c", self.GROW)[0], 1)
         self.assertEqual(run(script, "--seconds", "20" if os.name == "nt" else "8", "--", sys.executable, "-c", "import time; time.sleep(60)")[0], 0)
 
