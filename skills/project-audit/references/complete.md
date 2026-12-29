@@ -12,7 +12,7 @@ One reading misses much. With agents, start three independent readings, which on
 3. **Fresh look**: an experienced engineer without the list of areas. What worries them most here?
 
 For a large project, divide the first one by module. Add a specialist only for an area that applies. Without agents, do the three readings one
-after the other. If they are installed, use for their subject: `quality-memory-leaks`, `graphics-performance`, `publish-seo`, `project-docs`,
+after the other. If they are installed, use for their subject: `project-security`, `project-architecture`, `quality-memory-leaks`, `graphics-performance`, `publish-seo`, `project-docs`,
 `project-setup`, `agent-mcp-tools`. In audit only: no correction.
 
 **A tool that exists is not a protection.** Check that the test, the rule or the CI refuses a defect: in a copy, break something and look.

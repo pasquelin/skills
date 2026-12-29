@@ -6,7 +6,8 @@
 Reads a diff written by session-diff.py and writes:
   - each function, type or component it adds, with the files that already declare that name;
   - the copies it brings, renamed ones included, found by jscpd over the whole repository;
-  - the colours written by hand in its added lines.
+  - the colours written by hand in its added lines;
+  - the checks that it weakens: skipped or deleted tests, fewer assertions, silenced errors, lower limits.
 jscpd is used when installed, in the project or on the PATH. --npx downloads and runs it:
 pass it only when the user agreed. Nothing is written in the repository.
 """
@@ -23,6 +24,7 @@ import tempfile
 MAX_SYMBOLS = 120
 MAX_CLONES = 40
 MAX_COLOURS = 20
+MAX_WEAK = 30
 JSCPD_SECONDS = 180
 HUNK = re.compile(r"@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 WORDS = r"(?:(?:export|default|public|private|protected|internal|static|final|abstract|async|open|override|sealed|data|pub(?:\([a-z]+\))?|unsafe|partial|virtual|suspend|inline|readonly|declare|extern)\s+)*"
@@ -41,6 +43,12 @@ COLOUR = re.compile(r"#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b(?!-)
 STYLED = (".css", ".scss", ".sass", ".less", ".styl", ".tsx", ".jsx", ".vue", ".svelte", ".html", ".swift", ".kt", ".dart", ".xaml")
 SCRIPTS = (".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".mts", ".cts", ".vue", ".svelte")
 TESTS = re.compile(r"(^|/)(tests?|__tests__|specs?)/|[._-](test|spec)s?\.[^/]+$|(^|/)test_[^/]+$|Tests?\.(java|cs|kt|swift)$")
+SILENCED = re.compile(r"eslint-disable|oxlint-disable|biome-ignore|@ts-(?:ignore|expect-error|nocheck)|\bas any\b|#\s*(?:noqa|type:\s*ignore|nosec|pragma: no cover)|//\s*nolint|#!?\[allow\(|@SuppressWarnings|@Suppress\(|rubocop:disable|swiftlint:disable|istanbul ignore|v8 ignore")
+SKIPPED_TEST = re.compile(r"\b(?:it|test|describe|suite)\.(?:skip|only|todo|fixme)\b|\bx(?:it|describe|test)\(|@pytest\.mark\.(?:skip|xfail)|@unittest\.skip|@Disabled\b|@Ignore\b|\bt\.Skip\(|#\[ignore")
+SOFT_COMMAND = re.compile(r"--no-verify|\|\|\s*true\b|continue-on-error:\s*true|--passWithNoTests|--max-warnings[ =]+[1-9]")
+ASSERTED = re.compile(r"\bexpect\w*\(|\bassert\w*[!.( ]|\.should\b|XCTAssert\w*\(")
+CHECK_FILES = re.compile(r"(^|/)(\.?(?:eslint|oxlint|jest|vitest|playwright|stylelint|prettier|biome|codecov|sonar|dependency-cruiser)[^/]*|tsconfig[^/]*|pyproject\.toml|setup\.cfg|tox\.ini|knip[^/]*)$")
+LIMIT = re.compile(r"^\s*['\"]?([\w/@.-]+)['\"]?\s*[:=]\s*\[?\s*['\"]?(error|warn|off|true|false|\d+(?:\.\d+)?)\b")
 PROSE = (".md", ".mdx", ".txt", ".rst", ".json", ".yaml", ".yml", ".toml", ".svg", ".xml")
 
 
@@ -48,7 +56,7 @@ def read(path):
     """The diff's repository and base, and its added and removed lines as (file, line, text)."""
     with open(path, encoding="utf-8", errors="replace") as file:
         lines = file.read().split("\n")
-    top = base = name = None
+    top = base = name = before = None
     added, removed = [], []
     old = new = at = 0
     for line in lines:
@@ -68,9 +76,11 @@ def read(path):
             base = line[len("# base: "):]
         elif line.startswith("# objects: "):
             os.environ["GIT_ALTERNATE_OBJECT_DIRECTORIES"] = line[len("# objects: "):]
+        elif line.startswith("--- "):
+            before = re.sub(r"^a/", "", line[4:].rstrip("\t"))
         elif line.startswith("+++ "):
-            name = line[4:].rstrip("\t")
-            name = name[2:] if name.startswith("b/") else name
+            name = re.sub(r"^b/", "", line[4:].rstrip("\t"))
+            name = before if name == "/dev/null" else name
         else:
             hunk = HUNK.match(line)
             if hunk:
@@ -101,6 +111,37 @@ def symbols(added, removed):
         if found and found not in gone:
             seen.setdefault((name, found), at)
     return [(name, at, found) for (name, found), at in seen.items()]
+
+
+def weakened(top, added, removed):
+    """What the diff does to the checks that protect the project."""
+    out = []
+    for name, at, text in added:
+        if name.endswith((".md", ".mdx", ".txt", ".rst")):
+            continue
+        for title, rule in (("silences a check", SILENCED), ("skips tests", SKIPPED_TEST), ("hides a failure", SOFT_COMMAND)):
+            if rule.search(text):
+                out.append("- %s: %s:%d  %s" % (title, name, at, text.strip()[:90]))
+    tests = sorted({name for name, _, _ in removed if TESTS.search(name)})
+    for name in tests:
+        less = sum(1 for n, _, t in removed if n == name and ASSERTED.search(t)) - sum(1 for n, _, t in added if n == name and ASSERTED.search(t))
+        if not os.path.exists(os.path.join(top, name)):
+            out.append("- deletes a test file: %s" % name)
+        elif less > 0:
+            out.append("- %d fewer assertions: %s" % (less, name))
+    order = {"off": 0, "false": 0, "warn": 1, "error": 2, "true": 2}
+    value = lambda word: order.get(word, None) if word in order else float(word)
+    old = {}
+    for name, _, text in removed:
+        match = LIMIT.match(text) if CHECK_FILES.search(name) else None
+        if match:
+            old[(name, match.group(1))] = match.group(2)
+    for name, at, text in added:
+        match = LIMIT.match(text) if CHECK_FILES.search(name) else None
+        was = old.get((name, match.group(1))) if match else None
+        if was and (was in order) == (match.group(2) in order) and value(match.group(2)) < value(was):
+            out.append("- lowers a limit: %s:%d  %s: %s -> %s" % (name, at, match.group(1), was, match.group(2)))
+    return out
 
 
 def elsewhere(top, base, symbol):
@@ -192,11 +233,15 @@ def main():
         lines.append("- and %d smaller ones" % (len(copies) - MAX_CLONES))
     lines += ["", "## Colours written by hand (%d)" % len(colours)]
     lines += ["- %s:%d  %s" % colour for colour in colours[:MAX_COLOURS]]
+    weak = weakened(top, added, removed)
+    lines += ["", "## Weakened checks (%d)" % len(weak), *weak[:MAX_WEAK]]
+    if len(weak) > MAX_WEAK:
+        lines.append("- and %d more" % (len(weak) - MAX_WEAK))
     with open(args.out, "w", encoding="utf-8") as file:
         file.write("\n".join(lines) + "\n")
     print("wrote %s" % os.path.abspath(args.out))
-    print("  %d new symbols, %s, %d hand-written colours" % (
-        len(new), "copies not checked (%s)" % unknown if unknown else "%d copies" % len(copies), len(colours)))
+    print("  %d new symbols, %s, %d hand-written colours, %d weakened checks" % (
+        len(new), "copies not checked (%s)" % unknown if unknown else "%d copies" % len(copies), len(colours), len(weak)))
 
 
 if __name__ == "__main__":

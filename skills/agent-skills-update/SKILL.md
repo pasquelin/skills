@@ -1,6 +1,6 @@
 ---
 name: agent-skills-update
-description: Improves your agent skills with the best public ones - searches GitHub and the official guides, compares, keeps only what a trial proves better or cheaper in tokens, and reads again the official rules that skills contain (stores, laws, SEO). Use it to update, compare, optimize or modernize existing skills, for a monthly watch, or to ask what others do better ("mets à jour mes skills", "veille des skills", "améliore mes skills", "les règles ont-elles changé"). To write the rules of a project, see project-setup.
+description: Improves your agent skills with the best public ones, keeps only what a trial proves better or cheaper in tokens, and reads again the official rules that skills contain (stores, laws, SEO). Use it to update, compare, optimize or modernize skills ("mets à jour mes skills", "veille des skills", "les règles ont-elles changé"). For the rules of a project, see project-setup.
 ---
 
 # agent-skills-update

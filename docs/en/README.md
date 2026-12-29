@@ -15,6 +15,8 @@ Each page tells why the skill exists, when to use it, what it will do, and gives
 | [`project-audit`](project-audit.md) | Understand a project quickly, then know what is really wrong. | "Explain this project to me quickly" |
 | [`project-legal`](project-legal.md) | Find which laws on data and AI apply, and where the code breaks them. | "Is my application ready for the GDPR?" |
 | [`project-setup`](project-setup.md) | Give your AI agents good bases, without a waste of tokens. | "Optimize my AGENTS.md" |
+| [`project-architecture`](project-architecture.md) | A clear `src` folder, and a check that keeps it clear. | "Reorganise my src folder" |
+| [`project-security`](project-security.md) | Find what an attacker can really do, then close it. | "Is my API safe?" |
 | [`project-docs`](project-docs.md) | Documentation that is short, true and easy to read. | "Update the documentation" |
 | [`graphify`](graphify.md) | Turn a project into a map that you can question. | "/graphify ." |
 
@@ -31,6 +33,7 @@ Each page tells why the skill exists, when to use it, what it will do, and gives
 | Skill | What it gives you | You say |
 |---|---|---|
 | [`quality-review`](quality-review.md) | Group: finish a work, no duplicate, no real defect, documentation up to date. | "/quality-review" |
+| [`quality-reuse-first`](quality-reuse-first.md) | The AI looks at what exists before it writes something new. | "Stop creating duplicate components" |
 | [`quality-maintenance`](quality-maintenance.md) | Group: check the whole project, and open only the skills that have work. | "Do the maintenance of the project" |
 | [`quality-dead-code`](quality-dead-code.md) | Remove dead code and duplicates, with a proof for each one. | "Remove the dead code" |
 | [`quality-design-system`](quality-design-system.md) | Use shared components in each page, and refuse custom code. | "The pages do not look like each other" |

@@ -1,6 +1,6 @@
 ---
 name: agent-mcp-tools
-description: Designs, audits and optimizes the tools that a project gives to AI agents (MCP, UTCP, WebMCP, function calling) - names, schemas, discovery, code mode, permissions, token cost. Use it when a project has or wants an MCP server or tool calling, when an agent selects the wrong tool, when the tools fill the context, or before adding many actions ("serveur MCP", "outils pour agents", "trop d'outils").
+description: Designs, audits and optimizes the tools that a project gives to AI agents (MCP, UTCP, WebMCP, function calling) - names, schemas, discovery, permissions, token cost. Use it to create or improve an MCP server, when an agent selects the wrong tool, or when tools fill the context ("serveur MCP", "outils pour agents", "trop d'outils").
 ---
 
 # agent-mcp-tools

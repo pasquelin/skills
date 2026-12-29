@@ -29,6 +29,8 @@ Vous demandez avec vos mots. **Ouvrez un skill pour lire pourquoi il existe, qua
 | [`project-audit`](docs/fr/project-audit.md) | Comprendre un projet vite, puis savoir ce qui ne va vraiment pas. | « Explique-moi vite ce projet » |
 | [`project-legal`](docs/fr/project-legal.md) | Trouver quelles lois sur les données et l'IA s'appliquent, et où le code ne les respecte pas. | « Mon application respecte-t-elle le RGPD ? » |
 | [`project-setup`](docs/fr/project-setup.md) | Donner de bonnes bases à vos agents IA, sans gaspiller de jetons. | « Optimise mon AGENTS.md » |
+| [`project-architecture`](docs/fr/project-architecture.md) | Un dossier `src` clair, et un contrôle qui le garde clair. | « Réorganise mon dossier src » |
+| [`project-security`](docs/fr/project-security.md) | Trouver ce qu'un attaquant peut vraiment faire, puis le fermer. | « Est-ce que mon API est sûre ? » |
 | [`project-docs`](docs/fr/project-docs.md) | Une documentation courte, vraie et facile à lire. | « Mets la documentation à jour » |
 | [`graphify`](docs/fr/graphify.md) | Transformer un projet en carte que l'on peut interroger. | « /graphify . » |
 
@@ -45,6 +47,7 @@ Vous demandez avec vos mots. **Ouvrez un skill pour lire pourquoi il existe, qua
 | Skill | Ce qu'il vous apporte | Vous dites |
 |---|---|---|
 | [`quality-review`](docs/fr/quality-review.md) | Lot : finir un travail, aucun doublon, aucun vrai défaut, documentation à jour. | « /quality-review » |
+| [`quality-reuse-first`](docs/fr/quality-reuse-first.md) | L'IA regarde ce qui existe avant d'écrire du nouveau. | « Arrête de créer des composants en double » |
 | [`quality-maintenance`](docs/fr/quality-maintenance.md) | Lot : contrôler tout le projet, et ouvrir seulement les skills qui ont du travail. | « Fais la maintenance du projet » |
 | [`quality-dead-code`](docs/fr/quality-dead-code.md) | Retirer le code mort et les doublons, avec une preuve pour chacun. | « Supprime le code mort » |
 | [`quality-design-system`](docs/fr/quality-design-system.md) | Utiliser les composants partagés dans chaque page, et refuser le sur mesure. | « Les pages ne se ressemblent pas » |

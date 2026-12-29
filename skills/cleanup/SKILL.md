@@ -1,6 +1,6 @@
 ---
 name: cleanup
-description: Finds and deletes what no longer has a use on a developer machine - merged or abandoned git branches, worktrees, build output, logs, temporary files, leftovers of AI coding tools - in one project, or everywhere with --all. Use it for /cleanup, "clean up", "free disk space", "my disk is full", "delete old branches", "nettoie", "fais le ménage", or after a merge. For dead code, see quality-dead-code.
+description: Finds and deletes what no longer has a use on a developer machine - merged or abandoned git branches, worktrees, build output, logs, temporary files, leftovers of AI tools - in one project, or everywhere with --all. Use it for /cleanup, "free disk space", "delete old branches", "nettoie", "fais le ménage", or after a merge. For dead code, see quality-dead-code.
 ---
 
 # cleanup

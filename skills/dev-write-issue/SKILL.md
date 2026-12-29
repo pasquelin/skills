@@ -1,6 +1,6 @@
 ---
 name: dev-write-issue
-description: Turns an idea, a request or a bug into issues that are ready to build - asks questions, challenges the idea, studies users and competitors, cuts the work into small parts. Use it for an issue, a ticket, a specification, a backlog, a feature request, a bug report, or to split a large task ("fais une issue", "découpe en tickets", "rédige le besoin"). Does not write the code.
+description: Turns an idea, a request or a bug into issues that are ready to build - asks questions, challenges the idea, studies users and competitors, cuts the work into small parts. Use it for an issue, a ticket, a specification, a backlog, a bug report, or to split a large task ("fais une issue", "découpe en tickets", "rédige le besoin"). Writes no code.
 ---
 
 # dev-write-issue

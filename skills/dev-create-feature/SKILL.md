@@ -1,6 +1,6 @@
 ---
 name: dev-create-feature
-description: Builds a feature from an issue or a clear request to tested code, ready for review. Use it to build, add, implement or continue a function, or to do an issue ("fais l'issue 42", "ajoute", "implémente", "développe"). If the need is not clear, see dev-write-issue. For a defect, see dev-fix-bug. For the final review, see quality-review.
+description: Builds a feature from an issue or a clear request to tested code, ready for review. Use it to build, add, implement or continue a function ("fais l'issue 42", "ajoute", "implémente", "développe"). If the need is not clear, see dev-write-issue. For a defect, see dev-fix-bug.
 ---
 
 # dev-create-feature
@@ -15,7 +15,7 @@ default, not a ceiling. A change of three lines needs no plan: do it, test it, t
 Read the issue, its links and the rules of the project. Then read the code that the change touches:
 
 - Where does the nearest similar function live? It is your model for place, names, errors and tests.
-- What exists already: helper, component, library, setting? Search by purpose, not only by name.
+- What exists already: helper, component, library, setting? Search by purpose, with `quality-reuse-first` if it is installed.
 - Is there an interface? Use the `quality-design-system` skill before you write a page: shared components first, no custom markup.
 - Who calls what you will change? What must not change?
 - How will you prove each check of success? If a check cannot be tested, say it now.

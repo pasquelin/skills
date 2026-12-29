@@ -1,6 +1,6 @@
 ---
 name: quality-ci-speed
-description: Measures a CI pipeline and makes it faster and cheaper without removing a check - the job that decides the time, caches, parallel work, work done twice, useless runs, slow tests. For GitHub Actions, GitLab CI and others. Use it for "CI trop lente", "la CI prend 15 minutes", "accélère le pipeline", the cost of CI minutes, or slow checks before a push. For tests that pass only at the second try, see quality-flaky-tests. Not for the speed of the product.
+description: Measures a CI pipeline and makes it faster and cheaper without removing a check - the job that decides the time, caches, parallel work, useless runs, slow tests. For GitHub Actions, GitLab CI and others. Use it for "CI trop lente", "accélère le pipeline", the cost of CI minutes, or slow checks before a push. For tests that pass only at the second try, see quality-flaky-tests.
 allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/ci_times.py" *)
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: dev-fix-bug
-description: Finds, proves and corrects the cause of a defect, in any language - error, crash, wrong result, failed test, regression, slowness after a change, "it works on my machine". Use it when something does not work, or when a first correction did not hold ("ça plante", "corrige ce bug", "pourquoi ça ne marche pas"). For a test that fails only sometimes, see quality-flaky-tests. For memory that grows, see quality-memory-leaks. For a wrong 3D image, see graphics-debugging.
+description: Finds, proves and corrects the cause of a defect, in any language - error, crash, wrong result, failed test, regression, slowness after a change. Use it when something does not work, or when a first correction did not hold ("ça plante", "corrige ce bug", "pourquoi ça ne marche pas"). For a test that fails only sometimes, see quality-flaky-tests. For memory that grows, see quality-memory-leaks. For a wrong 3D image, see graphics-debugging.
 ---
 
 # dev-fix-bug

@@ -16,7 +16,7 @@ Une IA écrit souvent une fonction qui existe déjà, et les tests passent quand
 ## Ce qu'il va faire
 
 1. Écrit la différence exacte de votre travail.
-2. Contrôle le code mort, le design, les tests et la CI, et ouvre seulement les skills utiles. Cherche les doublons : chaque nouvelle fonction doit prouver qu'elle est nécessaire.
+2. Contrôle le code mort, le design, les tests et la CI, et ouvre seulement les skills utiles. Cherche les doublons : chaque nouvelle fonction doit prouver qu'elle est nécessaire. Trouve aussi les contrôles affaiblis : un test ignoré, une erreur masquée, une limite baissée.
 3. Vérifie que le code suit les habitudes et le design du projet, et fait ce que vous avez demandé.
 4. Simplifie, puis cherche les bugs et les fuites.
 5. Corrige ce qui est réel, puis relit seulement les corrections.

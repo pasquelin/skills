@@ -1,6 +1,6 @@
 ---
 name: graphics-testing
-description: Proves that a 3D engine, a renderer, a shader or a scene draws correctly, still and in motion (WebGPU, WebGL, wgpu, Metal, Vulkan, Direct3D, Unity, Unreal, Three.js, Babylon…). Use it after each change of rendering code, before a merge, or to test, validate or compare a render ("teste le rendu", "vérifie les ombres"). To find a cause, see graphics-debugging. For speed, see graphics-performance.
+description: Proves that a 3D engine, a renderer, a shader or a scene draws correctly, still and in motion (WebGPU, WebGL, Metal, Vulkan, Direct3D, Unity, Unreal, Three.js…). Use it after each change of rendering code, or to test, validate or compare a render ("teste le rendu", "vérifie les ombres"). To find a cause, see graphics-debugging. For speed, see graphics-performance.
 ---
 
 # graphics-testing

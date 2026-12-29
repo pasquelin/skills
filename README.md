@@ -29,6 +29,8 @@ You ask in your own words. **Open a skill to read why it exists, when to use it,
 | [`project-audit`](docs/en/project-audit.md) | Understand a project quickly, then know what is really wrong. | "Explain this project to me quickly" |
 | [`project-legal`](docs/en/project-legal.md) | Find which laws on data and AI apply, and where the code breaks them. | "Is my application ready for the GDPR?" |
 | [`project-setup`](docs/en/project-setup.md) | Give your AI agents good bases, without a waste of tokens. | "Optimize my AGENTS.md" |
+| [`project-architecture`](docs/en/project-architecture.md) | A clear `src` folder, and a check that keeps it clear. | "Reorganise my src folder" |
+| [`project-security`](docs/en/project-security.md) | Find what an attacker can really do, then close it. | "Is my API safe?" |
 | [`project-docs`](docs/en/project-docs.md) | Documentation that is short, true and easy to read. | "Update the documentation" |
 | [`graphify`](docs/en/graphify.md) | Turn a project into a map that you can question. | "/graphify ." |
 
@@ -45,6 +47,7 @@ You ask in your own words. **Open a skill to read why it exists, when to use it,
 | Skill | What it gives you | You say |
 |---|---|---|
 | [`quality-review`](docs/en/quality-review.md) | Group: finish a work, no duplicate, no real defect, documentation up to date. | "/quality-review" |
+| [`quality-reuse-first`](docs/en/quality-reuse-first.md) | The AI looks at what exists before it writes something new. | "Stop creating duplicate components" |
 | [`quality-maintenance`](docs/en/quality-maintenance.md) | Group: check the whole project, and open only the skills that have work. | "Do the maintenance of the project" |
 | [`quality-dead-code`](docs/en/quality-dead-code.md) | Remove dead code and duplicates, with a proof for each one. | "Remove the dead code" |
 | [`quality-design-system`](docs/en/quality-design-system.md) | Use shared components in each page, and refuse custom code. | "The pages do not look like each other" |

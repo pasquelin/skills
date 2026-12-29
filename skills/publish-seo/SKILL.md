@@ -1,6 +1,6 @@
 ---
 name: publish-seo
-description: Audits and fixes the search visibility of any website - indexing, canonicals, sitemap, robots.txt, hreflang, structured data, internal links, page speed, search intent, AI answers, Search Console. Use it for SEO ("référencement"), a page that is not indexed ("Google ne trouve pas ma page"), a traffic drop, a change of addresses or domain, a new language, or before the release of a public site. For sales copy, ads, email or social media, see publish-marketing.
+description: Audits and fixes the search visibility of any website - indexing, canonicals, sitemap, robots.txt, hreflang, structured data, links, page speed, AI answers, Search Console. Use it for SEO ("référencement"), a page that is not indexed ("Google ne trouve pas ma page"), a traffic drop, a change of domain, a new language, or before the release of a public site. For sales copy or ads, see publish-marketing.
 ---
 
 # publish-seo

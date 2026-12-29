@@ -1,6 +1,6 @@
 ---
 name: quality-design-system
-description: Makes each screen use the shared components and design tokens of the project, never custom code beside them - finds or creates the component before the page, removes hand-written buttons, cards, colours and spacings, installs a lint that refuses them. Use it before and after each work on an interface, in any framework, for "design system", "atomic design", "composants réutilisables", "trop de custom", "les pages ne se ressemblent pas", a theme or Storybook. For copies of logic, see quality-dead-code.
+description: Makes each screen use the shared components and design tokens of the project - finds or creates the component before the page, removes custom buttons, cards, colours and spacings, installs a lint that refuses them. Use it for each work on an interface, in any framework, for "design system", "atomic design", "trop de custom", "les pages ne se ressemblent pas", a theme or Storybook. For copies of logic, see quality-dead-code.
 allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/ui.py" *)
 ---
 

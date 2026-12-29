@@ -1,6 +1,6 @@
 ---
 name: quality-memory-leaks
-description: Finds, proves and fixes memory and resource leaks in any language, and in graphics memory. Use it when memory keeps growing ("fuite mémoire"), for out-of-memory errors, a process that slows down over days, too many open files, connections, goroutines or threads, or a review of code that creates listeners, timers, tasks, caches, handles or buffers.
+description: Finds, proves and fixes memory and resource leaks in any language, and in graphics memory. Use it when memory keeps growing ("fuite mémoire"), for out-of-memory errors, a process that slows down over days, too many open files, connections or threads, or a review of code that creates listeners, timers, tasks, caches or buffers.
 license: MIT
 ---
 

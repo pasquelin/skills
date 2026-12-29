@@ -1,6 +1,6 @@
 ---
 name: project-setup
-description: Prepares a project so that AI agents work well in it with few tokens - short rules (AGENTS.md, CLAUDE.md), exact commands, fast tests, automatic checks, permissions. Use it for a new project, or when agents make the same errors, forget the rules or use too many tokens ("prépare le projet pour l'IA", "optimise mon AGENTS.md", "cadre mes agents"). For the documentation of people, see project-docs.
+description: Prepares a project so that AI agents work well in it with few tokens - short rules (AGENTS.md, CLAUDE.md), exact commands, fast tests, automatic checks, permissions. Use it for a new project, or when agents repeat errors, forget the rules or use too many tokens ("prépare le projet pour l'IA", "optimise mon AGENTS.md", "cadre mes agents"). For the documentation of people, see project-docs.
 ---
 
 # project-setup
