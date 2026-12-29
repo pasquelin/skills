@@ -59,6 +59,7 @@ Vous demandez avec vos mots. **Ouvrez un skill pour lire pourquoi il existe, qua
 | [`publish-marketing`](docs/fr/publish-marketing.md) | Des textes que les gens comprennent, croient et suivent. | « Cette page ne vend pas » |
 | [`publish-seo`](docs/fr/publish-seo.md) | Faire trouver la bonne page par les moteurs de recherche et les IA. | « Google ne trouve pas ma page » |
 | [`publish-screenshots`](docs/fr/publish-screenshots.md) | Des images propres du vrai produit, à la bonne taille. | « Fais les images pour l'App Store » |
+| [`publish-store-review`](docs/fr/publish-store-review.md) | Trouver ce qu'Apple ou Google peut refuser, avant l'envoi. | « Mon application est-elle prête pour les stores ? » |
 
 ### `graphics-` 3D et graphisme
 
@@ -73,7 +74,7 @@ Vous demandez avec vos mots. **Ouvrez un skill pour lire pourquoi il existe, qua
 | Skill | Ce qu'il vous apporte | Vous dites |
 |---|---|---|
 | [`agent-mcp-tools`](docs/fr/agent-mcp-tools.md) | Donner les bons outils à une IA, même si votre produit a mille actions. | « Nos agents se trompent d'outil » |
-| [`agent-skills-update`](docs/fr/agent-skills-update.md) | Améliorer vos skills avec les meilleurs skills publics, preuve à l'appui. | « Mets à jour mes skills » |
+| [`agent-skills-update`](docs/fr/agent-skills-update.md) | Améliorer vos skills avec les meilleurs skills publics, et corriger les règles officielles qui ont changé. | « Mets à jour mes skills » |
 
 ### Ranger votre ordinateur
 

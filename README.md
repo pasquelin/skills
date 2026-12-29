@@ -59,6 +59,7 @@ You ask in your own words. **Open a skill to read why it exists, when to use it,
 | [`publish-marketing`](docs/en/publish-marketing.md) | Texts that people understand, believe and act on. | "This page does not sell" |
 | [`publish-seo`](docs/en/publish-seo.md) | Make search engines and AI answers find the right page. | "Google does not find my page" |
 | [`publish-screenshots`](docs/en/publish-screenshots.md) | Clean images of the real product, at the right size. | "Make the images for the App Store" |
+| [`publish-store-review`](docs/en/publish-store-review.md) | Find what Apple or Google can refuse, before you submit. | "Is my application ready for the stores?" |
 
 ### `graphics-` 3D and graphics
 
@@ -73,7 +74,7 @@ You ask in your own words. **Open a skill to read why it exists, when to use it,
 | Skill | What it gives you | You say |
 |---|---|---|
 | [`agent-mcp-tools`](docs/en/agent-mcp-tools.md) | Give an AI the right tools, even when your product has a thousand actions. | "Our agents choose the wrong tool" |
-| [`agent-skills-update`](docs/en/agent-skills-update.md) | Improve your skills with the best public ones, with proof. | "Update my skills" |
+| [`agent-skills-update`](docs/en/agent-skills-update.md) | Improve your skills with the best public ones, and correct the official rules that changed. | "Update my skills" |
 
 ### Clean your computer
 

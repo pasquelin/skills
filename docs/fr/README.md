@@ -45,6 +45,7 @@ Chaque page dit pourquoi le skill existe, quand l'utiliser, ce qu'il va faire, e
 | [`publish-marketing`](publish-marketing.md) | Des textes que les gens comprennent, croient et suivent. | « Cette page ne vend pas » |
 | [`publish-seo`](publish-seo.md) | Faire trouver la bonne page par les moteurs de recherche et les IA. | « Google ne trouve pas ma page » |
 | [`publish-screenshots`](publish-screenshots.md) | Des images propres du vrai produit, à la bonne taille. | « Fais les images pour l'App Store » |
+| [`publish-store-review`](publish-store-review.md) | Trouver ce qu'Apple ou Google peut refuser, avant l'envoi. | « Mon application est-elle prête pour les stores ? » |
 
 ### `graphics-` 3D et graphisme
 
@@ -59,7 +60,7 @@ Chaque page dit pourquoi le skill existe, quand l'utiliser, ce qu'il va faire, e
 | Skill | Ce qu'il vous apporte | Vous dites |
 |---|---|---|
 | [`agent-mcp-tools`](agent-mcp-tools.md) | Donner les bons outils à une IA, même si votre produit a mille actions. | « Nos agents se trompent d'outil » |
-| [`agent-skills-update`](agent-skills-update.md) | Améliorer vos skills avec les meilleurs skills publics, preuve à l'appui. | « Mets à jour mes skills » |
+| [`agent-skills-update`](agent-skills-update.md) | Améliorer vos skills avec les meilleurs skills publics, et corriger les règles officielles qui ont changé. | « Mets à jour mes skills » |
 
 ### Ranger votre ordinateur
 

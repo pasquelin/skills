@@ -16,11 +16,12 @@ De nouvelles techniques arrivent chaque mois. Un skill que personne ne met à jo
 ## Ce qu'il va faire
 
 1. Mesure le coût de chacun de vos skills.
-2. Cherche dans les guides officiels et parmi les meilleurs skills publics.
-3. Les lit, les compare aux vôtres, et garde les quelques idées nouvelles.
-4. Essaie chaque idée sur un petit projet avec des défauts plantés, avec l'ancienne et la nouvelle version.
-5. Garde seulement ce qui est meilleur, ou égal pour moins cher.
-6. Met à jour le skill, ses pages et les crédits.
+2. Relit les règles officielles (stores, lois, SEO) et corrige ce qui a changé.
+3. Cherche dans les guides officiels et parmi les meilleurs skills publics.
+4. Les lit, les compare aux vôtres, et garde les quelques idées nouvelles.
+5. Essaie chaque idée sur un petit projet avec des défauts plantés, avec l'ancienne et la nouvelle version.
+6. Garde seulement ce qui est meilleur, ou égal pour moins cher.
+7. Met à jour le skill, ses pages et les crédits.
 
 ## Exemples
 
@@ -28,6 +29,7 @@ De nouvelles techniques arrivent chaque mois. Un skill que personne ne met à jo
 |---|---|
 | « Mets à jour mes skills » | Compare, essaie, améliore, puis demande avant de publier. |
 | « /agent-skills-update publish-seo » | La même chose pour un seul skill. |
+| « /agent-skills-update --rules » | Contrôle seulement si les règles officielles ont changé. Utile chaque mois. |
 | « /agent-skills-update --report » | Donne les propositions et ne change rien. |
 
 ## Ce que vous obtenez

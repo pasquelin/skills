@@ -24,6 +24,7 @@ writing standard of the aerospace industry. Short and exact text costs fewer tok
   name: the format refuses it. Names are in English.
 - **No ceiling for the model.** Models improve. A skill fixes the result, the limits and the proof. Its method is a default that a better model can replace.
 - **A clear name.** `<trade>-<subject>`: `project-`, `dev-`, `quality-`, `publish-`, `graphics-` or `agent-`. Only `cleanup` and `graphify` have no prefix. In `dev-`, a verb says the action.
+- **Dated facts.** A file with rules that change (stores, laws, sizes) contains `Last check: YYYY-MM-DD` and its official pages. `agent-skills-update --rules` reads them again.
 - **Low cost.** A script does what does not need a model.
 - **Useful.** Test the skill with and without, on a project with planted defects. If it brings nothing, do not keep it.
 
@@ -31,8 +32,9 @@ writing standard of the aerospace industry. Short and exact text costs fewer tok
 
 1. Create `skills/<name>/SKILL.md`, with `name` and `description` in its header.
 2. Write its page in each language: `docs/<language>/<name>.md`. Add its row in the index of each language, and in each `README`.
-3. Create the `skill: <name>` label on GitHub.
-4. Run the tests. They also check the sizes, the length of the sentences, the links and the pages:
+3. If you copy a file, add a `NOTICE`: its address, `(commit <number>, <date>)` and its licence.
+4. Create the `skill: <name>` label on GitHub.
+5. Run the tests. They also check the sizes, the length of the sentences, the links and the pages:
 
 ```sh
 python3 -m unittest discover tests

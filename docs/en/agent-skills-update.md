@@ -16,11 +16,12 @@ New techniques appear each month. A skill that nobody updates becomes long, old,
 ## What it will do
 
 1. Measures what each of your skills costs.
-2. Searches the official guides and the best public skills.
-3. Reads them, compares them with yours, and keeps the few new ideas.
-4. Tries each idea on a small project with planted defects, with the old and the new version.
-5. Keeps only what is better, or the same for less.
-6. Updates the skill, its pages and the credits.
+2. Reads the official rules again (stores, laws, SEO) and corrects what changed.
+3. Searches the official guides and the best public skills.
+4. Reads them, compares them with yours, and keeps the few new ideas.
+5. Tries each idea on a small project with planted defects, with the old and the new version.
+6. Keeps only what is better, or the same for less.
+7. Updates the skill, its pages and the credits.
 
 ## Examples
 
@@ -28,6 +29,7 @@ New techniques appear each month. A skill that nobody updates becomes long, old,
 |---|---|
 | "Update my skills" | Compares, tries, improves, then asks before it publishes. |
 | "/agent-skills-update publish-seo" | The same for one skill. |
+| "/agent-skills-update --rules" | Only checks whether the official rules changed. Good for each month. |
 | "/agent-skills-update --report" | Gives the proposals and changes nothing. |
 
 ## What you get

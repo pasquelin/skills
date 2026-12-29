@@ -104,7 +104,7 @@ For the EU, read the reference before a legal statement. The other laws have the
 | What is in force in the EU, differences by country | `law-now.md` |
 
 **MUST** is law in force. **LATER** is adopted, with its date: "to prepare", not a defect. **SHOULD** is the position of an authority: another choice needs a reason. **PRACTICE** is technical advice.
-**FR** is France: elsewhere, find the local rule. The law moves: these files were checked on 27 December 2026. For a decision
+**FR** is France: elsewhere, find the local rule. The law moves. Last check: 2026-12-27. For a decision
 that costs, read the official page again. For the address of a `[KEY]`, use `grep "^KEY" references/sources.tsv`, never the whole file.
 Before you send the report, read the false statements of each law used: `frequent-errors.md` (GDPR), `frequent-errors-ai.md`,
 `frequent-errors-us.md`, `frequent-errors-world.md`.

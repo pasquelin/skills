@@ -24,6 +24,7 @@ d'écriture de l'industrie aéronautique. Un texte court et exact coûte moins d
   dans un nom : le format le refuse. Les noms sont en anglais.
 - **Aucun plafond pour le modèle.** Les modèles progressent. Un skill fixe le résultat, les limites et la preuve. Sa méthode est un choix par défaut qu'un meilleur modèle peut remplacer.
 - **Un nom clair.** `<métier>-<sujet>` : `project-`, `dev-`, `quality-`, `publish-`, `graphics-` ou `agent-`. Seuls `cleanup` et `graphify` n'ont pas de préfixe. Dans `dev-`, un verbe dit l'action.
+- **Des faits datés.** Un fichier avec des règles qui changent (stores, lois, tailles) contient `Last check: AAAA-MM-JJ` et ses pages officielles. `agent-skills-update --rules` les relit.
 - **Peu coûteux.** Un script fait ce qui n'a pas besoin d'un modèle.
 - **Utile.** Testez avec et sans le skill, sur un projet qui contient des défauts connus. S'il n'apporte rien, ne le gardez pas.
 
@@ -31,8 +32,9 @@ d'écriture de l'industrie aéronautique. Un texte court et exact coûte moins d
 
 1. Créez `skills/<name>/SKILL.md`, avec `name` et `description` dans son en-tête.
 2. Écrivez sa page dans chaque langue : `docs/<langue>/<name>.md`. Ajoutez sa ligne dans l'index de chaque langue, et dans chaque `README`.
-3. Créez l'étiquette `skill: <name>` sur GitHub.
-4. Lancez les tests. Ils contrôlent aussi les tailles, la longueur des phrases, les liens et les pages :
+3. Si vous copiez un fichier, ajoutez un `NOTICE` : son adresse, `(commit <numéro>, <date>)` et sa licence.
+4. Créez l'étiquette `skill: <name>` sur GitHub.
+5. Lancez les tests. Ils contrôlent aussi les tailles, la longueur des phrases, les liens et les pages :
 
 ```sh
 python3 -m unittest discover tests
