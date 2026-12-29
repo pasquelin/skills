@@ -41,6 +41,6 @@ Pour chaque sujet : avant, après, ce qui est corrigé et ce qui reste.
 
 ## Ce qu'il lui faut
 
-git et Python 3.8. Il utilise `quality-dead-code`, `quality-design-system`, `quality-flaky-tests`, `quality-ci-speed`, `quality-memory-leaks` et `project-docs`, s'ils sont installés.
+git et Python 3.8. Il utilise `quality-dead-code`, `quality-design-system`, `quality-flaky-tests`, `quality-ci-speed`, `quality-memory-leaks`, `project-architecture`, `project-security` et `project-docs`, s'ils sont installés.
 
 [Installation](install.md) · [Instructions lues par l'agent](../../skills/quality-maintenance/SKILL.md)

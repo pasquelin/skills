@@ -16,7 +16,7 @@ An AI often writes a helper that already exists, and the tests still pass. One q
 ## What it will do
 
 1. Writes the exact difference of your work.
-2. Checks dead code, design, tests and CI, and opens only the skills that have work. Looks for duplicates: each new function must prove that it is necessary.
+2. Checks dead code, design, tests and CI, and opens only the skills that have work. Looks for duplicates: each new function must prove that it is necessary. Finds also the weakened checks: a skipped test, a silenced error, a lower limit.
 3. Checks that the code follows the habits and the design of the project, and does what you asked.
 4. Simplifies, then looks for bugs and leaks.
 5. Corrects what is real, then reviews only the corrections.

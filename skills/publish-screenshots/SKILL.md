@@ -1,6 +1,6 @@
 ---
 name: publish-screenshots
-description: Takes, checks and prepares images of a real product for a website, App Store, Google Play, documentation or a launch - web, desktop and mobile, themes, languages, device frames, captions. Use it for screenshots, store images, product visuals, or an image that is old, blank, cut or wrong ("captures d'écran", "images du store", "visuels produit"). For texts, see publish-marketing.
+description: Takes, checks and prepares images of a real product for a website, App Store, Google Play, documentation or a launch - web, desktop and mobile, themes, languages, device frames, captions. Use it for screenshots, store images, or an image that is old, blank, cut or wrong ("captures d'écran", "images du store", "visuels produit"). For texts, see publish-marketing.
 ---
 
 # publish-screenshots

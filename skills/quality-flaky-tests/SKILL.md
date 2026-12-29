@@ -1,6 +1,6 @@
 ---
 name: quality-flaky-tests
-description: Finds, proves and corrects unstable tests - a test that passes then fails without a change of code, a CI that is green at the second try, tests that depend on order, time, network or chance, skipped tests. Use it for "test instable", "flaky", "ça passe en local mais pas en CI", "relance la CI", retries, or to check that new tests are stable. For a test that always fails, see dev-fix-bug. For a slow pipeline, see quality-ci-speed.
+description: Finds, proves and corrects unstable tests - a test that passes then fails without a change of code, a CI that is green at the second try, tests that depend on order, time, network or chance. Use it for "test instable", "flaky", "ça passe en local mais pas en CI", "relance la CI", or to check that new tests are stable. For a test that always fails, see dev-fix-bug. For a slow pipeline, see quality-ci-speed.
 allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/suspects.py" *)
 ---
 

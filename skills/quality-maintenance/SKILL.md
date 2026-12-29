@@ -1,6 +1,6 @@
 ---
 name: quality-maintenance
-description: Regular maintenance of a whole project in one pass - checks dead code, duplicates, design system, unstable tests, CI speed, leaks and documentation, gives one list of priorities, then corrects what you accept. Use it for "maintenance du projet", "entretien", "grand ménage du code", "check-up", "remets le projet en état", a monthly check, or several of these subjects. For one subject, use its own skill. For the changes of a branch, see quality-review. For a judgment, see project-audit. For disk space, see cleanup.
+description: Regular maintenance of a whole project in one pass - dead code, duplicates, design system, unstable tests, CI speed, leaks, architecture, security, documentation - with one list of priorities, then corrects what you accept. Use it for "maintenance du projet", "grand ménage du code", "check-up", "remets le projet en état", a monthly check, or several of these subjects. For one subject, use its own skill. For the changes of a branch, see quality-review. For disk space, see cleanup.
 allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/checks.py" *)
 ---
 
@@ -29,6 +29,8 @@ If it says that `jscpd` is missing, ask once for permission to download it, then
 | Unstable tests | `quality-flaky-tests` |
 | Time and cost of the CI | `quality-ci-speed` |
 | Memory and resources | `quality-memory-leaks` |
+| Folders, cycles, imports | `project-architecture` |
+| Security | `project-security` |
 | Documentation | `project-docs` |
 
 ## 2. Choose
@@ -47,7 +49,7 @@ subjects are healthy. If the user already asked you to correct all, start with t
 1. Start from a clean git state and green tests. Unstable tests come first: they judge all that follows.
 2. Call the skill of the subject with its report, which replaces the first run of its script. The skill decides how to prove and correct.
    If it is not installed, say so.
-3. Usual order: tests, dead code, duplicates, design, leaks, CI, documentation. Do not repair what will be deleted.
+3. Usual order: a serious security defect, tests, dead code, duplicates, architecture, design, leaks, CI, documentation. Do not repair what will be deleted.
 4. Finish each subject with green checks and a separate change, so that a person can read it or put it back.
 
 Work alone by default. Give a subject to another agent only if it touches no file of the others. Send it the path of the report, not its text.
@@ -69,5 +71,5 @@ Subject          Before -> after   Corrected
 Healthy: <subjects without work>
 Left: <what, why, gain>
 Not verified: <checks not done, or "nothing">
-Next time: <a check to install, so that this work does not come back>
+Next time: <a check to install, so that this work does not come back: guard of `quality-reuse-first`, import check>
 ```

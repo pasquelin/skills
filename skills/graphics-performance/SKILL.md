@@ -1,6 +1,6 @@
 ---
 name: graphics-performance
-description: Measures and improves the speed of a 3D engine, a game, a renderer or a shader - FPS, CPU and GPU time, stutter, shader compilation, loading, memory. Use it for slow rendering, a performance regression, or to compare the speed of two versions ("ça rame", "optimise le rendu", "mesure le GPU").
+description: Measures and improves the speed of a 3D engine, a game, a renderer or a shader - FPS, CPU and GPU time, stutter, shader compilation, loading, memory. Use it for slow rendering, or to compare the speed of two versions ("ça rame", "optimise le rendu", "mesure le GPU").
 ---
 
 # graphics-performance

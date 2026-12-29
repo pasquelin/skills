@@ -1,6 +1,6 @@
 ---
 name: publish-store-review
-description: Finds what can make Apple or Google refuse a mobile application, before the submission, with proof and correction - App Review, Google Play policies, permissions, privacy, account deletion, payments, Data safety, target API, built IPA or AAB, listing, reviewer access. Use it before each release on App Store or Google Play, after a refusal, or to audit a mobile SDK ("prêt pour les stores", "éviter un refus", "soumission App Store", "Apple a refusé l'app", "audit Play Store"). For store images, see publish-screenshots. For store texts, see publish-marketing. For privacy law, see project-legal.
+description: Finds what can make Apple or Google refuse a mobile application, before the submission, with proof and correction - App Review, Google Play policies, permissions, privacy, account deletion, payments, Data safety, target API, built IPA or AAB, reviewer access. Use it before each release on App Store or Google Play, after a refusal, or to audit a mobile SDK ("prêt pour les stores", "soumission App Store", "Apple a refusé l'app"). For store images, see publish-screenshots. For store texts, see publish-marketing.
 ---
 
 # publish-store-review

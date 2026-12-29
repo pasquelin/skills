@@ -20,11 +20,12 @@ from concurrent.futures import ThreadPoolExecutor
 SECONDS = 110
 MAX_LINES = 10
 # These titles describe the project. They are not leads.
-FACTS = re.compile(r"^## (Shared components|Design tokens|The last \d+ runs|Workflow files|Real times)|\(0\)$|not checked:")
+FACTS = re.compile(r"^## (Shared components|Folders: files|Design tokens|The last \d+ runs|Workflow files|Real times)|\(0\)$|not checked:")
 LEAD = re.compile(r"^(## |ERROR |CHECK |- CHECK |- passed only)")
 # "title: advice (12)" and "CHECK code x12: what it is: advice". The report keeps the advice.
 ADVICE = (re.compile(r"^([^:]+): .*?( \(\d+\))$"), re.compile(r"^((?:ERROR|CHECK) [\w-]+ x\d+: [^:,]+)[:,].*"))
-SKILLS = ("quality-dead-code", "quality-design-system", "quality-flaky-tests", "quality-ci-speed", "quality-memory-leaks", "project-docs")
+SKILLS = ("quality-dead-code", "quality-design-system", "quality-flaky-tests", "quality-ci-speed", "quality-memory-leaks", "project-architecture",
+          "project-security", "project-docs")
 # The codes of check_docs.py that a change of code or of text can cause.
 DOCS = ("dead-link,dead-anchor,dead-command,open-block,diagram-type,no-readme,new-setting,new-option,new-address,code-only,gone-name,old-path,"
         "behind,orphan,image-alt,no-title,title-jump,wall,long-sentence,diagram-large,no-visual,agent-heavy,copy")
@@ -45,7 +46,8 @@ def plan(diff, npx):
     more = ["--npx"] if npx else []
     if not diff:
         return [("quality-dead-code", "scan.py", more), ("quality-design-system", "ui.py", []), ("quality-flaky-tests", "suspects.py", []),
-                ("quality-ci-speed", "ci_times.py", []), ("quality-memory-leaks", "scan.py", []), ("project-docs", "check_docs.py", [])]
+                ("quality-ci-speed", "ci_times.py", []), ("quality-memory-leaks", "scan.py", []),
+                ("project-architecture", "structure.py", []), ("project-security", "surface.py", []), ("project-docs", "check_docs.py", [])]
     with open(diff, encoding="utf-8", errors="replace") as file:
         text = file.read()
     base = re.search(r"^# base: (\S+)", text, re.M)

@@ -41,6 +41,6 @@ For each subject: before, after, what was corrected and what is left.
 
 ## What it needs
 
-git and Python 3.8. It uses `quality-dead-code`, `quality-design-system`, `quality-flaky-tests`, `quality-ci-speed`, `quality-memory-leaks` and `project-docs`, if they are installed.
+git and Python 3.8. It uses `quality-dead-code`, `quality-design-system`, `quality-flaky-tests`, `quality-ci-speed`, `quality-memory-leaks`, `project-architecture`, `project-security` and `project-docs`, if they are installed.
 
 [Installation](install.md) · [Instructions read by the agent](../../skills/quality-maintenance/SKILL.md)

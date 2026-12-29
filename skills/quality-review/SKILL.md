@@ -1,6 +1,6 @@
 ---
 name: quality-review
-description: Full review, in a loop, of the code that a session or branch changed, with correction of what it finds - duplicates, dead code, shared components, new tests, simplification, bugs, leaks, documentation. Use it for /quality-review, a full or complete review ("revue complète"), "clean up and review before merging", "check I did not duplicate anything", or when repository rules ask for simplify then code-review. For a whole project, see quality-maintenance. Never pushes, never touches a pull request.
+description: Full review, in a loop, of the code that a session or branch changed, with correction of what it finds - duplicates, dead code, weakened tests, simplification, bugs, leaks, documentation. Use it for /quality-review, "revue complète", "review before merging", "check I did not duplicate anything", or when repository rules ask for simplify then code-review. For a whole project, see quality-maintenance. Never pushes, never touches a pull request.
 allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/session-diff.py" *) Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/inventory.py" *) Bash(python3 "${CLAUDE_SKILL_DIR}/../quality-maintenance/scripts/checks.py" *)
 ---
 
@@ -8,19 +8,17 @@ allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/session-diff.py" *) Bas
 
 Result: code with no real defect, no duplicate and no dead code, that looks like the rest of the project.
 
-Duplicates come first: an AI often writes a helper that exists, and the tests still pass.
-Reviewers always find one more unlikely case: only a real defect opens a new round.
+Duplicates come first: the tests still pass with them. Only a real defect opens a new round: a reviewer always finds one more unlikely case.
 
 Needs git and Python 3 (`py -3` on Windows). `${CLAUDE_SKILL_DIR}` is the folder of this file. If needed, write the real path.
 
-**Native or not?** If you can call the skills `simplify` and `code-review` (Claude Code), use them and do not read
-`references/passes.md`. If not (Codex, other agents), read it: it replaces them.
+**Native or not?** If you can call the skills `simplify` and `code-review` (Claude Code), use them. If not (Codex, other agents), read
+`references/passes.md`: it replaces them.
 
 Arguments: `--base <commit>` is the start of the work. `--rounds N` is the maximum number of rounds
 (default 3). `paths…` limits the review.
 
-Fixed: the result, the limits below and the proof for each finding. The steps and the numbers are a tested default, not a
-ceiling. If you use a better way to get the same proof, report it. Look also for problems not named here.
+Fixed: the result, the limits below and the proof for each finding. The rest is a tested default, not a ceiling. Look also for problems not named here.
 Skip no step because code looks clean.
 
 ## Limits
@@ -41,8 +39,7 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/session-diff.py" --out <tmp>/round-1.diff [
 It holds commits, uncommitted edits and new files, not generated files.
 
 - On `main` or `develop`, the script reads only uncommitted work. Use `--base` if the session made commits.
-- If it refuses more than 60 commits, find the real start.
-- Exit code 3: nothing to review. Stop.
+- More than 60 commits refused: find the real start. Exit code 3: nothing to review, stop.
 - Above 1,500 changed lines, write one diff per area and do them in sequence.
 
 ## 2. Duplicates and project patterns (round 1 only)
@@ -54,12 +51,14 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/inventory.py" --diff <tmp>/round-1.diff --o
 python3 "${CLAUDE_SKILL_DIR}/../quality-maintenance/scripts/checks.py" --diff <tmp>/round-1.diff --out <tmp>/checks
 ```
 
-The first lists new symbols, names that already exist, copies and colours. The second runs the scripts of the
+The first lists new symbols, names that already exist, copies, colours and **weakened checks**. The second runs the scripts of the
 specialised skills on the diff, and prints which ones have leads.
 
-For `quality-dead-code`, `quality-design-system`, `quality-flaky-tests` and `quality-ci-speed`: read the report that has leads, and look at
-them in the code. **Call the skill only if a lead is real**, with the diff and its report, which replaces the first run of its script.
-Fix what the diff caused, also the code that it left without a use. Leaks wait for step 3, documentation for step 6. If the second script is missing, search the code without a use yourself.
+Read each report that has leads, and look at them in the code. **Call the skill only if a lead is real**, with the diff and its report, which replaces the first run of its script.
+Fix what the diff caused, also the code that it left without a use. Leaks wait for step 3, documentation for step 6. Without the second script, search the code without a use yourself.
+
+**A weakened check is a defect until a reason proves the contrary**: a skipped or deleted test, a silenced error, a lower limit. Put the check back and
+correct the cause. If the reason is good, write it in the report.
 
 If `jscpd` is missing, ask once for permission to download it, then add `--npx`. Without it, report it.
 
@@ -111,7 +110,7 @@ Report a real defect in code that the session did not touch, without a fix.
 
 Without a real defect, go to step 6. If there is one:
 
-1. Run `session-diff.py --mark <tmp>/round-1.mark`.
+1. Before the fixes, run `session-diff.py --mark <tmp>/round-1.mark`.
 2. Fix each defect at its cause. Add a test if the project has tests.
 3. Run the narrowest tests for the changed files.
 4. Run `session-diff.py --since <tmp>/round-1.mark --out <tmp>/round-2.diff`.
@@ -144,6 +143,7 @@ Fixed
 - Fit with the project, interface: <…>
 - Cleanup: <short summary>
 - Documentation: <pages changed, or why none>
+Weakened checks: <put back, or kept with the reason>
 New on purpose: <new shared code, closest match that did not fit>
 Rare cases left: <file:line, what it takes>
 Outside this work: <real defects in code not touched>

@@ -1,6 +1,6 @@
 ---
 name: publish-marketing
-description: Writes and corrects what makes people understand, trust and choose a product - positioning, offer, landing page, pricing page, app store text, launch, email, ads, social posts, conversion. Use it for a sales page, a slogan, a campaign, more sign-ups, or a text that is weak, vague or "sounds like AI" ("page de vente", "accroche", "convertir"). For indexing or rankings, see publish-seo. For product images, see publish-screenshots.
+description: Writes and corrects what makes people understand, trust and choose a product - positioning, landing page, pricing page, app store text, launch, email, ads, social posts. Use it for a sales page, a slogan, a campaign, more sign-ups, or a text that is weak or "sounds like AI" ("page de vente", "accroche", "convertir"). For indexing or rankings, see publish-seo. For product images, see publish-screenshots.
 ---
 
 # publish-marketing

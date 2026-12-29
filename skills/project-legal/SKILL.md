@@ -1,6 +1,6 @@
 ---
 name: project-legal
-description: Finds which privacy and AI laws apply to a project, proves in the code what breaks them, corrects what you accept - GDPR, ePrivacy (RGPD, CNIL), US states (CCPA), HIPAA, COPPA, EU AI Act, UK, Switzerland, Canada, Brazil, Asia. Use it for "is it legal" ("est-ce légal", "conformité", "données personnelles", "bandeau cookies", "vraiment effacé"): user data, tracking, consent, retention, marketing emails, AI that scores persons, privacy policy, DPIA, data breach, launch in a new country. For a general audit, see project-audit.
+description: Finds which privacy and AI laws apply to a project, proves in the code what breaks them, corrects what you accept - GDPR, ePrivacy (RGPD, CNIL), US states (CCPA), HIPAA, COPPA, EU AI Act, UK, Switzerland, Canada, Brazil, Asia. Use it for "est-ce légal", "conformité", "données personnelles", "bandeau cookies": user data, tracking, consent, retention, marketing emails, AI that scores persons, privacy policy, DPIA, data breach, launch in a new country.
 ---
 
 # project-legal

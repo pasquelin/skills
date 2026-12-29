@@ -17,8 +17,8 @@ import subprocess
 import sys
 from collections import Counter, defaultdict
 
-MAX_LEADS = 25
-MAX_COMPONENTS = 60
+MAX_LEADS = 15
+MAX_COMPONENTS = 40
 MAX_IN_REVIEW = 20
 MAX_BYTES = 1000000
 MARKUP = (".tsx", ".jsx", ".vue", ".svelte", ".astro", ".html", ".erb", ".twig", ".hbs", ".cshtml", ".razor", ".blade.php")
@@ -123,7 +123,7 @@ def grouped(leads):
     for value, place in leads:
         places[value].append(place)
     ranked = sorted(places.items(), key=lambda item: (-len(item[1]), item[0]))
-    return ["%s  %d x: %s%s" % (value, len(where), ", ".join(where[:4]), ", ..." if len(where) > 4 else "") for value, where in ranked]
+    return ["%s  %d x: %s%s" % (value, len(where), ", ".join(where[:3]), ", ..." if len(where) > 3 else "") for value, where in ranked]
 
 
 def main():
