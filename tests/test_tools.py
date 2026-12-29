@@ -292,6 +292,19 @@ class FindSkills(unittest.TestCase):
             _, text, _ = self.call(None, "mine", top)
             self.assertRegex(text, r"one \| 5 \| \d+ \| 0 \| unknown")
 
+    def test_rules(self):
+        with tempfile.TemporaryDirectory() as top:
+            for name, date in (("new", "2026-12-29"), ("old", "2025-01-02"), ("undated", "")):
+                Path(top, name, "references").mkdir(parents=True)
+                Path(top, name, "SKILL.md").write_text(f"---\nname: {name}\n---\nBody\n", encoding="utf-8")
+                Path(top, name, "references", "a.md").write_text(f"Last check: {date}\nSee https://example.com/{name}.\n", encoding="utf-8")
+            Path(top, "new", "NOTICE").write_text("https://github.com/a/b (commit 0123abc, 2026)\n", encoding="utf-8")
+            _, text, _ = self.call(None, "rules", top)
+            self.assertLess(text.index("2025-01-02 | old/references/a.md | https://example.com/old\n"), text.index("2026-12-29 | new/"))
+            self.assertIn("new | a/b | 0123abc", text)
+            self.assertNotIn("undated", text)
+            self.assertNotIn("old/", self.call(None, "rules", top, "new")[1])
+
 
 if __name__ == "__main__":
     unittest.main()

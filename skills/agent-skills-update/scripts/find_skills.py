@@ -2,6 +2,7 @@
 """find_skills: measure your skills, and find public skills on the same subject. Reads only, runs nothing that it finds.
 
   find_skills.py mine <skills folder>
+  find_skills.py rules <skills folder> [skill...]      files with a "Last check: YYYY-MM-DD", oldest first, and their pages
   find_skills.py search "<words>" ["<words>"...] [--match REGEX] [--min-stars 50] [--exclude owner/repo]
   find_skills.py get <owner/repo> <commit> <path> --out <folder>
 
@@ -54,6 +55,29 @@ def mine(folder):
         date = run("git", "log", "-1", "--format=%cs", "--", str(path.parent.resolve()), cwd=path.parent) or "unknown"
         print(f"{path.parent.name} | {len(header(text, 'description')) // 4} | {len(text) // 4} | {others // 4} | {date}")
 
+
+def rules(folder, names):
+    """The dated files and their addresses, then the commits of the files copied from other projects."""
+    dated, copied = [], []
+    for skill in sorted(p.parent for p in Path(folder).glob("*/SKILL.md")):
+        if names and skill.name not in names:
+            continue
+        for path in sorted(skill.rglob("*.md")):
+            text = path.read_text(encoding="utf-8", errors="replace")
+            date = re.search(r"Last check[^:\n]*:\s*(\d{4}-\d\d-\d\d)", text)
+            if date:
+                links = sorted(set(re.findall(r"https://[^\s)>`|\"]+", text)))
+                dated.append((date[1], f"{skill.name}/{path.relative_to(skill).as_posix()}", [u.rstrip(".,;:") for u in links]))
+        notice = skill / "NOTICE"
+        if notice.exists():
+            for repo, commit in re.findall(r"github\.com/([\w.-]+/[\w.-]+)\s+\(commit ([0-9a-f]{7,40})", notice.read_text(encoding="utf-8")):
+                copied.append(f"{skill.name} | {repo} | {commit}")
+    print("last check | file | official pages")
+    for date, name, links in sorted(dated):
+        print(f"{date} | {name} | {' '.join(links) or 'none in this file: look in the other references of the skill'}")
+    if copied:
+        print("\ncopied files: skill | repository | our commit")
+        print("\n".join(copied))
 
 def search(options):
     failed = []
@@ -116,6 +140,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     actions = parser.add_subparsers(dest="action", required=True)
     actions.add_parser("mine").add_argument("folder")
+    dates = actions.add_parser("rules")
+    dates.add_argument("folder")
+    dates.add_argument("names", nargs="*")
     find = actions.add_parser("search")
     find.add_argument("words", nargs="+")
     find.add_argument("--match", default=".", help="keep the skills whose name matches this")
@@ -128,12 +155,12 @@ def main():
         one.add_argument(name)
     one.add_argument("--out", required=True)
     options = parser.parse_args()
-    if options.action != "mine" and run("gh", "auth", "token"):
+    if options.action in ("search", "get") and run("gh", "auth", "token"):
         GH = shutil.which("gh")
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     try:
-        return {"mine": lambda: mine(options.folder), "search": lambda: search(options), "get": lambda: get(options)}[options.action]()
+        return {"mine": lambda: mine(options.folder), "rules": lambda: rules(options.folder, options.names), "search": lambda: search(options), "get": lambda: get(options)}[options.action]()
     except (OSError, ValueError, subprocess.TimeoutExpired) as error:
         sys.exit(f"cannot read: {error}")
 

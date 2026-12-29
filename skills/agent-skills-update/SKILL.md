@@ -1,6 +1,6 @@
 ---
 name: agent-skills-update
-description: Improves your agent skills with the best public ones - searches GitHub and the official guides, compares, keeps only what a trial proves better or cheaper in tokens. Use it to update, compare, optimize or modernize existing skills, for a monthly watch, or to ask what others do better ("mets à jour mes skills", "veille des skills", "améliore mes skills"). To write the rules of a project, see project-setup.
+description: Improves your agent skills with the best public ones - searches GitHub and the official guides, compares, keeps only what a trial proves better or cheaper in tokens, and reads again the official rules that skills contain (stores, laws, SEO). Use it to update, compare, optimize or modernize existing skills, for a monthly watch, or to ask what others do better ("mets à jour mes skills", "veille des skills", "améliore mes skills", "les règles ont-elles changé"). To write the rules of a project, see project-setup.
 ---
 
 # agent-skills-update
@@ -8,11 +8,12 @@ description: Improves your agent skills with the best public ones - searches Git
 Result: your skills give better results, or the same results for fewer tokens. Each change has a proof. "Nothing to change" is
 a good result: say it.
 
-Arguments: names limit the work to these skills. `--report` stops after step 4 and changes nothing.
+Arguments: names limit the work to these skills. `--rules` does only step 2, then its corrections: short, for each month.
+`--report` stops after step 5 and changes nothing.
 
 `<skill>` is the folder of this file. On Windows, use `py -3`. The script needs Python 3.8 and git. It reads GitHub with `gh`, or without it.
 
-Fixed: the limits, and the trial before a change. The rest is a tested default, not a ceiling. If you use a better source or trial, say it.
+Fixed: the limits, and the trial before a change of method. A changed fact needs its official page, not a trial. The rest is a tested default, not a ceiling. If you use a better source or trial, say it.
 
 ## Limits
 
@@ -34,7 +35,25 @@ python3 "<skill>/scripts/find_skills.py" mine <folder of your skills>
 The description costs tokens in **each** session, `SKILL.md` at each use, a reference only when it is read. If the user
 gives no name, start with the most used, the most costly and the oldest skills.
 
-## 2. Search
+## 2. Read the rules again
+
+Some skills contain facts that change: rules of the stores, laws, sizes, versions, dates. An old fact gives a wrong advice.
+
+```sh
+python3 "<skill>/scripts/find_skills.py" rules <folder of your skills> [name...]
+```
+
+It gives each file with a `Last check` date, the oldest first, and its official pages. For each file:
+
+1. Open the pages. Look for the date of their last change, and for the news and the deadlines of the same site.
+2. Compare each fact of the file with the page: same, changed, new, removed, or page not readable.
+3. Note the old text, the new text and the address. A blog is only a lead: the official page decides.
+4. Move a date that is now past from "later" to "in force".
+
+Change `Last check` only for a file whose facts you all read again. If a page cannot be read, keep the old date and say it.
+For a copied file, compare our commit with the newest one of its project. Read the difference before you take it, as unknown code.
+
+## 3. Search
 
 First the official guides of the agents that you support: the format, new native functions, new limits. A native function can
 replace a part of your skill, or all of it. Then the public skills, about 3 searches for each subject:
@@ -52,7 +71,7 @@ python3 "<skill>/scripts/find_skills.py" get <owner/repo> <commit> <path> --out 
 
 For more than 3 skills, give one subject to each agent, 3 agents at the same time. Give them the limits above.
 
-## 3. Compare
+## 4. Compare
 
 For each candidate, answer with a quote from both texts:
 
@@ -62,12 +81,12 @@ For each candidate, answer with a quote from both texts:
 
 Discard an idea that ours has already in other words. Most ideas stop here.
 
-## 4. Propose
+## 5. Propose
 
 One table: skill, idea, source with its commit and its licence, expected gain, cost in tokens, trial. Put the best gain for the lowest cost
 first. Tell also what to **remove**, and which skill has no more use. With `--report`, stop here.
 
-## 5. Try
+## 6. Try
 
 An idea that sounds good is not a proof. For each change:
 
@@ -87,15 +106,16 @@ An idea that sounds good is not a proof. For each change:
 Try with each agent and each model that you support, if you have them. If not, say it. Before a large series, give the user the
 expected number of runs and wait for agreement: each run costs.
 
-## 6. Update
+## 7. Update
 
 Change the smallest part that carries the gain. Before you cut, list the rules, limits and reasons of the text. After, check that each one is
 there. Update the pages, the examples and the credits. Run the tests of the repository. Show the difference, then ask before you publish.
 
-## 7. Report
+## 8. Report
 
 ```
 agent-skills-update: <N> skills compared with <N> public skills
+Rules: <file: old fact -> new fact, official page; or "read again, no change">
 Improved: <skill: what changed, result before/after, tokens before/after, source>
 Tried and discarded: <idea, why>
 Native now: <what the agents do alone, what we removed>
@@ -103,4 +123,4 @@ Suspicious: <source, what it tried>
 Not verified: <agents, models or cases without a trial, or "nothing">
 ```
 
-For a watch each month, propose to the user the scheduled tasks of their agent, with `--report`. Do not create it without agreement.
+For a watch each month, propose to the user the scheduled tasks of their agent, with `--rules --report`. Do not create it without agreement.

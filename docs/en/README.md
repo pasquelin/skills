@@ -45,6 +45,7 @@ Each page tells why the skill exists, when to use it, what it will do, and gives
 | [`publish-marketing`](publish-marketing.md) | Texts that people understand, believe and act on. | "This page does not sell" |
 | [`publish-seo`](publish-seo.md) | Make search engines and AI answers find the right page. | "Google does not find my page" |
 | [`publish-screenshots`](publish-screenshots.md) | Clean images of the real product, at the right size. | "Make the images for the App Store" |
+| [`publish-store-review`](publish-store-review.md) | Find what Apple or Google can refuse, before you submit. | "Is my application ready for the stores?" |
 
 ### `graphics-` 3D and graphics
 
@@ -59,7 +60,7 @@ Each page tells why the skill exists, when to use it, what it will do, and gives
 | Skill | What it gives you | You say |
 |---|---|---|
 | [`agent-mcp-tools`](agent-mcp-tools.md) | Give an AI the right tools, even when your product has a thousand actions. | "Our agents choose the wrong tool" |
-| [`agent-skills-update`](agent-skills-update.md) | Improve your skills with the best public ones, with proof. | "Update my skills" |
+| [`agent-skills-update`](agent-skills-update.md) | Improve your skills with the best public ones, and correct the official rules that changed. | "Update my skills" |
 
 ### Clean your computer
 

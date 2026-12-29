@@ -17,5 +17,6 @@ The commands for macOS, Linux and Windows are in the [README](../../README.md#in
 - git for the skills that review, maintain or clean. Install these skills together: `quality-review` and `quality-maintenance` call the others.
 - `dev-write-issue` publishes with [`gh`](https://cli.github.com) or the tool of the project.
 - Node 18 or later for the tools of `graphics-testing`. Install the three `graphics-` skills together: they use the same tools.
+- bash for the two build inspectors of `publish-store-review`. On Windows, use Git Bash. It works best with `publish-screenshots`, `publish-marketing` and `project-legal`.
 - All the skills work with any agent. `quality-review` uses the native skills of Claude Code when they exist, and its own passes if not.
 - Optional, never downloaded without your agreement: [`jscpd`](https://github.com/kucherenko/jscpd) for `quality-review` and `quality-dead-code`, and [Playwright](https://playwright.dev) for `publish-screenshots`.
