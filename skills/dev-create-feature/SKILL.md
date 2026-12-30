@@ -16,6 +16,7 @@ Read the issue, its links and the rules of the project. Then read the code that 
 
 - Where does the nearest similar function live? It is your model for place, names, errors and tests.
 - What exists already: helper, component, library, setting? Search by purpose, with `quality-reuse-first` if it is installed.
+- Is there a new screen or path? Design it first with `design-mobile` or `design-desktop`, if it is installed.
 - Is there an interface? Use the `quality-design-system` skill before you write a page: shared components first, no custom markup.
 - Who calls what you will change? What must not change?
 - How will you prove each check of success? If a check cannot be tested, say it now.

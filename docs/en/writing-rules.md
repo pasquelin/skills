@@ -23,7 +23,7 @@ writing standard of the aerospace industry. Short and exact text costs fewer tok
 - **For all agents.** Use a native function when the agent has it, and supply a short replacement when it does not. Never use `claude` in a
   name: the format refuses it. Names are in English.
 - **No ceiling for the model.** Models improve. A skill fixes the result, the limits and the proof. Its method is a default that a better model can replace.
-- **A clear name.** `<trade>-<subject>`: `project-`, `dev-`, `quality-`, `publish-`, `graphics-` or `agent-`. Only `cleanup` and `graphify` have no prefix. In `dev-`, a verb says the action.
+- **A clear name.** `<trade>-<subject>`: `project-`, `dev-`, `design-`, `quality-`, `publish-`, `graphics-` or `agent-`. Only `cleanup` and `graphify` have no prefix. In `dev-`, a verb says the action.
 - **Dated facts.** A file with rules that change (stores, laws, sizes) contains `Last check: YYYY-MM-DD` and its official pages. `agent-skills-update --rules` reads them again.
 - **Low cost.** A script does what does not need a model. The description costs tokens in each session, `SKILL.md` at each use, a reference when it is read. The output of a script costs too: a summary first, the detail on request.
 - **Useful.** Test the skill with and without, on a project with planted defects. If it brings nothing, do not keep it.

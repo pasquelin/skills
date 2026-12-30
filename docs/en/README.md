@@ -28,6 +28,14 @@ Each page tells why the skill exists, when to use it, what it will do, and gives
 | [`dev-create-feature`](dev-create-feature.md) | From a request to a function that works, and nothing more. | "Do issue 42" |
 | [`dev-fix-bug`](dev-fix-bug.md) | Find the true cause of a defect, correct it, and keep it away. | "The app crashes when I open this file" |
 
+### `design-` Design the screens
+
+| Skill | What it gives you | You say |
+|---|---|---|
+| [`design-mobile`](design-mobile.md) | One command: order the functions, mockup, code and check for phone and tablet. | "/design-mobile add the reminders" |
+| [`design-desktop`](design-desktop.md) | One command: order the functions, mockup, code and check for macOS and Windows. | "/design-desktop add the alarm history" |
+| [`design-direction`](design-direction.md) | Give the application a look of its own, chosen on real screens. | "It looks like AI" |
+
 ### `quality-` Review a change, maintain a project
 
 | Skill | What it gives you | You say |
@@ -73,9 +81,9 @@ Each page tells why the skill exists, when to use it, what it will do, and gives
 
 ## A usual path
 
-`project-audit` → `project-setup` → `dev-write-issue` → `dev-create-feature` → `quality-review` → `quality-maintenance` → `cleanup`
+`project-audit` → `project-setup` → `dev-write-issue` → `design-mobile` / `design-desktop` → `dev-create-feature` → `quality-review` → `quality-maintenance` → `cleanup`.
 
-Understand, prepare, define, build, review, maintain, clean. Each skill also works alone.
+Understand, prepare, define, design, build, review, maintain, clean. Each skill also works alone.
 
 **One case or a group.** Each skill does one job. Two skills group the others: `quality-review` for a change, `quality-maintenance` for a whole
 project. Scripts check all first, then the agent opens only the skills that have work. So a group costs few tokens.

@@ -28,6 +28,14 @@ Chaque page dit pourquoi le skill existe, quand l'utiliser, ce qu'il va faire, e
 | [`dev-create-feature`](dev-create-feature.md) | D'une demande à une fonction qui marche, et rien de plus. | « Fais l'issue 42 » |
 | [`dev-fix-bug`](dev-fix-bug.md) | Trouver la vraie cause d'un défaut, la corriger, et l'empêcher de revenir. | « L'application plante quand j'ouvre ce fichier » |
 
+### `design-` Concevoir les écrans
+
+| Skill | Ce qu'il vous apporte | Vous dites |
+|---|---|---|
+| [`design-mobile`](design-mobile.md) | Une commande : ranger les fonctions, maquette, code et contrôle pour téléphone et tablette. | « /design-mobile ajoute les rappels » |
+| [`design-desktop`](design-desktop.md) | Une commande : ranger les fonctions, maquette, code et contrôle pour macOS et Windows. | « /design-desktop ajoute l'historique des alarmes » |
+| [`design-direction`](design-direction.md) | Donner à l'application son propre style, choisi sur de vrais écrans. | « Ça fait trop IA » |
+
 ### `quality-` Relire un changement, entretenir un projet
 
 | Skill | Ce qu'il vous apporte | Vous dites |
@@ -73,9 +81,9 @@ Chaque page dit pourquoi le skill existe, quand l'utiliser, ce qu'il va faire, e
 
 ## Un parcours habituel
 
-`project-audit` → `project-setup` → `dev-write-issue` → `dev-create-feature` → `quality-review` → `quality-maintenance` → `cleanup`
+`project-audit` → `project-setup` → `dev-write-issue` → `design-mobile` / `design-desktop` → `dev-create-feature` → `quality-review` → `quality-maintenance` → `cleanup`.
 
-Comprendre, préparer, définir, construire, relire, entretenir, ranger. Chaque skill fonctionne aussi seul.
+Comprendre, préparer, définir, concevoir, construire, relire, entretenir, ranger. Chaque skill fonctionne aussi seul.
 
 **Un cas ou un lot.** Chaque skill fait un seul métier. Deux skills regroupent les autres : `quality-review` pour un changement,
 `quality-maintenance` pour tout un projet. Des scripts contrôlent tout, puis l'agent ouvre seulement les skills utiles. Un lot coûte donc peu de tokens.

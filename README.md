@@ -42,6 +42,14 @@ You ask in your own words. **Open a skill to read why it exists, when to use it,
 | [`dev-create-feature`](docs/en/dev-create-feature.md) | From a request to a function that works, and nothing more. | "Do issue 42" |
 | [`dev-fix-bug`](docs/en/dev-fix-bug.md) | Find the true cause of a defect, correct it, and keep it away. | "The app crashes when I open this file" |
 
+### `design-` Design the screens
+
+| Skill | What it gives you | You say |
+|---|---|---|
+| [`design-mobile`](docs/en/design-mobile.md) | One command: order the functions, mockup, code and check for phone and tablet. | "/design-mobile add the reminders" |
+| [`design-desktop`](docs/en/design-desktop.md) | One command: order the functions, mockup, code and check for macOS and Windows. | "/design-desktop add the alarm history" |
+| [`design-direction`](docs/en/design-direction.md) | Give the application a look of its own, chosen on real screens. | "It looks like AI" |
+
 ### `quality-` Review a change, maintain a project
 
 | Skill | What it gives you | You say |

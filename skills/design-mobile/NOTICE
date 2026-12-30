@@ -1,0 +1,9 @@
+SKILL.md and the references are original. The figures come from the official pages named in each reference. Ideas come in part from:
+- the skill impeccable, https://github.com/pbakaus/impeccable (Apache-2.0): the load of a decision, the tools for work;
+- the skill designing-states-not-screens, https://github.com/taylorwinfield/ux-ui-skills (MIT): list the states of each surface;
+- the skills macos, ios and android, https://github.com/ehmo/platform-design-skills (MIT): the subjects to verify on each platform;
+- the skills mobile-native and break-ui, https://github.com/emilkowalski/skills (MIT): the worst data, the text that is cut;
+- the 10 heuristics of Nielsen, https://www.nngroup.com/articles/ten-usability-heuristics/
+To watch, nothing taken yet:
+- apple-design-skill, https://github.com/dickwu/apple-design-skill (MIT): review with the rules of Apple;
+- apple-hig-skills, https://github.com/raintree-technology/apple-hig-skills (MIT): the rules of Apple by component.

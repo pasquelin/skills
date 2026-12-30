@@ -305,6 +305,27 @@ class FindSkills(unittest.TestCase):
             self.assertNotIn("undated", text)
             self.assertNotIn("old/", self.call(None, "rules", top, "new")[1])
 
+    def test_sources(self):
+        """Each project one time, the most changed first. A project that cannot be read is named."""
+        def api(path, raw=False):
+            if "gone" in path:
+                raise OSError("404")
+            if "/commits?" in path:
+                self.assertIn("since=2026-01-02T03%3A04%3A05%2B01%3A00", path)
+                return [{}] * (7 if "busy" in path else 0)
+            return {"stargazers_count": 9, "pushed_at": "2026-05-06T00:00:00Z", "license": {"spdx_id": "MIT"}}
+
+        with tempfile.TemporaryDirectory() as top:
+            for name, repos in (("one", ("a/quiet", "b/busy")), ("two", ("b/busy", "c/gone"))):
+                Path(top, name).mkdir()
+                Path(top, name, "NOTICE").write_text("".join(f"- idea, https://github.com/{r} (MIT);\n" for r in repos), encoding="utf-8")
+            self.module.api, self.module.run = api, lambda *command, **more: "2026-01-02T03:04:05+01:00" if command[0] == "git" else ""
+            out, errors, sys.argv = io.StringIO(), io.StringIO(), ["find_skills.py", "sources", top]
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(errors):
+                self.module.main()
+        self.assertEqual(out.getvalue().splitlines()[1:], ["7 | 9 | MIT | 2026-05-06 | b/busy | one, two", "0 | 9 | MIT | 2026-05-06 | a/quiet | one"])
+        self.assertIn("c/gone", errors.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

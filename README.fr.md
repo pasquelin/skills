@@ -42,6 +42,14 @@ Vous demandez avec vos mots. **Ouvrez un skill pour lire pourquoi il existe, qua
 | [`dev-create-feature`](docs/fr/dev-create-feature.md) | D'une demande à une fonction qui marche, et rien de plus. | « Fais l'issue 42 » |
 | [`dev-fix-bug`](docs/fr/dev-fix-bug.md) | Trouver la vraie cause d'un défaut, la corriger, et l'empêcher de revenir. | « L'application plante quand j'ouvre ce fichier » |
 
+### `design-` Concevoir les écrans
+
+| Skill | Ce qu'il vous apporte | Vous dites |
+|---|---|---|
+| [`design-mobile`](docs/fr/design-mobile.md) | Une commande : ranger les fonctions, maquette, code et contrôle pour téléphone et tablette. | « /design-mobile ajoute les rappels » |
+| [`design-desktop`](docs/fr/design-desktop.md) | Une commande : ranger les fonctions, maquette, code et contrôle pour macOS et Windows. | « /design-desktop ajoute l'historique des alarmes » |
+| [`design-direction`](docs/fr/design-direction.md) | Donner à l'application son propre style, choisi sur de vrais écrans. | « Ça fait trop IA » |
+
 ### `quality-` Relire un changement, entretenir un projet
 
 | Skill | Ce qu'il vous apporte | Vous dites |

@@ -3,6 +3,7 @@
 
   find_skills.py mine <skills folder>
   find_skills.py rules <skills folder> [skill...]      files with a "Last check: YYYY-MM-DD", oldest first, and their pages
+  find_skills.py sources <skills folder> [skill...]    public projects named in each NOTICE, and what moved since our last change
   find_skills.py search "<words>" ["<words>"...] [--match REGEX] [--min-stars 50] [--exclude owner/repo]
   find_skills.py get <owner/repo> <commit> <path> --out <folder>
 
@@ -79,6 +80,42 @@ def rules(folder, names):
         print("\ncopied files: skill | repository | our commit")
         print("\n".join(copied))
 
+
+def sources(folder, names):
+    """The public projects that each NOTICE names. One line for each project, the most changed first."""
+    users, since = {}, {}
+    for notice in sorted(Path(folder).glob("*/NOTICE")):
+        skill = notice.parent
+        if names and skill.name not in names:
+            continue
+        date = run("git", "log", "-1", "--format=%cI", "--", str(skill.resolve()), cwd=skill)
+        for repo in re.findall(r"https://github\.com/([\w.-]+/[\w.-]*\w)", notice.read_text(encoding="utf-8")):
+            users.setdefault(repo, set()).add(skill.name)
+            since[repo] = min(filter(None, (since.get(repo), date)), default="")
+    failed = []
+
+    def look(repo):
+        try:
+            facts, after = api(f"/repos/{repo}"), since[repo]
+            query = f"&since={urllib.parse.quote(after)}" if after else ""
+            commits = api(f"/repos/{repo}/commits?per_page=100{query}") if after else []
+            return len(commits), facts, repo
+        except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+            failed.append(f"{repo}: {error}")
+
+    with ThreadPoolExecutor(4) as pool:
+        rows = [row for row in pool.map(look, sorted(users)) if row]
+    print("commits since our change | stars | licence | pushed | repository | our skills")
+    for count, facts, repo in sorted(rows, key=lambda row: (-row[0], row[2])):
+        licence = (facts.get("license") or {}).get("spdx_id") or "NONE"
+        number = "?" if not since[repo] else "100+" if count == 100 else count
+        archived = " (archived)" if facts.get("archived") else ""
+        print(f"{number} | {facts['stargazers_count']} | {licence} | {facts['pushed_at'][:10]} | {repo}{archived} | {', '.join(sorted(users[repo]))}")
+    for line in failed:
+        print("NOT READ " + line, file=sys.stderr)
+    return 1 if failed and not rows else 0
+
+
 def search(options):
     failed = []
 
@@ -140,9 +177,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     actions = parser.add_subparsers(dest="action", required=True)
     actions.add_parser("mine").add_argument("folder")
-    dates = actions.add_parser("rules")
-    dates.add_argument("folder")
-    dates.add_argument("names", nargs="*")
+    for name in ("rules", "sources"):
+        one = actions.add_parser(name)
+        one.add_argument("folder")
+        one.add_argument("names", nargs="*")
     find = actions.add_parser("search")
     find.add_argument("words", nargs="+")
     find.add_argument("--match", default=".", help="keep the skills whose name matches this")
@@ -155,12 +193,12 @@ def main():
         one.add_argument(name)
     one.add_argument("--out", required=True)
     options = parser.parse_args()
-    if options.action in ("search", "get") and run("gh", "auth", "token"):
+    if options.action in ("search", "get", "sources") and run("gh", "auth", "token"):
         GH = shutil.which("gh")
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     try:
-        return {"mine": lambda: mine(options.folder), "rules": lambda: rules(options.folder, options.names), "search": lambda: search(options), "get": lambda: get(options)}[options.action]()
+        return {"mine": lambda: mine(options.folder), "rules": lambda: rules(options.folder, options.names), "sources": lambda: sources(options.folder, options.names), "search": lambda: search(options), "get": lambda: get(options)}[options.action]()
     except (OSError, ValueError, subprocess.TimeoutExpired) as error:
         sys.exit(f"cannot read: {error}")
 

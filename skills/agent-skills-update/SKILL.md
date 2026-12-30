@@ -56,7 +56,15 @@ For a copied file, compare our commit with the newest one of its project. Read t
 ## 3. Search
 
 First the official guides of the agents that you support: the format, new native functions, new limits. A native function can
-replace a part of your skill, or all of it. Then the public skills, about 3 searches for each subject:
+replace a part of your skill, or all of it.
+
+Then the public projects that your skills already know. Each `NOTICE` names them. Read only those that moved:
+
+```sh
+python3 "<skill>/scripts/find_skills.py" sources <folder of your skills> [name...]
+```
+
+Then new public skills, about 3 searches for each subject. Add a good one to the `NOTICE`: "Ideas come from", or "To watch" if you took nothing.
 
 ```sh
 python3 "<skill>/scripts/find_skills.py" search "code review skill" "agent skills" --match "review|simplif" --exclude <your repository>
