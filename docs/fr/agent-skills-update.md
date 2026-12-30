@@ -17,7 +17,7 @@ De nouvelles techniques arrivent chaque mois. Un skill que personne ne met à jo
 
 1. Mesure le coût de chacun de vos skills.
 2. Relit les règles officielles (stores, lois, SEO) et corrige ce qui a changé.
-3. Cherche dans les guides officiels et parmi les meilleurs skills publics.
+3. Regarde d'abord les projets publics dont viennent vos skills, puis cherche dans les guides officiels et de nouveaux skills publics.
 4. Les lit, les compare aux vôtres, et garde les quelques idées nouvelles.
 5. Essaie chaque idée sur un petit projet avec des défauts plantés, avec l'ancienne et la nouvelle version.
 6. Garde seulement ce qui est meilleur, ou égal pour moins cher.

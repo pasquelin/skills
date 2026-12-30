@@ -17,7 +17,7 @@ New techniques appear each month. A skill that nobody updates becomes long, old,
 
 1. Measures what each of your skills costs.
 2. Reads the official rules again (stores, laws, SEO) and corrects what changed.
-3. Searches the official guides and the best public skills.
+3. Looks first at the public projects that your skills come from, then searches the official guides and new public skills.
 4. Reads them, compares them with yours, and keeps the few new ideas.
 5. Tries each idea on a small project with planted defects, with the old and the new version.
 6. Keeps only what is better, or the same for less.

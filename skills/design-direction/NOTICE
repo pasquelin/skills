@@ -1,0 +1,7 @@
+SKILL.md, the references and scripts/contrast.py are original. Ideas come in part from:
+- the skill impeccable, https://github.com/pbakaus/impeccable (Apache-2.0): the habits of generic design, the scene before the theme;
+- the skill emil-design-eng, https://github.com/emilkowalski/skills (MIT): the durations of motion.
+The formula of the contrast comes from WCAG 2.2, https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio
+To watch, nothing taken yet:
+- ui-ux-pro-max, https://github.com/nextlevelbuilder/ui-ux-pro-max-skill (MIT): styles and palettes for each product;
+- designer-skills, https://github.com/julianoczkowski/designer-skills (Apache-2.0): brief, tokens, review.
