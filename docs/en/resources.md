@@ -7,6 +7,18 @@
 This page only gives links. Nothing here is copied or installed with these skills, and no trial was made here.
 The commands come from the page of each project. Before you install a project, read its code and its licence. Last check: 2026-12-31.
 
+## Summary
+
+| Project | Category | What it does | Type |
+|---|---|---|---|
+| [lemo-opuscar](#lemo-opuscar) | Video and animation | Short films in 99 styles | Skill |
+| [video-shotcraft](#video-shotcraft) | Video and animation | Promotion videos for a product | Skill |
+| [manim](#manim) | Video and animation | Animations that explain mathematics | Python library |
+| [pixelfx](#pixelfx) | Visual effects | 244 pixel art effects | JavaScript library and skill |
+| [librosa](#librosa) | Sound and music | Analysis of sound and music | Python library |
+| [mcp-for-blender](#mcp-for-blender) | 3D | Control of Blender with an AI | MCP server |
+| [react-three-rapier](#react-three-rapier) | 3D | Physics for 3D scenes on the web | React library |
+
 ## Video and animation
 
 ### [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar)
@@ -163,4 +175,4 @@ Then ask, for example:
 
 ## Add a project
 
-Add it in its category, in each language. Say what it does, how to use it, what it needs, and its licence.
+Add it in its category and in the summary, in each language. Say what it does, how to use it, what it needs, and its licence.
