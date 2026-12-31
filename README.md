@@ -54,7 +54,7 @@ You ask in your own words. **Open a skill to read why it exists, when to use it,
 
 | Skill | What it gives you | You say |
 |---|---|---|
-| [`quality-review`](docs/en/quality-review.md) | Group: finish a work, no duplicate, no real defect, documentation up to date. | "/quality-review" |
+| [`quality-review`](docs/en/quality-review.md) | Group: finish a work, no duplicate, no real defect, less code without a loss, documentation up to date. | "/quality-review" |
 | [`quality-reuse-first`](docs/en/quality-reuse-first.md) | The AI looks at what exists before it writes something new. | "Stop creating duplicate components" |
 | [`quality-maintenance`](docs/en/quality-maintenance.md) | Group: check the whole project, and open only the skills that have work. | "Do the maintenance of the project" |
 | [`quality-dead-code`](docs/en/quality-dead-code.md) | Remove dead code and duplicates, with a proof for each one. | "Remove the dead code" |
@@ -85,6 +85,7 @@ You ask in your own words. **Open a skill to read why it exists, when to use it,
 | Skill | What it gives you | You say |
 |---|---|---|
 | [`agent-mcp-tools`](docs/en/agent-mcp-tools.md) | Give an AI the right tools, even when your product has a thousand actions. | "Our agents choose the wrong tool" |
+| [`agent-status`](docs/en/agent-status.md) | Know in 20 seconds what your agent did, does now, and still has to do, with proof. | "Where are you?" |
 | [`agent-skills-update`](docs/en/agent-skills-update.md) | Improve your skills with the best public ones, and correct the official rules that changed. | "Update my skills" |
 
 ### Clean your computer

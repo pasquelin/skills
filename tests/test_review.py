@@ -58,6 +58,18 @@ class Review(unittest.TestCase):
             if os.name != "nt":
                 subprocess.run(["chmod", "-R", "u+w", os.path.join(top, ".git")], check=True)
 
+    def test_size_counts_only_code(self):
+        with tempfile.TemporaryDirectory() as out:
+            diff = os.path.join(out, "1.diff")
+            with open(diff, "w", encoding="utf-8") as file:
+                file.write("# repository: %s\n# base: HEAD\n" % out)
+                for name, lines in (("src/a.js", ["// why", "", "/* long", " * text", " */", "  run(1)", "*ptr = 2", "#include <a>"]),
+                                    ("tests/a.js", ["check()"]), ("README.md", ["text"])):
+                    file.write("--- /dev/null\n+++ b/%s\n@@ -0,0 +1,%d @@\n" % (name, len(lines)))
+                    file.write("".join("+%s\n" % line for line in lines))
+            code, text = run("quality-review/scripts/inventory.py", "--diff", diff, "--size")
+            self.assertEqual((code, text.strip()), (0, "code: +3 -0 lines, net +3 lines, +26 characters"))
+
 
 class Memory(unittest.TestCase):
     GROW = "import time\nkept = []\nwhile True:\n    kept.append(bytearray(900000))\n    time.sleep(.05)"
