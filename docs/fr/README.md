@@ -4,7 +4,7 @@
 
 Chaque page dit pourquoi le skill existe, quand l'utiliser, ce qu'il va faire, et donne des exemples.
 
-[Installation](install.md) · [Règles d'écriture](writing-rules.md)
+[Installation](install.md) · [Règles d'écriture](writing-rules.md) · [Ressources externes](resources.md)
 
 ## Les skills
 

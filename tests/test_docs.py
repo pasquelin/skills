@@ -86,7 +86,7 @@ class Docs(unittest.TestCase):
                     self.assertIn(f"](docs/{language.name}/{skill.name}.md)", readme)
 
     def test_no_page_without_skill(self):
-        known = {s.name for s in SKILLS} | {"README", "install", "writing-rules"}
+        known = {s.name for s in SKILLS} | {"README", "install", "writing-rules", "resources"}
         self.assertEqual([str(p) for p in ROOT.glob("docs/*/*.md") if p.stem not in known], [])
 
 

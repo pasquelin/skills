@@ -4,7 +4,7 @@
 
 Each page tells why the skill exists, when to use it, what it will do, and gives examples.
 
-[Install](install.md) · [Writing rules](writing-rules.md)
+[Install](install.md) · [Writing rules](writing-rules.md) · [External resources](resources.md)
 
 ## The skills
 
