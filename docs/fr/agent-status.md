@@ -26,7 +26,7 @@ Vous posez souvent les mêmes questions à chaque agent. Il répond de mémoire,
 |---|---|
 | « /agent-status » | Le rapport complet. |
 | « Il te reste quoi à faire ? » | Les étapes restantes en premier. |
-| « Tu as bien fait la /quality-review ? » | Une réponse claire : faite, à refaire ou pas lancée. |
+| « Tu as bien fait la /quality-review ? » | Une réponse claire : faite, à refaire, pas lancée ou inconnue. |
 
 ## Ce que vous recevez
 

@@ -11,7 +11,7 @@
 
 **English** · **[Français](README.fr.md)**
 
-**[Documentation](docs/en/README.md)** · **[Install](#install)** · **[Writing rules](docs/en/writing-rules.md)** · **[Issues](https://github.com/pasquelin/skills/issues)**
+**[Documentation](docs/en/README.md)** · **[Install](#install)** · **[Writing rules](docs/en/writing-rules.md)** · **[External resources](docs/en/resources.md)** · **[Issues](https://github.com/pasquelin/skills/issues)**
 
 </div>
 

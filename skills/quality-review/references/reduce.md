@@ -34,7 +34,8 @@ repository and the diff, the request, step 2 of this file, and this brief:
 | Quality | tests, types, accessibility, translations, a comment that tells why |
 
 Not cuts either: packed lines, short names, dense expressions, a new dependency, code moved elsewhere.
-**One exception:** what this work added can go if nobody asked for it, nothing calls it, and no release or server has it. Name it in the report. If lines fall and characters do not, the code was only packed: undo it.
+**One exception:** what this work added can go if nobody asked for it and nothing calls it. No comment or test tells its
+purpose, and no release or server has it. Name it in the report. If lines fall and characters do not, the code was only packed: undo it.
 
 ## 3. Apply, one cut at a time
 
@@ -45,12 +46,11 @@ Not cuts either: packed lines, short names, dense expressions, a new dependency,
 
 ## 4. Look for losses
 
-The diff of the work does not show what a cut removed from new code. This one does, for steps 2c and 2d. Give it the same paths as step 1:
+The diff of the work does not show what a cut removed from new code. This one does, for steps 2c and 2d. Give it
+the paths of the review, if there are any:
 
-```bash
-python3 "${CLAUDE_SKILL_DIR}/scripts/session-diff.py" --since <tmp>/before.mark --out <tmp>/reduction.diff [paths…]
-python3 "${CLAUDE_SKILL_DIR}/scripts/inventory.py" --diff <tmp>/reduction.diff --out <tmp>/reduction.md
-```
+1. Run `session-diff.py --since <tmp>/before.mark --out <tmp>/reduction.diff [paths…]`.
+2. Run `inventory.py --diff <tmp>/reduction.diff --out <tmp>/reduction.md`.
 
 Exit code 3: nothing changed, stop here. Put back each weakened check.
 
@@ -59,4 +59,4 @@ agent. Give it the repository, `reduction.diff`, the request and step 2. It retu
 Put back the old code of each loss that a real call, user or input can meet, also a rare one.
 
 Then run all the tests one time. Write the diff of the work again, and run `inventory.py --diff <diff> --size`. The gain is the fall of the **net**
-size since step 2a. It does not count tests: tell how many lines of tests you added.
+size, divided by the lines added at step 2a. It does not count tests: tell how many lines of tests you added.

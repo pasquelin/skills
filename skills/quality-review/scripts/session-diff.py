@@ -297,6 +297,9 @@ def since(args):
     parts = [first]
     notes = []
     made = generated(list(was_loose))
+    empty = os.path.join(os.path.abspath(args.since) + ".git", "empty")
+    open(empty, "w").close()
+    nothing = text(["hash-object", "-w", "--no-filters", "--", empty])
     for path, blob in was_loose.items():
         if paths and not any(path == scope or path.startswith(scope.rstrip("/") + "/") for scope in paths):
             continue
@@ -304,6 +307,8 @@ def since(args):
             continue
         if not os.path.lexists(os.path.join(TOP, path)):
             notes.append("deleted since the mark: " + path)
+            if blob:
+                parts.append(retitled(out(["diff", "--no-color", blob, nothing]), blob, nothing, path))
         elif blob is None or not readable(path):
             notes.append("not compared (too large, or not a plain file): " + path)
         else:
