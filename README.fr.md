@@ -54,7 +54,7 @@ Vous demandez avec vos mots. **Ouvrez un skill pour lire pourquoi il existe, qua
 
 | Skill | Ce qu'il vous apporte | Vous dites |
 |---|---|---|
-| [`quality-review`](docs/fr/quality-review.md) | Lot : finir un travail, aucun doublon, aucun vrai défaut, documentation à jour. | « /quality-review » |
+| [`quality-review`](docs/fr/quality-review.md) | Lot : finir un travail, aucun doublon, aucun vrai défaut, moins de code sans rien perdre, documentation à jour. | « /quality-review » |
 | [`quality-reuse-first`](docs/fr/quality-reuse-first.md) | L'IA regarde ce qui existe avant d'écrire du nouveau. | « Arrête de créer des composants en double » |
 | [`quality-maintenance`](docs/fr/quality-maintenance.md) | Lot : contrôler tout le projet, et ouvrir seulement les skills qui ont du travail. | « Fais la maintenance du projet » |
 | [`quality-dead-code`](docs/fr/quality-dead-code.md) | Retirer le code mort et les doublons, avec une preuve pour chacun. | « Supprime le code mort » |
@@ -85,6 +85,7 @@ Vous demandez avec vos mots. **Ouvrez un skill pour lire pourquoi il existe, qua
 | Skill | Ce qu'il vous apporte | Vous dites |
 |---|---|---|
 | [`agent-mcp-tools`](docs/fr/agent-mcp-tools.md) | Donner les bons outils à une IA, même si votre produit a mille actions. | « Nos agents se trompent d'outil » |
+| [`agent-status`](docs/fr/agent-status.md) | Savoir en 20 secondes ce que votre agent a fait, ce qu'il fait et ce qui lui reste, avec preuve. | « Où en es-tu ? » |
 | [`agent-skills-update`](docs/fr/agent-skills-update.md) | Améliorer vos skills avec les meilleurs skills publics, et corriger les règles officielles qui ont changé. | « Mets à jour mes skills » |
 
 ### Ranger votre ordinateur
