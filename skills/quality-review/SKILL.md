@@ -6,7 +6,7 @@ allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/session-diff.py" *) Bas
 
 # quality-review
 
-Result: code with no real defect, no duplicate and no dead code, that looks like the rest of the project.
+Result: code with no real defect, no duplicate and no dead code, that looks like the rest of the project. It is as small as it can be without a loss.
 
 Duplicates come first: the tests still pass with them. Only a real defect opens a new round: a reviewer always finds one more unlikely case.
 
@@ -51,7 +51,7 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/inventory.py" --diff <tmp>/round-1.diff --o
 python3 "${CLAUDE_SKILL_DIR}/../quality-maintenance/scripts/checks.py" --diff <tmp>/round-1.diff --out <tmp>/checks
 ```
 
-The first lists new symbols, names that already exist, copies, colours and **weakened checks**. The second runs the scripts of the
+The first prints the size of the code: keep it for step 2d. It lists new symbols, names that already exist, copies, colours and **weakened checks**. The second runs the scripts of the
 specialised skills on the diff, and prints which ones have leads.
 
 Read each report that has leads, and look at them in the code. **Call the skill only if a lead is real**, with the diff and its report, which replaces the first run of its script.
@@ -73,12 +73,22 @@ copy. Fix the fit gaps and the missing points. If a fix goes far beyond the diff
 
 ### 2c. Simplify
 
+First run `session-diff.py --mark <tmp>/before.mark`. Step 2d compares with it.
+
 - **Native:** call `simplify` from this session, not from an agent, with the diff path, the inventory path and "reuse is
   already checked". Up to 150 lines, add "do the passes without agents".
 - **Not native:** the brief "Simplify".
 
 Apply useful changes, only in files of the diff, with the same behaviour. Run the narrowest tests.
 Write the diff again.
+
+### 2d. The 40 % challenge
+
+Models write more code than the work needs. Each useless line costs maintenance, and tokens at each read.
+**Try to remove 40 % of the code that the work added. This is a goal, never a condition.** Lose nothing to reach it: no behaviour, speed, memory or safety.
+
+Skip this step below 50 added lines of code. If not, follow `${CLAUDE_SKILL_DIR}/references/reduce.md`, one time only.
+Then write the diff again.
 
 ## 3. Bugs and leaks
 
@@ -115,7 +125,7 @@ Without a real defect, go to step 6. If there is one:
 3. Run the narrowest tests for the changed files.
 4. Run `session-diff.py --since <tmp>/round-1.mark --out <tmp>/round-2.diff`.
 5. Run the inventory on this diff. Check its new symbols yourself.
-6. Do step 3 (`medium`, or one agent), then step 4. Do not simplify again. Ignore findings that you sorted before.
+6. Do step 3 (`medium`, or one agent), then step 4. Do not simplify or reduce again. Ignore findings that you sorted before.
 
 Stop at the first round without a real defect. At the maximum, stop, give the last findings and ask the
 user whether to continue. If defects continue, find their common cause and propose to rework it.
@@ -142,6 +152,7 @@ Fixed
 - Duplicates and dead code: <what was removed, what replaces it>
 - Fit with the project, interface: <…>
 - Cleanup: <short summary>
+- Size: <before> → <after> lines of code (<-N %>). <below 40 %: what keeps the rest necessary>. <cuts refused or undone, and why>
 - Documentation: <pages changed, or why none>
 Weakened checks: <put back, or kept with the reason>
 New on purpose: <new shared code, closest match that did not fit>

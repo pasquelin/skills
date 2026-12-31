@@ -2,12 +2,15 @@
 """inventory: what a diff adds, and what it copies, found without a model.
 
   inventory.py --diff FILE --out FILE [--npx]
+  inventory.py --diff FILE --size      print only the size of the code
 
 Reads a diff written by session-diff.py and writes:
   - each function, type or component it adds, with the files that already declare that name;
   - the copies it brings, renamed ones included, found by jscpd over the whole repository;
   - the colours written by hand in its added lines;
   - the checks that it weakens: skipped or deleted tests, fewer assertions, silenced errors, lower limits.
+It prints the size of the code: lines and characters, without tests, comments, blank lines, texts and settings.
+Characters show when lines were only packed together.
 jscpd is used when installed, in the project or on the PATH. --npx downloads and runs it:
 pass it only when the user agreed. Nothing is written in the repository.
 """
@@ -50,6 +53,8 @@ ASSERTED = re.compile(r"\bexpect\w*\(|\bassert\w*[!.( ]|\.should\b|XCTAssert\w*\
 CHECK_FILES = re.compile(r"(^|/)(\.?(?:eslint|oxlint|jest|vitest|playwright|stylelint|prettier|biome|codecov|sonar|dependency-cruiser)[^/]*|tsconfig[^/]*|pyproject\.toml|setup\.cfg|tox\.ini|knip[^/]*)$")
 LIMIT = re.compile(r"^\s*['\"]?([\w/@.-]+)['\"]?\s*[:=]\s*\[?\s*['\"]?(error|warn|off|true|false|\d+(?:\.\d+)?)\b")
 PROSE = (".md", ".mdx", ".txt", ".rst", ".json", ".yaml", ".yml", ".toml", ".svg", ".xml")
+
+COMMENT = re.compile(r"\s*(?://|/\*|\*[\s/]|\*$|#\s|#$|#!|--\s|<!--)")
 
 
 def read(path):
@@ -144,6 +149,13 @@ def weakened(top, added, removed):
     return out
 
 
+def size(lines):
+    """The lines and characters of code among `lines`."""
+    code = [text.strip() for name, _, text in lines
+            if text.strip() and not name.endswith(PROSE) and not TESTS.search(name) and not COMMENT.match(text)]
+    return len(code), sum(map(len, code))
+
+
 def elsewhere(top, base, symbol):
     """The files that declared this name before the work started."""
     done = subprocess.run(["git", "grep", "-n", "-w", "-F", "-I", "-e", symbol, base], cwd=top, capture_output=True)
@@ -203,10 +215,16 @@ def main():
         stream.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--diff", required=True)
-    parser.add_argument("--out", required=True)
+    parser.add_argument("--out")
+    parser.add_argument("--size", action="store_true", help="print only the size of the code")
     parser.add_argument("--npx", action="store_true", help="download jscpd if it is not installed")
     args = parser.parse_args()
+    if not args.out and not args.size:
+        parser.error("--out or --size is needed")
     top, base, added, removed = read(args.diff)
+    print("code: +%d lines (%d characters), -%d lines (%d characters)" % (*size(added), *size(removed)))
+    if args.size:
+        return
     every = symbols(added, removed)
     new = [symbol for symbol in every if not TESTS.search(symbol[0])]
     helpers = [symbol for symbol in every if TESTS.search(symbol[0])]

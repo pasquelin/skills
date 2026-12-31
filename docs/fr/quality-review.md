@@ -18,9 +18,10 @@ Une IA écrit souvent une fonction qui existe déjà, et les tests passent quand
 1. Écrit la différence exacte de votre travail.
 2. Contrôle le code mort, le design, les tests et la CI, et ouvre seulement les skills utiles. Cherche les doublons : chaque nouvelle fonction doit prouver qu'elle est nécessaire. Trouve aussi les contrôles affaiblis : un test ignoré, une erreur masquée, une limite baissée.
 3. Vérifie que le code suit les habitudes et le design du projet, et fait ce que vous avez demandé.
-4. Simplifie, puis cherche les bugs et les fuites.
-5. Corrige ce qui est réel, puis relit seulement les corrections.
-6. Met la documentation à jour.
+4. Simplifie, puis tente de retirer 40 % du code ajouté par le travail. Moins de code coûte moins de maintenance et moins de tokens.
+5. Cherche les bugs et les fuites, aussi dans le code réduit.
+6. Corrige ce qui est réel, puis relit seulement les corrections.
+7. Met la documentation à jour.
 
 ## Exemples
 
@@ -32,12 +33,14 @@ Une IA écrit souvent une fonction qui existe déjà, et les tests passent quand
 
 ## Ce que vous recevez
 
-Un rapport : bugs, fuites, doublons retirés, et ce qui n'a pas été vérifié.
+Un rapport : bugs, fuites, doublons retirés, taille du code avant et après, et ce qui n'a pas été vérifié.
 
 ## Limites
 
 - Ne pousse jamais et ne touche jamais à une pull request.
 - N'ajoute pas de protection contre un cas impossible.
+- 40 % est un but, jamais une condition. Une coupe qui peut faire perdre un comportement, de la vitesse, de la mémoire ou de la sécurité est refusée ou annulée.
+- Ne tente pas les 40 % sous 50 lignes de code ajoutées.
 
 ## Ce qu'il lui faut
 

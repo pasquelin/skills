@@ -15,7 +15,7 @@ Up to 150 changed lines, do it yourself, without an agent.
 > - work done too often: a call or a search inside a loop, reads one after the other that can be parallel, data loaded and not used;
 > - a special case added on top, where a small change at the right level removes the need for it.
 >
-> Fewer lines is not the goal: the next reader must understand faster. Before you remove a thing, find why it exists. Do not
+> Fewer lines is a gain only if the next reader understands as fast. Before you remove a thing, find why it exists. Do not
 > merge two rules that are equal today but can change apart.
 > Do not edit. Return `file:line`, the change, the gain.
 

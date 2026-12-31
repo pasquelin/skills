@@ -18,9 +18,10 @@ An AI often writes a helper that already exists, and the tests still pass. One q
 1. Writes the exact difference of your work.
 2. Checks dead code, design, tests and CI, and opens only the skills that have work. Looks for duplicates: each new function must prove that it is necessary. Finds also the weakened checks: a skipped test, a silenced error, a lower limit.
 3. Checks that the code follows the habits and the design of the project, and does what you asked.
-4. Simplifies, then looks for bugs and leaks.
-5. Corrects what is real, then reviews only the corrections.
-6. Updates the documentation.
+4. Simplifies, then tries to remove 40 % of the code that the work added. Less code costs less maintenance and fewer tokens.
+5. Looks for bugs and leaks, also in the reduced code.
+6. Corrects what is real, then reviews only the corrections.
+7. Updates the documentation.
 
 ## Examples
 
@@ -32,12 +33,14 @@ An AI often writes a helper that already exists, and the tests still pass. One q
 
 ## What you get
 
-A report: bugs, leaks, duplicates removed, and what was not verified.
+A report: bugs, leaks, duplicates removed, size of the code before and after, and what was not verified.
 
 ## Limits
 
 - Never pushes and never touches a pull request.
 - Adds no protection against a case that cannot happen.
+- 40 % is a goal, never a condition. A cut that can lose behaviour, speed, memory or safety is refused or undone.
+- Does not try the 40 % below 50 added lines of code.
 
 ## What it needs
 
