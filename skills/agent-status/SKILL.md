@@ -20,8 +20,12 @@ Fixed: the limits, the order of the report, and a proof for each "done". The res
 Your memory can be wrong, above all after a summary of the conversation. In each repository that you touched, read the real state in one call:
 
 ```bash
-git status -sb; git log --oneline -10; git diff --stat HEAD; git stash list
+git status -sb; git log -10 --date=iso --format="%h %cd %s"; git diff --stat HEAD; git stash list
+(cd "$(git rev-parse --show-toplevel)"; { git diff --name-only -z HEAD; git ls-files -oz --exclude-standard; } |
+  perl -0ne 'chomp; print +(stat $_)[9], " ", scalar localtime((stat _)[9]), " $_\n" if -e $_' | sort -rn | head); date
 ```
+
+The second command gives the ten files not committed that changed last, with the time. Another agent, or the user, can have changed the code after your tests.
 
 Add only what applies:
 
@@ -37,10 +41,10 @@ Read all the requests of the user in this session, also the small ones made in t
 |---|---|
 | Done | The result exists in the files or on the server, and you saw it work. If not: "written, not verified". |
 | Tests pass | A run in this session, after the last change of code. |
-| Review done | `/quality-review` ran to its end, and the code did not change after. A quick reading by you is not a review. |
+| Review done | `/quality-review` ran to its end, and the code did not change after. The proof is its final report in this conversation, or a note that the project keeps. A quick reading by you is not a review. |
 | Pushed, merged, online | The server says it. A commit is not a push, and a merge is not a release. |
 
-If the code changed after a test or a review, write "to do again". If you do not know, write "I do not know". Never guess to look better.
+If the code changed after a test or a review, or if you cannot tell which came last, write "to do again". If you do not know, write "I do not know". Never guess to look better.
 A step that you skipped, a failure and a decision that you took alone are the first things that the user wants to know.
 
 ## 3. Report
@@ -52,7 +56,7 @@ Write in the user's language, in simple words, 20 lines at most. One line for ea
 Done: <result, with its proof: commit, PR, test>
 Now: <what you do, what runs in the background>
 Left: <steps in order, up to the end of the mission>
-Checks: tests <passed | failed | to do again | not run> · /quality-review <done, N rounds | to do again | not run> · documentation <…> · cleanup <…>
+Checks: tests <passed | failed | to do again | not run | unknown> · /quality-review <done, N rounds | stopped at the limit | to do again | not run | unknown> · documentation <…> · cleanup <…>
 Code: <branch>, <not committed | committed | pushed | PR and its state | merged>
 Problems: <failure, skipped step, decision that you took alone>
 For you: <the question or the action that you wait for, or "nothing">

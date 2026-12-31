@@ -27,7 +27,7 @@ Skip no step because code looks clean.
   or the user ask.
 - The rules of the project (`AGENTS.md`, `CLAUDE.md` or their equivalent) have priority over this text. Read them.
 - Default: 4 agents at the same time, with those of the skills. Give an agent the path of a file, not its text.
-- Reviewers only read. You run the tests, once per round.
+- Reviewers only read. You run the tests, once per round. Step 2d also tests each cut.
 - Keep no notes. If the call of `simplify` or `code-review` is refused, tell the user and stop.
 
 ## 1. Write the diff
@@ -152,7 +152,7 @@ Fixed
 - Duplicates and dead code: <what was removed, what replaces it>
 - Fit with the project, interface: <…>
 - Cleanup: <short summary>
-- Size: <before> → <after> net lines of code (<-N %>). <below 40 %: what keeps the rest necessary>. <cuts refused or undone, and why>
+- Size: <-N> net lines, <-P %> of the <A> added, or "step skipped, below 50 lines". <below 40 %: what keeps the rest necessary>. <cuts refused or undone, and why>
 - Documentation: <pages changed, or why none>
 Weakened checks: <put back, or kept with the reason>
 New on purpose: <new shared code, closest match that did not fit>

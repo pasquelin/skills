@@ -26,7 +26,7 @@ You often ask the same questions to each agent. It answers from memory, forgets 
 |---|---|
 | "/agent-status" | The complete report. |
 | "What is left to do?" | The remaining steps first. |
-| "Did you do the /quality-review?" | A clear answer: done, to do again, or not run. |
+| "Did you do the /quality-review?" | A clear answer: done, to do again, not run, or unknown. |
 
 ## What you get
 

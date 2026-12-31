@@ -48,7 +48,7 @@ Crée une vidéo de promotion pour votre produit. L'agent capture vos vraies pag
 - **Type** : Skill.
 - **Utile pour** : la présentation d'une application ou d'un site.
 - **Il faut** : Claude Code ou Codex, Node et ffmpeg.
-- **Licence** : Apache-2.0.
+- **Licence** : Apache-2.0 pour le code. Remotion a sa propre licence, qu'une entreprise doit parfois payer. Certains sons exigent un crédit.
 
 **Comment s'en servir.** Installez le skill, ouvrez votre projet, puis demandez la vidéo.
 
@@ -88,7 +88,7 @@ Donne 244 effets animés en pixel art : feu, explosions, magie, météo, interfa
 
 - **Type** : Bibliothèque JavaScript et skill.
 - **Utile pour** : un jeu en 2D ou une page au style rétro.
-- **Il faut** : un navigateur. Claude Code pour le skill.
+- **Il faut** : un navigateur, et Node pour l'installer. Claude Code pour le skill.
 - **Licence** : MIT.
 
 **Comment s'en servir.** Pour votre code, installez la bibliothèque. Pour le skill, tapez les deux lignes `/plugin` dans Claude Code.
@@ -135,7 +135,7 @@ Relie une IA à Blender, le logiciel de 3D. Vous décrivez un objet ou une scèn
 
 - **Type** : Serveur MCP.
 - **Utile pour** : un modèle 3D ou une scène, sans bien connaître Blender.
-- **Il faut** : Blender, et un agent qui accepte les serveurs MCP, par exemple Claude Code, Codex ou Cursor.
+- **Il faut** : Blender, `uv`, et un agent qui accepte les serveurs MCP, par exemple Claude Code, Codex ou Cursor.
 - **Licence** : GPL-3.0.
 
 **Comment s'en servir.** Installez `uv`, puis lancez la commande. Elle relie votre agent et ajoute l'extension Blender. Fermez et rouvrez votre agent, ouvrez Blender, puis demandez.

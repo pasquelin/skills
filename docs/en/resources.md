@@ -48,7 +48,7 @@ Makes a promotion video for your product. The agent takes images of your real pa
 - **Type**: Skill.
 - **Use it for**: the presentation of an app or a website.
 - **Needs**: Claude Code or Codex, Node and ffmpeg.
-- **Licence**: Apache-2.0.
+- **Licence**: Apache-2.0 for the code. Remotion has its own licence, which a company may have to pay. Some sounds require a credit.
 
 **How to use it.** Install the skill, open your project, then ask for the video.
 
@@ -88,7 +88,7 @@ Gives 244 animated effects in pixel art: fire, explosions, magic, weather, inter
 
 - **Type**: JavaScript library and skill.
 - **Use it for**: a 2D game or a page in retro style.
-- **Needs**: a browser. Claude Code for the skill.
+- **Needs**: a browser, and Node to install it. Claude Code for the skill.
 - **Licence**: MIT.
 
 **How to use it.** For your code, install the library. For the skill, type the two `/plugin` lines in Claude Code.
@@ -135,7 +135,7 @@ Connects an AI to Blender, the 3D software. You describe an object or a scene, a
 
 - **Type**: MCP server.
 - **Use it for**: a 3D model or a scene without a good knowledge of Blender.
-- **Needs**: Blender, and an agent that accepts MCP servers, for example Claude Code, Codex or Cursor.
+- **Needs**: Blender, `uv`, and an agent that accepts MCP servers, for example Claude Code, Codex or Cursor.
 - **Licence**: GPL-3.0.
 
 **How to use it.** Install `uv`, then run the command. It connects your agent and adds the Blender addon. Close and open your agent again, open Blender, then ask.
