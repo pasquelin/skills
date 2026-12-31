@@ -9,7 +9,8 @@ Reads a diff written by session-diff.py and writes:
   - the copies it brings, renamed ones included, found by jscpd over the whole repository;
   - the colours written by hand in its added lines;
   - the checks that it weakens: skipped or deleted tests, fewer assertions, silenced errors, lower limits.
-It prints the size of the code: lines and characters, without tests, comments, blank lines, texts and settings.
+It prints the size of the code: lines and characters, without tests, comments, blank lines, documents and settings.
+Text inside a code file counts.
 Characters show when lines were only packed together.
 jscpd is used when installed, in the project or on the PATH. --npx downloads and runs it:
 pass it only when the user agreed. Nothing is written in the repository.
@@ -222,7 +223,8 @@ def main():
     if not args.out and not args.size:
         parser.error("--out or --size is needed")
     top, base, added, removed = read(args.diff)
-    print("code: +%d lines (%d characters), -%d lines (%d characters)" % (*size(added), *size(removed)))
+    (more, wide), (less, narrow) = size(added), size(removed)
+    print("code: +%d -%d lines, net %+d lines, %+d characters" % (more, less, more - less, wide - narrow))
     if args.size:
         return
     every = symbols(added, removed)

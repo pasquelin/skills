@@ -1,6 +1,6 @@
 ---
 name: quality-review
-description: Full review, in a loop, of the code that a session or branch changed, with correction of what it finds - duplicates, dead code, weakened tests, simplification, bugs, leaks, documentation. Use it for /quality-review, "revue complète", "review before merging", "check I did not duplicate anything", or when repository rules ask for simplify then code-review. For a whole project, see quality-maintenance. Never pushes, never touches a pull request.
+description: Full review, in a loop, of the code that a session or branch changed, with correction of what it finds - duplicates, dead code, weakened tests, simplification, up to 40 % less code, bugs, leaks, documentation. Use it for /quality-review, "revue complète", "review before merging", "check I did not duplicate anything", or when repository rules ask for simplify then code-review. For a whole project, see quality-maintenance. Never pushes, never touches a pull request.
 allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/session-diff.py" *) Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/inventory.py" *) Bash(python3 "${CLAUDE_SKILL_DIR}/../quality-maintenance/scripts/checks.py" *)
 ---
 
@@ -152,7 +152,7 @@ Fixed
 - Duplicates and dead code: <what was removed, what replaces it>
 - Fit with the project, interface: <…>
 - Cleanup: <short summary>
-- Size: <before> → <after> lines of code (<-N %>). <below 40 %: what keeps the rest necessary>. <cuts refused or undone, and why>
+- Size: <before> → <after> net lines of code (<-N %>). <below 40 %: what keeps the rest necessary>. <cuts refused or undone, and why>
 - Documentation: <pages changed, or why none>
 Weakened checks: <put back, or kept with the reason>
 New on purpose: <new shared code, closest match that did not fit>

@@ -2,7 +2,7 @@
 
 # quality-review
 
-**Finish a work: no duplicate, no real defect, documentation up to date.**
+**Finish a work: no duplicate, no real defect, less code without a loss, documentation up to date.**
 
 ## Why
 
@@ -40,7 +40,7 @@ A report: bugs, leaks, duplicates removed, size of the code before and after, an
 - Never pushes and never touches a pull request.
 - Adds no protection against a case that cannot happen.
 - 40 % is a goal, never a condition. A cut that can lose behaviour, speed, memory or safety is refused or undone.
-- Does not try the 40 % below 50 added lines of code.
+- Does not try the 40 % below 50 added lines of code. On code that is already small, it makes the clear cuts and starts no agent.
 
 ## What it needs
 

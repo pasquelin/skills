@@ -2,7 +2,7 @@
 
 # quality-review
 
-**Finir un travail : aucun doublon, aucun vrai défaut, documentation à jour.**
+**Finir un travail : aucun doublon, aucun vrai défaut, moins de code sans rien perdre, documentation à jour.**
 
 ## Pourquoi
 
@@ -40,7 +40,7 @@ Un rapport : bugs, fuites, doublons retirés, taille du code avant et après, et
 - Ne pousse jamais et ne touche jamais à une pull request.
 - N'ajoute pas de protection contre un cas impossible.
 - 40 % est un but, jamais une condition. Une coupe qui peut faire perdre un comportement, de la vitesse, de la mémoire ou de la sécurité est refusée ou annulée.
-- Ne tente pas les 40 % sous 50 lignes de code ajoutées.
+- Ne tente pas les 40 % sous 50 lignes de code ajoutées. Sur un code déjà court, il fait les coupes évidentes et ne lance aucun agent.
 
 ## Ce qu'il lui faut
 

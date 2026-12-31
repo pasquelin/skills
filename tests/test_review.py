@@ -68,7 +68,7 @@ class Review(unittest.TestCase):
                     file.write("--- /dev/null\n+++ b/%s\n@@ -0,0 +1,%d @@\n" % (name, len(lines)))
                     file.write("".join("+%s\n" % line for line in lines))
             code, text = run("quality-review/scripts/inventory.py", "--diff", diff, "--size")
-            self.assertEqual((code, text.strip()), (0, "code: +3 lines (26 characters), -0 lines (0 characters)"))
+            self.assertEqual((code, text.strip()), (0, "code: +3 -0 lines, net +3 lines, +26 characters"))
 
 
 class Memory(unittest.TestCase):
