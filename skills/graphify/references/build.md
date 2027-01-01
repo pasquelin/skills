@@ -39,10 +39,10 @@ echo "graphify: ready"; fi
 
 - `ready`: move straight to Step 2.
 - `NOT READY`: **ask the user before you install.** Tell them the package, its version, and the other version found, if any. Tell them also that its first command updates the older graphify skills of other agents in the home folder (`GRAPHIFY_NO_AUTO_REFRESH=1` prevents it). After agreement, run one of these, then run the block again:
-  - `uv tool install 'graphifyy==0.9.140'`
+  - `uv tool install 'graphifyy==0.9.140' --python '>=3.11.5,<3.15'`. First run `uv tool list --show-with`: add `--with NAME` for each package listed after `graphifyy`, or the new installation removes it.
   - `pipx install 'graphifyy==0.9.140'` (add `--force` to replace another version)
 
-Python 3.11.5 to 3.14 is necessary: `uv` finds or downloads it. Without `uv` and `pipx`, ask the user to install one of them.
+Python 3.11.5 to 3.14 is necessary. With `--python`, `uv` finds or downloads it; without, it can take an older default and fail. For `pipx`, add `--python python3.14`, or another version in this range. Without `uv` and `pipx`, ask the user to install one of them.
 
 Do not use `--break-system-packages`. Do not take a later version: the blocks below call internal functions of this one. Never run `graphify install`, even if a warning proposes it: it replaces this skill.
 
