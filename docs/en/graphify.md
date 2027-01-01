@@ -10,7 +10,7 @@ In a large project, an AI opens many files to find how two parts are connected. 
 
 ## When to use it
 
-- You ask how the parts of a project are connected.
+- A project already has its map (`graphify-out/`), and you ask how its parts are connected.
 - The project mixes code, documents, images and videos.
 - Many questions will follow on the same project.
 
@@ -27,6 +27,7 @@ In a large project, an AI opens many files to find how two parts are connected. 
 |---|---|
 | "/graphify ." | Builds the map of the current folder. |
 | "How does the payment reach the invoice?" | Follows the path in the existing map and quotes the files. |
+| "What calls this function?" | Gives the exact lines, from the existing map. |
 | "/graphify . --update" | Reads only what changed. |
 
 ## What you get
@@ -36,9 +37,11 @@ The folder `graphify-out/`, with a page to open in the browser.
 ## Limits
 
 - Does not invent a relation: a doubt is marked as such.
+- Without a map, a simple question gets a simple search. The documents and images of a project can cost many tokens.
+- Installs nothing, and sends no document to Google, without your agreement.
 
 ## What it needs
 
-The `graphifyy` Python package. It is installed at the first use. This skill comes from [Graphify-Labs](https://github.com/Graphify-Labs/graphify).
+The `graphifyy` Python package, version 0.9.140, with `uv` or `pipx`. The skill asks before it installs it. This skill comes from [Graphify-Labs](https://github.com/Graphify-Labs/graphify).
 
 [Installation](install.md) · [Instructions read by the agent](../../skills/graphify/SKILL.md)

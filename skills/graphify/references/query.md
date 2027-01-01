@@ -74,6 +74,8 @@ If the CLI is unavailable, run the inline traversal of `references/query-fallbac
 
 Replace `QUESTION` with the **expanded** query string. `--budget N` sets the token budget (default `2000`). Then answer using **only** what the graph contains. Quote `source_location` when citing a specific fact. If the graph lacks enough information, say so - do not hallucinate edges.
 
+**Bypass check (hub/bridge questions only, #4426).** If the question is why a node bridges communities or has unusually many edges, the graph cannot show code that does the hub's job without calling it. Pick one or two literal, distinctive things the hub does (a constant, a returned string, an exact computation), and grep for them in files that have **no edge** to the hub. Report the hits separately, labeled "Bypasses". Also check whether the hub's community label names a different node: if so, say so plainly.
+
 After writing the answer, save it back into the graph so it improves future queries. Include the expanded tokens inside the `--answer` text (e.g. `"Expanded from original query via vocab: [tokens]. Then traversed..."`) so the next `--update` extracts the expansion history as a graph node:
 
 ```bash
