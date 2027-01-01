@@ -35,6 +35,9 @@ Each page tells why the skill exists, when to use it, what it will do, and gives
 | [`design-mobile`](design-mobile.md) | One command: order the functions, mockup, code and check for phone and tablet. | "/design-mobile add the reminders" |
 | [`design-desktop`](design-desktop.md) | One command: order the functions, mockup, code and check for macOS and Windows. | "/design-desktop add the alarm history" |
 | [`design-direction`](design-direction.md) | Give the application a look of its own, chosen on real screens. | "It looks like AI" |
+| [`design-psychology`](design-psychology.md) | Find why people do not understand, trust or finish, with proved science and no tricks. | "Why do people leave my sign-up page?" |
+| [`design-accessibility`](design-accessibility.md) | Do the real tasks as disabled people do them, correct the barriers, test again. WCAG, RGAA, ADA, European act. | "Is my site usable by a blind person?" |
+| [`design-illustration`](design-illustration.md) | Draw an illustration, a character or a set of images in the style and colours that you choose, then look and correct. | "Draw a fox under the moon, show me three styles." |
 
 ### `quality-` Review a change, maintain a project
 

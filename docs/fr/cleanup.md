@@ -35,6 +35,7 @@ La place récupérée, et ce qui attend votre réponse.
 ## Limites
 
 - Ne supprime jamais un travail non enregistré.
+- Demande avant de supprimer une copie de travail qui contient ses propres clés ou sa propre base de données.
 - Ne supprime jamais une branche protégée ou qui a une pull request ouverte.
 
 ## Ce qu'il lui faut

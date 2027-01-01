@@ -10,14 +10,14 @@ Options change: check them with `--help` on the version that you run.
 | Go | `go run golang.org/x/tools/cmd/deadcode@latest -test ./...`, `staticcheck` (U1000) | `go mod tidy -diff` |
 | Rust | `cargo check --all-targets`; `pub` hides dead code in an application: try `pub(crate)` | `cargo machete` |
 | Java, Kotlin | inspections of the IDE, PMD, `detekt` | `gradle buildHealth`, `mvn dependency:analyze` |
-| C# | `IDE0051`, `IDE0052`, `IDE0060` in `.editorconfig` | `dotnet list package` |
+| C# | `IDE0051`, `IDE0052`, `IDE0060` in `.editorconfig` | the package `ReferenceTrimmer` |
 | Swift | `periphery scan` | none |
 | PHP | `shipmonk/dead-code-detector` with PHPStan | `composer-unused` |
 | Ruby | `debride` | none |
 | CSS | the coverage panel of the browser, on several pages | none |
 
 Copies, all languages: `npx jscpd@5 --ignore-identifiers --similarity --min-tokens 40 .` also finds the copies whose names changed.
-`npx jscpd@5 --semantic` compares the purpose of functions. It downloads a model: ask first.
+`npx jscpd@5 --semantic` compares the purpose of functions. It needs a model of about 550 MB (`--semantic-download`): ask first.
 
 One shape of code in all its places: `ast-grep run -p '<pattern>' -l <language>`.
 

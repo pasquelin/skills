@@ -13,6 +13,7 @@ Exit status: 0 stable, 1 growing, 2 not enough samples.
 
 import argparse
 import os
+import signal
 import subprocess
 import sys
 import time
@@ -40,6 +41,20 @@ def resident(root):
     return total
 
 
+def stop(child):
+    """Stop the command with what it started: `npm start` is only the parent of the server."""
+    for hard in (False, True):
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/T", "/F", "/PID", str(child.pid)], capture_output=True)
+        else:
+            os.killpg(child.pid, signal.SIGKILL if hard else signal.SIGTERM)
+        try:
+            child.wait(5)
+            return
+        except subprocess.TimeoutExpired:
+            pass
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--pid", type=int)
@@ -48,10 +63,17 @@ def main():
     args = parser.parse_args()
     if bool(args.pid) == bool(args.command):
         parser.error("give --pid or a command")
-    child = subprocess.Popen(args.command, stdout=subprocess.DEVNULL) if args.command else None
-    samples, end = [], time.monotonic() + args.seconds
+    for name in ("SIGTERM", "SIGHUP"):  # the command has its own group: it must not stay alone if this script is stopped
+        if hasattr(signal, name):
+            signal.signal(getattr(signal, name), lambda *_: sys.exit(2))
     try:
-        while time.monotonic() < end and not (child and child.poll() is not None):
+        child = subprocess.Popen(args.command, stdout=subprocess.DEVNULL, start_new_session=True) if args.command else None
+    except OSError as error:
+        parser.error("the command does not start: %s" % error)
+    samples, end = [], time.monotonic() + args.seconds
+    last_end = end + 2 * args.seconds  # a busy computer gives few samples: wait for 15 of them
+    try:
+        while time.monotonic() < (end if len(samples) >= 15 else last_end) and not (child and child.poll() is not None):
             now = resident(child.pid if child else args.pid)
             if now is None:
                 break
@@ -59,11 +81,7 @@ def main():
             time.sleep(max(0.1, args.seconds / 60))
     finally:
         if child and child.poll() is None:
-            child.terminate()
-            try:
-                child.wait(5)
-            except subprocess.TimeoutExpired:
-                child.kill()
+            stop(child)
     steady = samples[len(samples) // 3:]
     if len(steady) < 10:
         print("not enough samples (%d): run the scenario for longer" % len(samples))

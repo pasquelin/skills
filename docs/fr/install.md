@@ -21,4 +21,5 @@ Les commandes pour macOS, Linux et Windows sont dans le [README](../../README.fr
 - `project-security` utilise aussi `gitleaks`, `osv-scanner` et `semgrep`, si vous les avez.
 - bash pour les deux inspecteurs de `publish-store-review`. Sur Windows, utilisez Git Bash. Il marche mieux avec `publish-screenshots`, `publish-marketing` et `project-legal`.
 - Tous les skills marchent avec tout agent. `quality-review` utilise les skills natifs de Claude Code s'ils existent, sinon ses propres passes.
-- En option, jamais téléchargés sans votre accord : [`jscpd`](https://github.com/kucherenko/jscpd) pour `quality-review` et `quality-dead-code`, et [Playwright](https://playwright.dev) pour `publish-screenshots`.
+- En option, jamais téléchargés sans votre accord : [`jscpd`](https://github.com/kucherenko/jscpd) pour `quality-review` et `quality-dead-code`, et [Playwright](https://playwright.dev) pour `publish-screenshots` et `design-accessibility`.
+- Chrome, Chromium ou Edge pour `design-illustration`, qui regarde ses propres images.

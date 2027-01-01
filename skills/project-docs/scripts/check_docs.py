@@ -261,7 +261,7 @@ class Check:
 
     def age(self):
         """Documents that name a source file which changed a lot since the document."""
-        log = git(self.top, "log", "-n", "3000", "--format=@%ct", "--name-only", "--no-renames", "--no-merges")
+        log = git(self.top, "log", "-n", "3000", "--format=@%ct", "--relative", "--name-only", "--no-renames", "--no-merges")
         if not log:
             return
         dates, now = defaultdict(list), 0
@@ -306,7 +306,7 @@ class Check:
                     self.add("CHECK", "gone-name", "the code had this name and does not have it now", f"{', '.join(named[name][:3])} {name} (last change: {commit})")
 
     def new_things(self, ref):
-        diff = git(self.top, "diff", "--unified=0", "--no-color", "--no-ext-diff", ref, "--")
+        diff = git(self.top, "diff", "--relative", "--unified=0", "--no-color", "--no-ext-diff", ref, "--")
         if diff is None:
             sys.exit(f"check_docs: unknown reference {ref}")
         added, path = defaultdict(list), ""

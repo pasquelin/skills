@@ -269,7 +269,7 @@ def scan(root):
         test = bool(TEST.search(name))
         if DUMP.search(name) and not (end == ".sql" and re.search(r"migrat|schema", name, re.I)):
             dumps.append(dump(path, name, size))
-        if PRISMA_ENV.search(name) and not re.search(r"example|sample|template|dist", name):
+        if PRISMA_ENV.search(name) and not re.search(r"example|sample|template|dist", name.rsplit("/", 1)[-1]):
             signals["env file, not opened"].append((name, 0, ""))
             continue
         base = name.rsplit("/", 1)[-1]

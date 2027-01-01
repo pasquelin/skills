@@ -15,4 +15,4 @@
 | "US marketing email needs consent" | No prior consent, but opt-out, address, true sender. Autodialed marketing texts do need written consent | 15 USC 7704; 47 CFR 64.1200; [US-CAN][US-TCP] |
 | "The FCC requires one consent for each seller" | A court cancelled that rule in January 2025. The rule in force has no such condition | 64.1200(f)(9); [US-TCP] |
 
-Check again before a decision. US: after 1/1/2027, read again USP-6, USP-11, USP-14, USC-8 and the revenue threshold. Not read at the source: the 2026 changes of Maryland, the current code of Texas, the health law of Nevada, the final text on the age signal (USC-8).
+Check again before a decision. US: read again USP-6, USP-11 and USC-8, which changed on 1/1/2027. Not read at the source: the 2026 changes of Maryland, the current code of Texas, the health law of Nevada, the final text on the age signal (USC-8).

@@ -71,6 +71,19 @@ test('without a reference: a jump is found, and nothing found is not PASS', () =
   assert.equal(run('compare.mjs', 'motion', good).code, 3)
 })
 test('no noise and no limit: INCONCLUSIVE', () => assert.equal(run('compare.mjs', 'sequence', good, again).code, 3))
+test('a large image with grain is read, and two empty images are reported', () => {
+  const image = (name, width, height, value) => {
+    const file = join(box, name),
+      rgba = Uint8Array.from({ length: width * height * 4 }, (_, i) => value(i))
+    writeFileSync(file, encodePng({ width, height, rgba }))
+    return file
+  }
+  // 2300 x 400 x 4 / 28: more than 131,000 samples, each with its own colour.
+  const grain = image('grain.png', 2300, 400, (i) => ((i >> 2) >> (8 * (i & 3))) & 255)
+  assert.equal(run('compare.mjs', 'image', grain, grain, '--max', '0.02').code, 0)
+  const empty = image('empty.png', 64, 64, () => 0)
+  assert.match(run('compare.mjs', 'image', empty, empty, '--max', '0.02').out, /CHECK: all the images have one colour/)
+})
 test('a missing frame is an error', () => {
   const folder = sequence('short')
   rmSync(join(folder, 'f3.png'))
@@ -103,6 +116,10 @@ test('frame times: same, slower, hitches, and too few runs', () => {
   assert.equal(against(set('c', 1.12)).code, 1)
   assert.match(against(set('d', 1, true)).out, /HITCHES/)
   assert.equal(run('frames.mjs', '--before', before[0], '--after', before[1]).code, 3)
+  const zero = set('z', 0).map((file) => (writeFileSync(file, '0\n'.repeat(90)), file))
+  assert.equal(run('frames.mjs', '--before', ...zero, '--after', ...zero).code, 3, 'a timer that gives 0 proves nothing')
+  const noisy = [2.5, 2.75, 3].map((factor) => times(`n${factor}`, factor))
+  assert.equal(run('frames.mjs', '--before', ...noisy, '--after', ...before).code, 0, 'much faster is not a loss')
 })
 
 const job = (name, ...options) => {

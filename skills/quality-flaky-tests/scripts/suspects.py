@@ -30,7 +30,7 @@ SUSPECTS = [(title, re.compile(rule)) for title, rule in (
     ("fixed port: ask for port 0", r"\.listen\(\s*[1-9]\d{3}|localhost:[1-9]\d{3}|127\.0\.0\.1:[1-9]\d{3}|\bport\s*[:=]\s*[1-9]\d{3}\b"),
     ("shared place on the disk: one temporary folder for each test", r"[\"'`]/tmp/[\w.-]"),
     ("limit of time in an assertion: it depends on the load of the machine", r"(?:elapsed|duration|took|\bms\b)[^\n]{0,30}(?:toBeLessThan|assertLess|<\s*\d)|toBeLessThan\([^)]*\)[^\n]*\bms\b"),
-    ("new try: it hides an unstable test", r"\bretries\s*[:=]\s*[1-9]|retryTimes\(|--reruns|--retries|@flaky|flaky\(|nick-fields/retry|\bretry\s*[:=]\s*[1-9]"),
+    ("new try: it hides an unstable test", r"\bretries\s*[:=]\s*(?:[1-9]|[^,\n]*[?:]\s*[1-9])|retryTimes\(|--reruns|--retries|@flaky|flaky\(|nick-fields/retry|\bretry\s*[:=]\s*[1-9]"),
     ("test out of service", r"\b(?:it|test|describe|context)\.(?:skip|only|fixme|todo)\b|\bx(?:it|describe)\(|@(?:unittest|pytest\.mark)\.skip|@(?:Disabled|Ignore)\b|#\[ignore|\bt\.Skip\("),
 )]
 

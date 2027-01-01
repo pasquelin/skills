@@ -35,6 +35,7 @@ The space recovered, and what waits for your answer.
 ## Limits
 
 - Never deletes work that is not saved.
+- Asks before it deletes a working copy that holds its own keys or database.
 - Never deletes a protected branch or one with an open pull request.
 
 ## What it needs

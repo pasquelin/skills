@@ -49,6 +49,9 @@ You ask in your own words. **Open a skill to read why it exists, when to use it,
 | [`design-mobile`](docs/en/design-mobile.md) | One command: order the functions, mockup, code and check for phone and tablet. | "/design-mobile add the reminders" |
 | [`design-desktop`](docs/en/design-desktop.md) | One command: order the functions, mockup, code and check for macOS and Windows. | "/design-desktop add the alarm history" |
 | [`design-direction`](docs/en/design-direction.md) | Give the application a look of its own, chosen on real screens. | "It looks like AI" |
+| [`design-psychology`](docs/en/design-psychology.md) | Find why people do not understand, trust or finish, with proved science and no tricks. | "Why do people leave my sign-up page?" |
+| [`design-accessibility`](docs/en/design-accessibility.md) | Do the real tasks as disabled people do them, correct the barriers, test again. WCAG, RGAA, ADA, European act. | "Is my site usable by a blind person?" |
+| [`design-illustration`](docs/en/design-illustration.md) | Draw an illustration, a character or a set of images in the style and colours that you choose, then look and correct. | "Draw a fox under the moon, show me three styles." |
 
 ### `quality-` Review a change, maintain a project
 
@@ -162,5 +165,8 @@ folder: Apache 2.0, and MIT for its older parts.
 
 Thanks to [mattpocock/skills](https://github.com/mattpocock/skills) (ideas of `dev-write-issue` and `quality-review`),
 [Codex](https://github.com/openai/codex) and [agent-skills](https://github.com/addyosmani/agent-skills) (ideas of `quality-review`), and
-[marketingskills](https://github.com/coreyhaines31/marketingskills) (ideas of `publish-marketing`). The image comparison of `graphics-testing` is an
+[marketingskills](https://github.com/coreyhaines31/marketingskills) (ideas of `publish-marketing`). The levels of proof of `design-psychology` come from an idea of
+[ux-research-skills](https://github.com/Pixel-Ridge/ux-research-skills). Two ideas of `design-accessibility` come from
+[accessibility-agents](https://github.com/Community-Access/accessibility-agents) and
+[iOS-Accessibility-Agent-Skill](https://github.com/dadederk/iOS-Accessibility-Agent-Skill). The image comparison of `graphics-testing` is an
 own implementation of [FLIP](https://research.nvidia.com/publication/2020-07_FLIP) (Andersson et al., 2020). Its tools come from Trillion3D.

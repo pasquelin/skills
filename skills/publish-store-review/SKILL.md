@@ -20,7 +20,7 @@ A small question gets a small answer: read only the reference that it needs.
 
 ## 1. Frame
 
-`<skill>` is the folder of this file. On Windows, use `py -3`, and Git Bash for the `.sh` files.
+`<skill>` is the folder of this file. Run the scripts, do not read them. On Windows, use `py -3`, and Git Bash for the `.sh` files.
 
 ```
 python3 <skill>/scripts/scan_app.py <project>

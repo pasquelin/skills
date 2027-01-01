@@ -89,6 +89,8 @@ class Maintenance(unittest.TestCase):
         _, text = run(SUSPECTS, cwd=self.top)
         self.assertIn("fixed wait", text)
         self.assertIn("test out of service", text)
+        self.put("playwright.config.ts", "export default { retries: process.env.CI ? 2 : 0 }\n")
+        self.assertIn("playwright.config.ts:1", run(SUSPECTS, cwd=self.top)[1])
         repeat = "quality-flaky-tests/scripts/repeat.py"
         change = "import os, sys; print('FAILED a.py::b'); sys.exit(int(os.environ['REPEAT_RUN']) % 2)"
         code, text = run(repeat, "--runs", "4", "--", sys.executable, "-c", change, cwd=self.top)

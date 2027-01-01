@@ -170,6 +170,9 @@ class MapProject(unittest.TestCase):
         self.git("commit", "-qam", "fix: wrong value")
         first = json.loads(self.map("--json"))["hot"][0]
         self.assertEqual((first["file"], first["changes"], first["fixes"]), ("src/store.py", 2, 1))
+        self.top /= "src"
+        self.assertEqual(json.loads(self.map("--json"))["hot"][0]["file"], "store.py", "a folder of a repository keeps its history")
+        self.top = self.top.parent
         text = self.map()
         self.assertNotIn("example.com", text)
         status = subprocess.run(["git", "-C", str(self.top), "status", "--short"], stdout=subprocess.PIPE, encoding="utf-8").stdout
@@ -237,6 +240,9 @@ class FindData(unittest.TestCase):
     def test_tags_refused_by_default(self):
         signals = self.scan('gtag("consent", "default", { ad_storage: "denied" })')[0]["signals"]
         self.assertNotIn("tags allowed by default", signals)
+
+    def test_env_file_is_never_opened(self):
+        self.assertEqual(list(self.scan("KEY=sentry.io", "distribution/.env")[0]["signals"]), ["env file, not opened"])
 
     def test_no_value_is_printed(self):
         rows = "INSERT INTO users VALUES ('jeanne.martin@mail-perso.fr', '0612345678');"

@@ -39,6 +39,10 @@ GENERATED_ENDS = re.compile(r"(\.min\.(js|mjs|css)|\.(js|mjs|cjs|css)\.map|\.pb\
 GENERATED_PART = re.compile(r"\.(generated|gen)\.[^.]+$")
 HUNK = re.compile(rb"@@ -\d+(?:,(\d+))? \+\d+(?:,(\d+))? @@")
 
+# The settings of the user can change the format of a diff. The scripts that read it need `a/` and `b/`.
+GIT = ["git", *(word for setting in ("core.quotePath=false", "diff.noprefix=false", "diff.mnemonicPrefix=false", "diff.srcPrefix=a/", "diff.dstPrefix=b/")
+                for word in ("-c", setting))]
+
 TOP = ""
 ALL_FILES = False
 
@@ -49,7 +53,8 @@ def fail(message, status=2):
 
 
 def out(args, ok=(0,), cwd=None):
-    done = subprocess.run(["git", "-c", "core.quotePath=false", *args], cwd=cwd or TOP or None, capture_output=True)
+    plain = ["diff", "--no-ext-diff", "--no-color", *args[1:]] if args[0] == "diff" else args
+    done = subprocess.run([*GIT, *plain], cwd=cwd or TOP or None, capture_output=True)
     if done.returncode not in ok:
         fail("git %s: %s" % (" ".join(args), done.stderr.decode(errors="replace").strip()))
     return done.stdout
@@ -97,7 +102,7 @@ def tracked_diff(base, spec):
     if names and len(skipped) == len(names):
         return b"", skipped
     outside = [":(exclude,literal)" + path for path in sorted(skipped)]
-    return out(["diff", "--no-ext-diff", "--no-color", "-M", base, "--", *spec, *outside]), skipped
+    return out(["diff", "-M", base, "--", *spec, *outside]), skipped
 
 
 def readable(path):
@@ -108,7 +113,7 @@ def readable(path):
 
 def as_new(path):
     """An untracked file, as the diff that adds it."""
-    return out(["diff", "--no-index", "--no-color", "--", "/dev/null", path], ok=(0, 1))
+    return out(["diff", "--no-index", "--", "/dev/null", path], ok=(0, 1))
 
 
 def session_base(asked, limit):
@@ -308,13 +313,13 @@ def since(args):
         if not os.path.lexists(os.path.join(TOP, path)):
             notes.append("deleted since the mark: " + path)
             if blob:
-                parts.append(retitled(out(["diff", "--no-color", blob, nothing]), blob, nothing, path))
+                parts.append(retitled(out(["diff", blob, nothing]), blob, nothing, path))
         elif blob is None or not readable(path):
             notes.append("not compared (too large, or not a plain file): " + path)
         else:
             now = text(["hash-object", "-w", "--", path])
             if now != blob:
-                parts.append(retitled(out(["diff", "--no-color", blob, now]), blob, now, path))
+                parts.append(retitled(out(["diff", blob, now]), blob, now, path))
     shown, left_out, new_skipped = loose(paths, known=was_loose)
     skipped |= new_skipped
     diff = b"".join(parts) + b"".join(as_new(path) for path in shown)

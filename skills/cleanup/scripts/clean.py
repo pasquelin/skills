@@ -12,6 +12,7 @@ apply checks each entry again before it deletes it. Python 3.8+, no dependency.
 Works on macOS, Linux and Windows.
 """
 import argparse
+import filecmp
 import json
 import os
 import re
@@ -316,15 +317,16 @@ class Project:
         contained, trunk = {}, set()
         for base in bases:
             for ref in (git(repo, "for-each-ref", "--format=%(refname)", f"--merged={base}") or "").splitlines():
-                contained.setdefault(ref, base)
+                contained.setdefault(ref, []).append(base)
             trunk.update((git(repo, "rev-list", "--first-parent", base) or "").split())
 
-        def state(ref, tip, name):
+        def state(ref, tip, name, bases):
             """merged: its work is in a base. empty: it never had work. open: it has work of its own."""
             if tip in pr_merged.get(name, ()):
                 return "merged", "pull request merged"
-            if ref in contained:
-                where = contained[ref].split("/", 2)[2]
+            held_by = [b for b in contained.get(ref, ()) if b in bases]
+            if held_by:
+                where = held_by[0].split("/", 2)[2]
                 return ("empty", f"no commit of its own on {where}") if tip in trunk else ("merged", f"merged in {where}")
             for base in bases:
                 tree = git(repo, "merge-tree", "--write-tree", base, tip, wait=20)  # finds a squash merge
@@ -346,7 +348,7 @@ class Project:
                 continue
             log = os.path.join(repo, ".git", "logs", "refs", "heads", *name.split("/"))
             idle = NOW - max(date if not os.path.exists(log) else 0, mtime(log))
-            kind, why = state(ref, tip, name)
+            kind, why = state(ref, tip, name, bases)
             if tree and not os.path.isdir(tree["worktree"]):
                 tree = None  # only the record is left: apply prunes it, then the branch is free
             block = self.tree_state(tree) if tree else None
@@ -363,9 +365,10 @@ class Project:
             if kind == "open":
                 alone = int(git(repo, "rev-list", "--count", tip, "--not", "--remotes", *bases) or 1)
                 why = f"idle {idle / DAY:.0f} d, "
-                why += f"{alone} commits ONLY HERE" if alone else "complete copy on the remote"
-                level = "ask" if alone else "safe"
+                why += f"{alone} commits ONLY HERE" if alone else "complete copy on the remote" + ("" if online else ", NOT CHECKED now")
+                level = "safe" if online and not alone else "ask"
             if tree:
+                level, why = self.with_secrets(tree, trees[0], level, why)
                 self.add(level, "worktree", name, why, dict(act="worktree", path=tree["worktree"], tip=tip, branch=name),
                          size(tree["worktree"]))
             else:
@@ -382,21 +385,23 @@ class Project:
                         self.notes.append(f"kept {path}: {block}")
                     continue
                 saved = git(repo, "for-each-ref", "--count=1", f"--contains={tree['HEAD']}", "refs/heads", "refs/remotes")
-                self.add("safe" if saved else "ask", "worktree", path,
-                         f"no branch, idle {tree['idle'] / DAY:.0f} d" + ("" if saved else ", commits ONLY HERE"),
+                level, why = self.with_secrets(tree, trees[0], "safe" if saved else "ask", f"no branch, idle {tree['idle'] / DAY:.0f} d"
+                                               + ("" if saved else ", commits ONLY HERE"))
+                self.add(level, "worktree", path, why,
                          dict(act="worktree", path=path, tip=tree["HEAD"], branch=None), size(path))
 
         prefix = f"refs/remotes/{remote}/"
+        pushed = [b for b in bases if b.startswith(prefix)]  # a merge that is only on this machine proves nothing for the server
         for ref, tip, date in refs if online and may_push else ():
             name = ref[len(prefix):]
             if not ref.startswith(prefix) or PROTECTED.match(name) or name == main or name in opened | kept:
                 continue
-            kind, why = state(ref, tip, name)
+            kind, why = state(ref, tip, name, pushed)
             idle = (NOW - date) / DAY
             if kind == "open":
                 if idle < self.args.remote_days and name not in pr_closed:
                     continue
-                alone = git(repo, "rev-list", "--count", tip, "--not", *bases)
+                alone = git(repo, "rev-list", "--count", tip, "--not", *pushed)
                 why = f"idle {idle:.0f} d, {alone} commit(s) not merged"
                 why += ", pull request closed" if name in pr_closed else ""
             sure = kind == "merged" and prs is not None
@@ -422,12 +427,23 @@ class Project:
         tree["idle"] = NOW - max(mtime(path), *(mtime(os.path.join(own, *f)) for f in (("index",), ("HEAD",), ("logs", "HEAD"))))
         if is_busy(path, self.busy):
             return "a process runs in its worktree"
-        dirty = git(path, "status", "--porcelain")
+        dirty = git(path, "status", "--porcelain", "--untracked-files=normal")
         if dirty is None or dirty:
             return f"worktree with {len((dirty or '?').splitlines())} file(s) not committed, idle {tree['idle'] / DAY:.0f} d"
         if tree.get("locked") and tree["idle"] < self.limit:
             return "worktree locked"
         return None
+
+    @staticmethod
+    def with_secrets(tree, main, level, why):
+        """git deletes the ignored files of a worktree without a word: its own keys or databases need an answer."""
+        path, found = tree["worktree"], []
+        for rel in filter(None, (git(path, "ls-files", "-o", "-i", "--exclude-standard", "--directory", "-z") or "").split("\0")):
+            one, other = os.path.join(path, rel), os.path.join(main["worktree"], rel)
+            if SECRET.search(rel.rstrip("/").rsplit("/", 1)[-1]) and not (
+                    os.path.isfile(one) and os.path.isfile(other) and filecmp.cmp(one, other, shallow=False)):
+                found.append(rel)
+        return ("ask", f"{why}, holds {', '.join(found[:3])}: NO EQUAL COPY in the main folder") if found else (level, why)
 
     def ignored(self, top, trees, idle_repo):
         """Files that git ignores: build output, dependencies, logs, work files."""
@@ -466,9 +482,9 @@ class Project:
                         self.add("safe" if lock else "ask", "dependencies", shown,
                                  f"project idle {idle_repo / DAY:.0f} d, " + ("an install brings them back" if lock else "no lock file"), do, weight)
             else:
-                weight, idle, _ = probe(path, self.limit, self.args.budget)
+                weight, idle, copy = probe(path, self.limit, self.args.budget)
                 if idle and weight > (floor if WORK.match(name) else 200e6):
-                    self.add("ask", "work files", shown, f"ignored by git, idle more than {self.args.days} d", do, weight)
+                    self.add("ask", "work files", shown, f"ignored by git, idle more than {self.args.days} d" + (", HOLDS A GIT COPY" if copy else ""), do, weight)
         if old:
             self.add("safe", "old logs", f"{len(old)} in {os.path.relpath(top, self.repo)}", f"older than {self.args.days} d",
                      dict(act="paths", paths=[[p, mtime(p)] for p, _ in old]), sum(w for _, w in old))
@@ -733,7 +749,7 @@ def do_item(item, busy):
         git(repo, "worktree", "prune")
     elif act == "worktree":
         path = do["path"]
-        if git(path, "rev-parse", "HEAD") != do["tip"] or git(path, "status", "--porcelain") != "" or is_busy(path, busy):
+        if git(path, "rev-parse", "HEAD") != do["tip"] or git(path, "status", "--porcelain", "--untracked-files=normal") != "" or is_busy(path, busy):
             raise RuntimeError("changed or in use since the scan")
         run(["git", "worktree", "unlock", path], repo)
         code, _, error = run(["git", "worktree", "remove", path], repo, 600)

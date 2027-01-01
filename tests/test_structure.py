@@ -60,6 +60,10 @@ class Reuse(Seeded):
         self.assertIn("src/components/BadgeStatus.tsx:2", answer["permissionDecisionReason"])
         self.assertIsNone(self.hook("src/views/new/StatusTag.tsx", "export function StatusTag() { return null }\n"), "the second call passes")
 
+    def test_trial_of_the_guard_page(self):
+        answer = self.hook("src/LabelNew.tsx", "export function LabelNew() {}")
+        self.assertIn("src/components/Badge", answer["permissionDecisionReason"])
+
     def test_guard_reads_a_patch_and_an_edit(self):
         patch = "*** Begin Patch\n*** Add File: src/x.ts\n+export const displayDuration = (s: number) => s\n*** End Patch"
         self.assertIn("formatDuration", self.hook("", "", tool_input={"command": patch})["permissionDecisionReason"])
@@ -104,6 +108,20 @@ class Architecture(Seeded):
         self.put("app/one.py", "from . import two\n")
         self.put("app/two.py", "from app.one import x\n")
         self.assertIn("2 files: app/one.py, app/two.py", self.run_script("project-architecture/scripts/structure.py"))
+
+    @unittest.skipUnless(hasattr(sys, "stdlib_module_names"), "the list of the standard modules needs Python 3.10")
+    def test_standard_module_is_not_a_file_of_the_project(self):
+        self.put("app/logging.py", "from app import config\n")
+        self.put("app/config.py", "import logging\n")
+        self.assertIn("## Cycles of files (0)", self.run_script("project-architecture/scripts/structure.py"))
+
+    def test_history_of_a_folder_of_a_repository(self):
+        for number in range(5):
+            self.put("pkg/a/x.py", "x = %d\n" % number)
+            self.put("pkg/b/y.py", "y = %d\n" % number)
+            subprocess.run(["git", "add", "-A"], cwd=self.top, check=True)
+            subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "commit", "-qm", "x"], cwd=self.top, check=True)
+        self.assertIn("- a + b: 5 commits", self.run_script("project-architecture/scripts/structure.py", "pkg"))
 
 
 class Security(Seeded):

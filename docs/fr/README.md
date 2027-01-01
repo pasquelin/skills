@@ -35,6 +35,9 @@ Chaque page dit pourquoi le skill existe, quand l'utiliser, ce qu'il va faire, e
 | [`design-mobile`](design-mobile.md) | Une commande : ranger les fonctions, maquette, code et contrôle pour téléphone et tablette. | « /design-mobile ajoute les rappels » |
 | [`design-desktop`](design-desktop.md) | Une commande : ranger les fonctions, maquette, code et contrôle pour macOS et Windows. | « /design-desktop ajoute l'historique des alarmes » |
 | [`design-direction`](design-direction.md) | Donner à l'application son propre style, choisi sur de vrais écrans. | « Ça fait trop IA » |
+| [`design-psychology`](design-psychology.md) | Trouver pourquoi les gens ne comprennent pas, n'ont pas confiance ou abandonnent, avec une science prouvée et sans piège. | « Pourquoi les gens quittent mon inscription ? » |
+| [`design-accessibility`](design-accessibility.md) | Faire les vraies tâches comme les personnes handicapées, corriger les obstacles, tester de nouveau. WCAG, RGAA, ADA, loi européenne. | « Mon site est-il utilisable par un aveugle ? » |
+| [`design-illustration`](design-illustration.md) | Dessiner une illustration, un personnage ou une série, dans le style et les couleurs de votre choix, puis regarder et corriger. | « Dessine un renard sous la lune, montre-moi trois styles » |
 
 ### `quality-` Relire un changement, entretenir un projet
 

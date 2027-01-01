@@ -55,6 +55,7 @@ Des constats avec `fichier:ligne`, l'article, son statut (loi, recommandation ou
 
 - Il ne dit jamais « conforme » et ne donne aucun score. Il ne remplace ni un avocat ni un DPO (délégué à la protection des données).
 - Il n'invente jamais une base légale ou une durée.
+- Il ne couvre pas les lois d'accessibilité : voir [design-accessibility](design-accessibility.md).
 - Il n'ouvre jamais de vraies fiches, de copies de base ou de clés.
 - Les règles datent du 27 décembre 2026, chacune avec sa source. Pour l'Union, les détails nationaux sont ceux de la France (CNIL).
 

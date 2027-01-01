@@ -27,10 +27,12 @@ Do not read the plan file: it is large. `scan --help` shows the delays, for exam
 | Class | Content |
 |---|---|
 | `SAFE` | Merged branches and their clean worktrees. Idle local branches with a complete copy on the server. Remote branches whose merge is proved. Build output, logs and tool leftovers that are idle. |
-| `ASK` | Commits that exist only here. Remote branches without proof of merge. Work files, old AI conversations, caches, large files. |
+| `ASK` | Commits that exist only here. Worktrees that hold their own keys or database. Remote branches without proof of merge. Work files, old AI conversations, caches, large files. |
 | `KEPT` | Work not committed, or a process that runs there. |
 
 ## 2. Delete the safe class
+
+Did the user really ask for a cleanup? If not, or if they want only a list or an audit, show the summary and stop here.
 
 Read the summary. Read also the rules that the project gives (`AGENTS.md`, `CONTRIBUTING.md`): they win. Remove with
 `--skip` each entry that you know is in use, or that a rule protects. Then:
@@ -40,7 +42,6 @@ python3 <skill>/scripts/clean.py apply <plan> --safe [--skip 4,7-9]
 ```
 
 The script checks each entry again. It refuses an entry that changed since the scan.
-Did the user really ask for a cleanup? If not, or if they want only a list or an audit, show the summary and stop here.
 
 ## 3. Ask for the rest
 

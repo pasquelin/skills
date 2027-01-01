@@ -11,7 +11,7 @@ A correction made by chance hides the defect. It comes back later, and it costs 
 ## When to use it
 
 - Something crashes or gives a wrong result.
-- A test fails one time in ten.
+- A test fails. If it fails only sometimes, use [quality-flaky-tests](quality-flaky-tests.md).
 - A first correction did not hold.
 
 ## What it will do
@@ -27,7 +27,7 @@ A correction made by chance hides the defect. It comes back later, and it costs 
 | You say | What happens |
 |---|---|
 | "The app crashes when I open this file" | The cause in one sentence, the correction and its test. |
-| "This test fails sometimes" | Repeats it, counts the failures, then finds what changes between two runs. |
+| "This test fails since yesterday" | Finds the change that broke it, then corrects the cause. |
 | "It works on my machine, not on the server" | Compares version, settings, time zone and data. |
 
 ## What you get

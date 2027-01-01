@@ -40,6 +40,12 @@ async function loadPlaywright() {
 }
 const chromium = await loadPlaywright();
 const fill = (text, values) => text.replace(/\{(\w+)\}/g, (all, key) => values[key] ?? all);
+// A time without an offset is the time in "zone", not in the zone of this machine.
+const moment = (text, zone) => {
+  if (!zone || !/T\d\d:\d\d(:\d\d)?$/.test(text)) return new Date(text);
+  const utc = new Date(`${text}Z`);
+  return new Date(2 * utc - new Date(`${utc.toLocaleString('en-US', { timeZone: zone })} UTC`));
+};
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function take(browser, shot, theme, lang) {
@@ -51,7 +57,7 @@ async function take(browser, shot, theme, lang) {
   const problems = [];
   try {
     const page = await context.newPage();
-    if (plan.time) await page.clock.setFixedTime(new Date(plan.time));
+    if (plan.time) await page.clock.setFixedTime(moment(plan.time, plan.zone));
     page.on('pageerror', (error) => problems.push(`error in the page: ${error.message.slice(0, 120)}`));
     page.on('response', (answer) => { if (answer.status() >= 400) problems.push(`${answer.status()} ${answer.url().slice(0, 120)}`); });
     const answer = await page.goto(new URL(fill(shot.path, { lang, theme }), plan.base).href, { waitUntil: 'load' });

@@ -11,7 +11,7 @@ Une correction faite au hasard cache le défaut. Il revient plus tard, et il co�
 ## Quand l'utiliser
 
 - Quelque chose plante ou donne un mauvais résultat.
-- Un test échoue une fois sur dix.
+- Un test échoue. S'il échoue seulement de temps en temps, utilisez [quality-flaky-tests](quality-flaky-tests.md).
 - Une première correction n'a pas tenu.
 
 ## Ce qu'il va faire
@@ -27,7 +27,7 @@ Une correction faite au hasard cache le défaut. Il revient plus tard, et il co�
 | Vous dites | Ce qui se passe |
 |---|---|
 | « L'application plante quand j'ouvre ce fichier » | La cause en une phrase, la correction et son test. |
-| « Ce test échoue de temps en temps » | Le répète, compte les échecs, puis trouve ce qui change entre deux essais. |
+| « Ce test échoue depuis hier » | Trouve le changement qui l'a cassé, puis corrige la cause. |
 | « Ça marche chez moi, pas sur le serveur » | Compare la version, les réglages, le fuseau horaire et les données. |
 
 ## Ce que vous recevez
