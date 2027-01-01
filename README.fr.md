@@ -49,6 +49,9 @@ Vous demandez avec vos mots. **Ouvrez un skill pour lire pourquoi il existe, qua
 | [`design-mobile`](docs/fr/design-mobile.md) | Une commande : ranger les fonctions, maquette, code et contrôle pour téléphone et tablette. | « /design-mobile ajoute les rappels » |
 | [`design-desktop`](docs/fr/design-desktop.md) | Une commande : ranger les fonctions, maquette, code et contrôle pour macOS et Windows. | « /design-desktop ajoute l'historique des alarmes » |
 | [`design-direction`](docs/fr/design-direction.md) | Donner à l'application son propre style, choisi sur de vrais écrans. | « Ça fait trop IA » |
+| [`design-psychology`](docs/fr/design-psychology.md) | Trouver pourquoi les gens ne comprennent pas, n'ont pas confiance ou abandonnent, avec une science prouvée et sans piège. | « Pourquoi les gens quittent mon inscription ? » |
+| [`design-accessibility`](docs/fr/design-accessibility.md) | Faire les vraies tâches comme les personnes handicapées, corriger les obstacles, tester de nouveau. WCAG, RGAA, ADA, loi européenne. | « Mon site est-il utilisable par un aveugle ? » |
+| [`design-illustration`](docs/fr/design-illustration.md) | Dessiner une illustration, un personnage ou une série, dans le style et les couleurs de votre choix, puis regarder et corriger. | « Dessine un renard sous la lune, montre-moi trois styles » |
 
 ### `quality-` Relire un changement, entretenir un projet
 
@@ -162,5 +165,8 @@ dossier : Apache 2.0, et MIT pour ses parties plus anciennes.
 
 Merci à [mattpocock/skills](https://github.com/mattpocock/skills) (idées de `dev-write-issue` et `quality-review`), à
 [Codex](https://github.com/openai/codex) et [agent-skills](https://github.com/addyosmani/agent-skills) (idées de `quality-review`), et à
-[marketingskills](https://github.com/coreyhaines31/marketingskills) (idées de `publish-marketing`). La comparaison d'images de `graphics-testing` est une
+[marketingskills](https://github.com/coreyhaines31/marketingskills) (idées de `publish-marketing`). Les niveaux de preuve de `design-psychology` viennent d'une idée de
+[ux-research-skills](https://github.com/Pixel-Ridge/ux-research-skills). Deux idées de `design-accessibility` viennent de
+[accessibility-agents](https://github.com/Community-Access/accessibility-agents) et de
+[iOS-Accessibility-Agent-Skill](https://github.com/dadederk/iOS-Accessibility-Agent-Skill). La comparaison d'images de `graphics-testing` est une
 réalisation propre de [FLIP](https://research.nvidia.com/publication/2020-07_FLIP) (Andersson et al., 2020). Ses outils viennent de Trillion3D.
