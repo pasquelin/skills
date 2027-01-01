@@ -109,7 +109,7 @@ Un skill se charge par niveaux, pour que le contexte de l'agent reste petit :
 | `references/` | un fichier, quand le cas le demande | 400 à 1 300 jetons chacun |
 | `scripts/` | jamais lus : l'agent les lance | seulement le résultat court |
 
-`graphify` est l'exception : construire une carte charge environ 9 500 jetons de plus.
+`graphify` est l'exception : construire une carte charge environ 6 200 jetons de plus pour du code, et 10 100 avec des documents.
 Des documents ou des images dans le projet en ajoutent 7 600.
 Une question sur une carte existante, non. Tailles mesurées avec Claude Haiku : un autre modèle compte un peu autrement.
 
