@@ -109,8 +109,8 @@ A skill loads in levels, so that the context of the agent stays small:
 | `references/` | one file, when the case needs it | 400 to 1,300 tokens each |
 | `scripts/` | never read: the agent runs them | the short result only |
 
-`graphify` is the exception: building a graph loads about 6,200 tokens more for code, and 10,100 with documents.
-Documents or images in the project add 7,600.
+`graphify` is the exception: building a graph loads about 9,800 tokens more.
+Documents or images in the project add about 10,000.
 A question on an existing graph does not. Sizes measured with Claude Haiku: another model counts a little differently.
 
 The skills written here obey three rules:
