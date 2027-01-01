@@ -17,6 +17,7 @@ import json
 import math
 import queue
 import re
+import shutil
 import subprocess
 import sys
 import threading
@@ -63,6 +64,7 @@ class Server:
 
     def __init__(self, command, timeout):
         self.timeout, self.number, self.lines, self.meta = timeout, 0, queue.Queue(), None
+        command = [shutil.which(command[0]) or command[0], *command[1:]]  # Windows: npx is npx.cmd
         self.process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         threading.Thread(target=self.read, daemon=True).start()
 

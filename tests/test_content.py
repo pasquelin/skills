@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 import zlib
+from unittest import mock
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "skills")
 
@@ -100,6 +101,16 @@ class Docs(Seeded):
         self.assertIn("ERROR dead-command x1", out)
         for text in ("run build", "nowhere.md", "#first-steps", "LAMP_SIZE (", "`src/app.js`"):
             self.assertNotIn(text, out)
+
+    def test_folder_of_a_repository(self):
+        self.put("pkg/README.md", "# Lamp\n\n`src/app.js`\n")
+        self.git("init", "-q")
+        for number in range(4):
+            self.put("pkg/src/app.js", "start(%d)\n" % number)
+            self.git("add", "-A")
+            with mock.patch.dict(os.environ, {"GIT_COMMITTER_DATE": "@%d +0000" % (1700000000 + number)}):
+                self.git("commit", "-qm", "one")
+        self.assertIn("README.md: src/app.js (3 changes)", run("project-docs/scripts/check_docs.py", os.path.join(self.top, "pkg"))[1])
 
     def test_clean_project(self):
         self.put("README.md", "# Lamp\n\nA lamp for your desk.\n")

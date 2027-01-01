@@ -68,10 +68,14 @@ function judge(before, after, key, max) {
     spread = (list) => (100 * (Math.max(...list) - Math.min(...list))) / from,
     noise = Math.max(spread(a), spread(b)),
     apart = change > 0 ? Math.min(...b) > Math.max(...a) : Math.max(...b) < Math.min(...a)
-  const status = change > max && apart ? 'FAIL' : change > max || noise > 2 * max ? 'INCONCLUSIVE' : 'PASS'
+  // A median of 0 is a timer that does not work, or that is too coarse.
+  if (!from) return { status: 'INCONCLUSIVE', line: `${key} is 0 before: nothing was measured` }
+  const faster = apart && change < -max
+  const status =
+    change > max && apart ? 'FAIL' : change > max || (noise > 2 * max && !faster) ? 'INCONCLUSIVE' : 'PASS'
   return {
     status,
-    line: `${key} ${change >= 0 ? '+' : ''}${change.toFixed(1)} % (noise ${noise.toFixed(1)} %)${apart && change < -max ? ' faster' : ''}`,
+    line: `${key} ${change >= 0 ? '+' : ''}${change.toFixed(1)} % (noise ${noise.toFixed(1)} %)${faster ? ' faster' : ''}`,
   }
 }
 

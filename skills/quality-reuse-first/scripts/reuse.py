@@ -78,6 +78,8 @@ def words(name):
     parts = re.findall(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+", re.sub(r"[_\-./$]", " ", name))
     out = []
     for part in (p.lower() for p in parts):
+        if part == "new" and out:
+            continue  # LabelNew is a second Label. newLabel creates one.
         single = part[:-1] if len(part) > 3 and part.endswith("s") and not part.endswith("ss") else part
         out.append(ROOT.get(part) or ROOT.get(single) or single)
     return [w for w in out if w not in EMPTY] or out

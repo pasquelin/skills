@@ -53,7 +53,10 @@ function plain({ rgba }) {
     const key = (rgba[i] << 16) | (rgba[i + 1] << 8) | rgba[i + 2]
     counts.set(key, (counts.get(key) ?? 0) + 1)
   }
-  return Math.max(...counts.values()) / Math.ceil(rgba.length / 28)
+  // No spread: a large image with grain has more colours than a call accepts arguments.
+  let most = 0
+  for (const count of counts.values()) most = Math.max(most, count)
+  return most / Math.ceil(rgba.length / 28)
 }
 
 /** The numbers of one pair of files. `tiles` gives also each tile. */
@@ -224,6 +227,8 @@ async function compared(pairs, options) {
       `first over the limit: ${basename(pairs[results.findIndex((r) => r.tile > limit)][1])}`,
     noise && `noise of the reference: ${round(level)}`,
     level > 0.1 && 'CHECK: the reference itself is not repeatable. Fix time, chance and camera before you conclude',
+    results.every((r) => r.plain > 0.995 && r.plainBefore > 0.995) &&
+      'CHECK: all the images have one colour, the reference too. Is the capture right?',
     empty >= 0 && `EMPTY IMAGE: ${basename(pairs[empty][1])}`,
     trail,
     options.out && `sheet: ${sheet(options.out, `worst-${basename(pairs[order[0]][1], '.png')}`, rows)}`,

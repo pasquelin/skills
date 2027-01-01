@@ -24,6 +24,7 @@ IMPORT = re.compile(r"(?:^|[;\s])(?:import|export)\s+(type\s+|\{(?:\s*type\s+[\w
 PYTHON = re.compile(r"^[ \t]*(?:from\s+([.\w]+)\s+import\s+([\w, ()]+)|import\s+([\w., ]+))", re.M)
 SHARED = re.compile(r"^(shared|common|components|ui|hooks|utils|helpers|lib|services|core|composables)$", re.I)
 LARGE_FILE, LARGE_FOLDER = 400, 25
+STANDARD = getattr(sys, "stdlib_module_names", ())  # Python 3.10+
 
 
 def git(top, *args):
@@ -106,8 +107,8 @@ def links(top, files, known, paths):
                     lost[wanted] += 1
         elif name.endswith(".py"):
             for source, names, plain in PYTHON.findall(text):
-                wanted = []
-                if source.startswith("."):
+                wanted, near = [], source.startswith(".")
+                if near:
                     up = len(source) - len(source.lstrip("."))
                     folder = name.split("/")[:-up]
                     source = ".".join([*folder, source.lstrip(".")]).rstrip(".")
@@ -115,6 +116,8 @@ def links(top, files, known, paths):
                     wanted = [source + "." + n.strip(" ()") for n in names.split(",")] + [source]
                 wanted += [p.split(" as ")[0].strip() for p in plain.split(",") if p.strip()]
                 for one in wanted:
+                    if not near and one.split(".")[0] in STANDARD and "/" in modules.get(one, ""):
+                        continue  # `import logging` is not app/logging.py
                     if modules.get(one, name) != name:
                         out[name][modules[one]] = False
     return out, lost
@@ -227,7 +230,7 @@ def main():
     show("Shared files that one folder alone uses", ["- %s: %s" % (home, ", ".join(found[:4]) + (" +%d" % (len(found) - 4) if len(found) > 4 else ""))
                                                      for home, found in sorted(alone.items(), key=lambda a: -len(a[1]))])
     together, changes = Counter(), Counter()
-    for commit in git(top, "log", "--since=%d.months" % options.months, "--no-merges", "--name-only", "--format=%x00", "--", src or ".").split("\0"):
+    for commit in git(top, "log", "--since=%d.months" % options.months, "--no-merges", "--relative", "--name-only", "--format=%x00", "--", src or ".").split("\0"):
         touched = {part(n) for n in commit.split("\n") if n in lines}
         if 1 <= len(touched) <= 6:
             changes.update(touched)

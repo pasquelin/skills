@@ -94,7 +94,7 @@ def main():
     decisions = [f for f in everything if re.search(r"(^|/)(adrs?|decisions?|rfcs?)(/|\.md$)|(^|/)(ARCHITECTURE|DECISIONS)\.md$", f, re.I) and f.endswith(".md")]
 
     changes, fixes, pairs, state = collections.Counter(), collections.Counter(), collections.Counter(), {}
-    log = git(top, "log", f"--since={options.months}.months", "--no-merges", "--format=%x01%ae%x02%s", "--name-only")
+    log = git(top, "log", f"--since={options.months}.months", "--no-merges", "--format=%x01%ae%x02%s", "--relative", "--name-only")
     if log:
         commits = log.split("\x01")[1:]
         authors = collections.Counter()

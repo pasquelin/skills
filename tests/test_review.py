@@ -3,6 +3,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "skills")
@@ -23,6 +24,7 @@ class Review(unittest.TestCase):
                     file.write(text)
             put("été.py", "def total(rows):\n    return sum(rows)\n")
             git("init", "-q", "-b", "main")
+            git("config", "diff.noprefix", "true")  # a setting of the user must not change the format
             git("add", "-A")
             git("commit", "-qm", "one")
             put("new.py", "def total(items):\n    return sum(items)\n")
@@ -30,7 +32,7 @@ class Review(unittest.TestCase):
             git("commit", "-q", "--allow-empty", "-m", "two\n\n- the total is never negative\n\nSigned-off-by: t <t@example.com>")
             code, text = run("quality-review/scripts/session-diff.py", "--out", first, "--base", "HEAD~1", cwd=top)
             self.assertEqual(code, 0, text)
-            self.assertIn("new.py", open_text(first))
+            self.assertIn("+++ b/new.py", open_text(first))
             self.assertIn("# asked: - the total is never negative\n", open_text(first))
             self.assertNotIn("Signed-off", open_text(first))
             code, text = run("quality-review/scripts/inventory.py", "--diff", first, "--out", notes, cwd=top)
@@ -82,6 +84,23 @@ class Memory(unittest.TestCase):
         script = "quality-memory-leaks/scripts/growth.py"
         self.assertEqual(run(script, "--seconds", "20" if os.name == "nt" else "8", "--", sys.executable, "-c", self.GROW)[0], 1)
         self.assertEqual(run(script, "--seconds", "20" if os.name == "nt" else "8", "--", sys.executable, "-c", "import time; time.sleep(60)")[0], 0)
+
+    @unittest.skipIf(os.name == "nt", "the signals of POSIX")
+    def test_stops_what_the_command_started(self):
+        script = os.path.join(ROOT, "quality-memory-leaks/scripts/growth.py")
+        start = "import subprocess, sys, time; p = subprocess.Popen(['sleep', '60']); print(p.pid, file=open(sys.argv[1], 'w'), flush=True); time.sleep(60)"
+        for stopped in (False, True):
+            with tempfile.TemporaryDirectory() as folder:
+                note = os.path.join(folder, "pid")
+                growth = subprocess.Popen([sys.executable, script, "--seconds", "60" if stopped else "4", "--", sys.executable, "-c", start, note], stdout=subprocess.DEVNULL)
+                while stopped and not (os.path.exists(note) and open_text(note).strip()):
+                    time.sleep(.1)
+                if stopped:
+                    growth.terminate()
+                growth.wait(30)
+                time.sleep(.5)
+                with self.assertRaises(ProcessLookupError):
+                    os.kill(int(open_text(note)), 0)
 
 
 def open_text(path):

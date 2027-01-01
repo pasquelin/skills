@@ -119,6 +119,9 @@ class Clean(unittest.TestCase):
         age(self.repo / ".git" / "logs")
         self.git(self.repo, "branch", "just-made")
         self.scan("--offline")
+        # Without the server, nobody knows if its copy still exists.
+        self.assertEqual(self.levels("local branch")["pushed"], "ask")
+        self.scan()
         self.assertEqual(self.levels("local branch"),
                          {"done": "safe", "squashed": "safe", "pushed": "safe", "fresh": "safe", "only-here": "ask"})
         self.assertEqual(self.apply(self.safe), 0)
@@ -170,6 +173,31 @@ class Clean(unittest.TestCase):
         self.write("late.txt", "new", place)
         self.assertEqual(self.apply(self.safe), 1)
         self.assertTrue((place / "late.txt").exists())
+
+    def test_worktree_with_its_own_secret_asks(self):
+        """git removes a worktree with its ignored files. A setting of git must not hide the files that are not ignored."""
+        self.write(".env", "KEY=same")
+        for name, text in (("own", "KEY=other"), ("same", "KEY=same"), ("draft", None)):
+            place = self.repo / ".worktrees" / name
+            self.git(self.repo, "worktree", "add", "-q", "-b", name, str(place))
+            self.commit(f"in-{name}", place)
+            self.git(self.repo, "merge", "-q", "--no-ff", "--no-edit", name)
+            self.write(".env" if text else "draft.txt", text or "not saved", place)
+            age(place)
+        age(self.repo / ".git" / "worktrees")
+        age(self.repo / ".git" / "logs")
+        self.git(self.repo, "config", "status.showUntrackedFiles", "no")
+        self.scan("--offline")
+        self.assertEqual(self.levels("worktree"), {"own": "ask", "same": "safe"})
+        self.assertIn("kept draft", self.report)
+
+    def test_remote_branch_merged_only_here_is_not_merged(self):
+        self.branch("done")
+        self.git(self.repo, "push", "-q", "origin", "main", "done")
+        self.git(self.repo, "merge", "-q", "--no-ff", "--no-edit", "done")
+        self.git(self.repo, "branch", "-D", "done")
+        self.scan()
+        self.assertIn("1 commit(s) not merged", [i["why"] for i in self.items if i["kind"] == "remote branch"][0])
 
     def test_remote_branches(self):
         self.branch("done", "merge")

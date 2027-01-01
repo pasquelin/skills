@@ -39,6 +39,7 @@ Read only the files of the laws that apply:
 
 Where several laws apply, propose the strictest rule once, and name the laws that it satisfies. If a law applies but no file
 covers it (bank, telecom, payment cards, employment), say so and read its official text.
+For accessibility laws (European act, RGAA, ADA), see `design-accessibility`.
 
 Read the project's own privacy, debt and "known limits" documents first.
 Verify each statement: a comment "to do" can be old, and a comment "purged each day" can be false.

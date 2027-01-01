@@ -662,12 +662,11 @@ class Audit:
                      f"{sum(dates.values())} pages, {next(iter(dates))}")
 
     def check_hreflang(self):
-        sets = {}
+        sets, announced = {}, defaultdict(list)
+        for url, (_, links) in self.sitemap.items():
+            announced[key(url)] += links
         for name, page in self.pages.items():
-            pairs = list(page.alternates) if page.indexable else []
-            for url, (_, links) in self.sitemap.items():
-                if key(url) == name:
-                    pairs += links
+            pairs = (list(page.alternates) if page.indexable else []) + announced[name]
             if pairs:
                 sets[name] = pairs
         for name, pairs in sets.items():

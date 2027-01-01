@@ -17,7 +17,7 @@ own rules. A small request ("fix this title") gets a small answer: do only the s
 
 ## 2. Measure
 
-`<skill>` is the folder of this file. On Windows, use `py -3`.
+`<skill>` is the folder of this file. Run the script, do not read it. On Windows, use `py -3`.
 
 ```
 python3 <skill>/scripts/audit.py <built folder>                  # HTML files

@@ -55,6 +55,7 @@ Findings with `file:line`, the article, its status (law, recommendation or pract
 
 - Never says "compliant", and gives no score. It does not replace a lawyer or a DPO.
 - Never invents a legal basis or a duration.
+- Does not cover the accessibility laws: see [design-accessibility](design-accessibility.md).
 - Never opens real records, dumps or keys.
 - The rules were checked on 27 December 2026, each with its source. For the EU, the national details are those of France (CNIL).
 

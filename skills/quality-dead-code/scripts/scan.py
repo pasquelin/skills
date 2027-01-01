@@ -44,6 +44,8 @@ SCRIPTS = (".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".mts", ".cts")
 CODE = (*SCRIPTS, *TYPED_FILES, ".vue", ".svelte", ".astro", ".py", ".go", ".rs", ".swift", ".kt", ".kts", ".php", ".rb", ".scala", ".lua", ".ex", ".exs", ".gd")
 STYLES = (".css", ".scss", ".sass", ".less", ".styl", ".html")
 PROSE = (".md", ".mdx", ".txt", ".rst", ".adoc")
+# The languages where jscpd looks for dead code.
+JSCPD = (*SCRIPTS, ".vue", ".svelte", ".py")
 SKIPPED = re.compile(r"(^|/)(node_modules|vendor|third_party|dist|build|target|\.venv)/|\.min\.|\.map$|\.svg$|\.lock$|(^|/)(package-lock\.json|pnpm-lock\.yaml)$|[._](generated|g|pb)\.")
 TESTS = re.compile(r"(^|/)(tests?|__tests__|specs?)/|[._-](test|spec)s?\.[^/]+$|(^|/)test_[^/]+$|Tests?\.(java|cs|kt|swift)$")
 WORD = re.compile(r"[A-Za-z_$][\w$]*")
@@ -137,6 +139,7 @@ class Uses:
         self.counts = {kind: Counter() for kind in ("code", "passed", "tests", "prose")}
         self.spellings = defaultdict(set)
         self.files = 0
+        self.vendored = set()
         for name in names:
             # Vendored and generated code is not judged, but it can call the code of the project.
             other = bool(SKIPPED.search(name))
@@ -155,6 +158,8 @@ class Uses:
                     if not re.search(r"\bas\b", match.group()):
                         self.counts["passed"].update(WORD.findall(match.group()))
             words = Counter(WORD.findall(text))
+            if other and name.endswith(JSCPD):
+                self.vendored.update(words)
             self.counts[kind].update(words)
             if kind != "prose":
                 for word in [*words, *set(KEBAB.findall(text))]:
@@ -270,13 +275,16 @@ def main():
                 twins.append("%s (%s) beside %s (%s:%d)" % (symbol, shown, base, *near[0]))
 
     same.sort(key=lambda lead: -lead.index(":"))
-    unsure, in_tests = 0, 0
+    unsure, in_tests, by_vendor = 0, 0, 0
     tool, tool_error = [], dead if isinstance(dead, str) else None
     for found in [] if tool_error else dead.get("findings", []):
         name, start, end = os.path.normpath(found["path"]).replace(os.sep, "/"), found["start"]["line"], found["end"]["line"]
         if SKIPPED.search(name) or not wanted(name) or not touched(name, start, end, found.get("name")):
             continue
-        if found["confidence"] < SURE:
+        if found.get("name") in uses.vendored:
+            # jscpd does not read vendored and generated code.
+            by_vendor += 1
+        elif found["confidence"] < SURE:
             unsure += 1
         else:
             tool.append("%s:%d  %s, confidence %s: %s" % (name, start, found["category"], found["confidence"], found["message"]))
@@ -293,6 +301,7 @@ def main():
     lines += section("Declarations without a use", unused)
     lines += section("Dead code found by jscpd (JavaScript, TypeScript, Python)", tool, tool_error)
     lines += ["- not listed: %d with a confidence under %d" % (unsure, SURE)] if unsure else []
+    lines += ["- not listed: %d that vendored or generated code names" % by_vendor] if by_vendor else []
     lines += [] if args.no_copies else section("Copies", ["%d lines: %s" % pair for pair in sorted(pairs, reverse=True)], pairs_error)
     lines += ["- not listed: %d in tests" % in_tests] if in_tests else []
     lines += section("Same name in several files", same)
