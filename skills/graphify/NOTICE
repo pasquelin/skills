@@ -16,10 +16,20 @@ less text. These parts moved, word for word, to files in references/:
 Short sentences that say when to read each file, and a line of contents in the
 long files, were added or adapted.
 
-The source is https://github.com/Graphify-Labs/graphify, version 0.9.63
-(commit eaaec1a, 2026-09-16). These parts also changed:
+The source is https://github.com/Graphify-Labs/graphify, version 0.9.140
+(commit 6f8b2d1, 2027-01-01). These parts also changed:
+- SKILL.md is shorter: its description, the fast path and the table of commands
+  were written again; the interpreter guard is Step 1 of build.md;
+- the section "Graphify Cloud" (advertising) is left out;
+- Step 1 downloads nothing, asks before an installation, and uses graphifyy
+  0.9.140 exactly;
 - build.md prints counts and the main labels of each community, and does not open
-  the large JSON files; INPUT_PATH and the example of labels have single quotes;
-- semantic.md gives the path of the prompt to each subagent, not its text;
-- an update of code only runs Part C, and a run with all files cached runs Step B3,
-  as in version 0.9.140.
+  the large JSON files; the example of labels has single quotes; the comments in
+  the code of build.md and update.md are shorter;
+- semantic.md gives the path of the prompt to each subagent, not its text, and
+  asks before documents go to Gemini;
+- update.md permits a smaller graph after files were deleted or code changed;
+- hooks.md names the files that an installation changes, and asks first;
+- the "Bypass check" is in query.md, shorter;
+- the file .graphify_version is not copied: with it, a newer graphify command
+  replaces this skill by its own copy.
